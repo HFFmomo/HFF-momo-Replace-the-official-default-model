@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
+  "branch": "main",
+  "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
+  "models": [
+    {
+      "id": "HFFChar_Kipfel_v01",
+      "title": "Kipfel · 全身初版",
+      "required": true,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Kipfel_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Kipfel_v01/data",
+          "size": 7615841,
+          "sha256": "150b768922ed78f26897ec22b77d4ef05de6af023ad9f743162fc018ed4c61af"
+        },
+        {
+          "path": "models/HFFChar_Kipfel_v01/metadata.json",
+          "size": 551,
+          "sha256": "aeaf0503b18ca67e1cbb6f15fae33a6465de5fbd0ef0b2fda6d777b6778ed33c"
+        },
+        {
+          "path": "models/HFFChar_Kipfel_v01/thumbnail.png",
+          "size": 138746,
+          "sha256": "f543aec9fe27e1c398695f7fe6fcdbc8dccd41c11b83f3f989473da69f6ca100"
+        }
+      ]
+    },
+    {
+      "id": "HFFChar_Jinmei_v01",
+      "title": "金妹 · Q版",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Jinmei_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Jinmei_v01/data",
+          "size": 5919301,
+          "sha256": "00e1c1ed926cbe066fa6344654aa4497c87e05126016e3ae3b81a82207ded447"
+        },
+        {
+          "path": "models/HFFChar_Jinmei_v01/metadata.json",
+          "size": 580,
+          "sha256": "0a7b95f0dec751b5f4d98ddef509e558324eac68176ad5a97d43711b720c0be7"
+        },
+        {
+          "path": "models/HFFChar_Jinmei_v01/thumbnail.png",
+          "size": 208876,
+          "sha256": "9cc32dd0d0da29bd66dd6f95bf50739aec719fdbb7c4d2bf2169233daae0cd2d"
+        }
+      ]
+    }
+  ]
+}

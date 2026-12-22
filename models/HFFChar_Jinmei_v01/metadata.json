@@ -1,0 +1,13 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "金妹 · Q版",
+  "description": "金妹 Q 版本地转换：紫发猫耳、服饰、身体与尾巴合并为独立整身模型（77,710 顶点 / 87,979 三角形 / 9 材质 / 49 根骨骼），由 HFF 16 段布娃娃驱动。带原生双眼/左右眨眼与 A I U E O 口型；按住 Alt + 滚轮切换金妹专属表情。请勿在涂装界面保存该模型。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 8960904783312401103,
+  "model": "HFFChar_Jinmei"
+}
