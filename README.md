@@ -142,7 +142,8 @@ file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 
 | 文件 | 字节数 | SHA256 |
 |---|---:|---|
-| `releases/HFFMomo_Setup_v8.0.zip` | 8,248,092 | `1a732f78c03f67484050b638c8a517642bc567b2909a02439a23f64098bd5be2` |
+| `releases/HFFMomo_Setup_v8.0.zip` | 8,248,175 | `0eb3cfc930e99ce22d3b186f8989fb4a50a37f02041717ef780ccebcc127062d` |
+| `Human_Data/Managed/HFFMomo/HFFMomoUpdater.exe`（zip 内） | 29,184 | `4e7212f565228ebd6e2eeb168200738e9ef41278a8508706c1428b6b31834235` |
 | `runtime/Managed/Assembly-CSharp.dll` | 2,626,560 | `46a50a008299314106845a8f4432322c9ea82da12dae1997bc7169c50b159a03` |
 | `runtime/Managed/HFFHairPatch.dll` | 38,912 | `53c85e3cd53b39d05e3186365a882a4e33b59192dfc5be8e1b8aa95692df4ea3` |
 | `models/HFFChar_Kipfel_v01/data` | 7,451,458 | `fe6c5f3cb55cf45993fc23dbf1b334ac11c55a97811a7cda697eec7fef73aec3` |
