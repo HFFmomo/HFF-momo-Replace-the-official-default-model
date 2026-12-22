@@ -1,6 +1,6 @@
 # HFF-momo：Human Fall Flat 角色模型 · 一键部署 + 启动时自动更新
 
-当前发布：**v8.2**（Kipfel 全身模型整体放大 1.1 倍 + 按住 Ctrl 可视表情轮盘 + 头发/尾巴动态 + 无 Mod 玩家默认小人兜底，游戏 Build `v109791198`，Unity 2017.4.13f1，Steam 版）。
+当前发布：**v8.3.1**（Kipfel 全身模型整体放大 1.1 倍 + 按住 Ctrl 可视表情轮盘 + 头发/尾巴动态 + 无 Mod 玩家默认小人兜底，游戏 Build `v109791198`，Unity 2017.4.13f1，Steam 版）。
 
 从 v8.0 开始玩家不再需要保留本地启动器或反复下载脚本：
 **新玩家只需下载一次 zip、双击一次「一键部署.bat」，之后每次启动游戏自动从本仓库检查并更新。**
@@ -9,7 +9,7 @@
 
 ## 一、玩家怎么用（只需做一次）
 
-1. 下载本仓库的 [releases/HFFMomo_Setup_v8.2.zip](releases/HFFMomo_Setup_v8.2.zip)（或管理员直接发的一键包；已装 v8.0 / v8.1 的玩家无需重装，启动游戏即会自动更新）。
+1. 下载本仓库的 [releases/HFFMomo_Setup_v8.3.1.zip](releases/HFFMomo_Setup_v8.3.1.zip)（或管理员直接发的一键包；已装 v8.0 / v8.1 的玩家无需重装，启动游戏即会自动更新）。
 2. 把 zip **完整解压**到任意文件夹。
 3. **完全退出游戏**，双击 **`一键部署.bat`**：
    - 自动查找 Steam 的 Human Fall Flat；找不到时会提示输入游戏目录（含 `Human.exe` 的文件夹）。
@@ -82,15 +82,15 @@
 - 首次部署前必须是**原版 Assembly-CSharp.dll**，或**已知的 HFF-momo 旧版**（包含 v7.5 `06cec6cf…5af6`、v8.0 `46a50a00…9a03` 与 v8.1/v8.2 `9badbc23…90a3`）。被其他 Mod 改成未知哈希时安装器会拒绝覆盖，避免冲突。
 - 自动更新器自身 `HFFMomoUpdater.exe` 与 `sources.txt` **不参与自更新**（稳定启动器设计）；它们固定来自 bootstrap zip。后续更新内容通过 `autoupdate.txt` 增量分发（运行库、模型及未来新增的 `Human_Data` 下白名单资源）。
 - 更新器目标白名单：仅 `Human_Data\Managed\` 与 `Human_Data\Workshop\Models\`，拒绝绝对路径、`..`、`HFFMomo` 目录、YxMod/代理加载相关文件名。
-- 如果使用旧 v7.5 一键包/旧本地启动器，它们会与本 bootstrap 的托管文件/状态命名不完全相同；建议直接用 v8.2 的 `一键部署.bat` 覆盖升级（旧版自有文件会被接管，卸载时不会残留旧补丁），不要再同时运行旧启动器。
+- 如果使用旧 v7.5 一键包/旧本地启动器，它们会与本 bootstrap 的托管文件/状态命名不完全相同；建议直接用 v8.3.1 的 `一键部署.bat` 覆盖升级（旧版自有文件会被接管，卸载时不会残留旧补丁），不要再同时运行旧启动器。
 
 ---
 
-## 五、仓库结构（v8.2）
+## 五、仓库结构（v8.3.1）
 
 ```text
 autoupdate.txt                         # 自动更新器唯一 feed（每次带时间戳参数读取）
-releases/HFFMomo_Setup_v8.2.zip        # 新玩家一键部署/卸载包（约 8.4 MB）
+releases/HFFMomo_Setup_v8.3.1.zip        # 新玩家一键部署/卸载包（约 8.4 MB）
 runtime/Managed/
   Assembly-CSharp.dll                  # 原版 + HFF-momo 补丁（含自动更新钩子）
   HFFHairPatch.dll                     # 运行时补丁（含自动更新钩子）
@@ -116,9 +116,9 @@ notes=版本说明（单行）
 file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 ```
 
-当前 v8.2 feed 包含 5 个文件：`Assembly-CSharp.dll`、`HFFHairPatch.dll`、`data`、`metadata.json`、`thumbnail.png`。每个文件给 Gitee / GitHub raw / jsDelivr 三条 URL（附 `?v=8.2` 避免旧缓存），更新器按顺序回退。2026-12-22 18:33 实测 Gitee raw 的 autoupdate.txt 与 HFFHairPatch.dll 已同步为 v8.2 且哈希一致；更新器首读 GitHub，文件下载若某源失败或哈希不符则自动回退下一源。生成器在项目工作区 `scripts/build_repo_feed.py`。
+当前 v8.3.1 feed 包含 5 个文件：`Assembly-CSharp.dll`、`HFFHairPatch.dll`、`data`、`metadata.json`、`thumbnail.png`。每个文件给 Gitee / GitHub raw / jsDelivr 三条 URL（附 `?v=8.3.1` 避免旧缓存），更新器按顺序回退。更新器首读 GitHub；文件下载若某源失败或哈希不符则自动回退下一源（Gitee 镜像落后时自动回退 GitHub）。生成器在项目工作区 `scripts/build_repo_feed.py`。
 
-发新版流程（已有 v8.0 / v8.1 安装的玩家启动旧版更新器即可自动升级到 v8.2，不用重新下载 zip）：
+发新版流程（已有 v8.0 及以后版本的玩家启动游戏即可自动升级到 v8.3.1，不用重新下载 zip）：
 
 1. 在游戏里验证并重新构建运行库/模型（`HFFHairPatch.dll`、`Assembly-CSharp.dll`、模型包）。
 2. 运行生成器：更新 `runtime/Managed`、`models` 文件、`autoupdate.txt`（提升 version/notes/文件哈希/URL 的 `?v=`），并按需把新 bootstrap zip 放进 `releases/`；同步新 zip 内 payload 供新玩家首次安装。
@@ -129,7 +129,7 @@ file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 
 ---
 
-## 六、v8.2 内置内容（继承自已验证的 v7.5）
+## 六、v8.3.1 内置内容（继承自已验证的 v7.5）
 
 - Kipfel 全身模型：43,799 顶点 / 66,781 三角形 / 173 源骨 / 25 材质，单个 `ModelFull` 但渲染拆为三分件：
   - `KipfelBody`：身体、服饰、背包、尾巴、配饰；
@@ -142,19 +142,20 @@ file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 - 无扩展玩家兜底：发送皮肤序列化时把本工具整身模型路径临时替换为官方 `builtin:HumanDefaultBody` 并在 description 写入 `[hffmomo-full:mdl:HFFChar_...]` 标记；未装本包的玩家看到默认 HFF 小人（不隐形）；v8.1 及以后客户端反序列化时若本机仓库有同一整身模型则恢复 Kipfel，没有则保留默认小人。不改变网络字节长度/CRC。
 - 联机修复：远程绑定使用游戏原生 `bindPose` 并在绑定后检查 3 帧，修复首次进房浮空/腿抽搐。
 - 手臂按 HFF 比例拉长；全不透明 `HFFCustom/WholeBody`（仅 `Bag_alpha` 用 `WholeBodyCutout`），不再有透视感。
+- v8.3.1：按住 Ctrl 期间通过 `MenuSystem` 的菜单输入模式**真正释放系统鼠标**，鼠标可移动选择扇形，松开 Ctrl 应用；修正轮盘文字/扇区高亮错位、显示准星；手掌朝向按自然物理姿态重定向（休息时掌心向身体、伸臂时向下）；在 1.1 倍整体缩放下补偿手臂视觉长度。
 
-### v8.2 关键文件哈希
+### v8.3.1 关键文件哈希
 
 | 文件 | 字节数 | SHA256 |
 |---|---:|---|
-| `releases/HFFMomo_Setup_v8.2.zip` | 8,388,795 | `0d195f5a4a2425ca201d77827873f0139c657df31f42daa954681cc8b209b599` |
+| `releases/HFFMomo_Setup_v8.3.1.zip` | 8,387,037 | `fb5e94ca99903e9eac94bcc1d0a560ea919373cc3b3e2e396a9ca0edd072c21a` |
 | `Human_Data/Managed/HFFMomo/HFFMomoUpdater.exe`（zip 内） | 29,184 | `4e7212f565228ebd6e2eeb168200738e9ef41278a8508706c1428b6b31834235` |
 | `runtime/Managed/Assembly-CSharp.dll` | 2,626,560 | `9badbc2399091bcd7e9e3af419351485539f5320d765c363de5702ab531a90a3` |
-| `runtime/Managed/HFFHairPatch.dll` | 52,224 | `8596989512b10847e7c8b8a9ac7ed208c41ecff5648c6a375008331ab10f48cf` |
-| `models/HFFChar_Kipfel_v01/data` | 7,622,196 | `f9b5d7ae2410c895173dd5b4be1a5ae24bc46e49273a65b61d4b7b20bd6e6036` |
+| `runtime/Managed/HFFHairPatch.dll` | 56,832 | `791827a25c39997f1b7578518454c39739f0a3895ca0055f5105aafc6daa85a1` |
+| `models/HFFChar_Kipfel_v01/data` | 7,615,841 | `150b768922ed78f26897ec22b77d4ef05de6af023ad9f743162fc018ed4c61af` |
 | `models/HFFChar_Kipfel_v01/metadata.json` | 551 | `aeaf0503b18ca67e1cbb6f15fae33a6465de5fbd0ef0b2fda6d777b6778ed33c` |
 | `models/HFFChar_Kipfel_v01/thumbnail.png` | 138,746 | `f543aec9fe27e1c398695f7fe6fcdbc8dccd41c11b83f3f989473da69f6ca100` |
-| `autoupdate.txt` | 2,849 | `6e671f0b856ea889f7eb8c8896783d39ec9a5f7e0a739eda1a470d646e32faad` |
+| `autoupdate.txt` | 3,024 | `10a9a006cc7a1fc703f8ca013fe7ab8322f0067769955230b325fe7ac4879fd4` |
 | 原版 `Assembly-CSharp.original.dll` | 2,664,448 | `501fcd606b87f67e22b081f80e9543d80fa68e74c1185a0cbca20eb0a0d2ec82` |
 
 ---
@@ -167,7 +168,8 @@ file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
   - 安装后的 `HFFMomoUpdater.exe` 经本地 HTTP 测试（第一源 404 回退第二源）更新到 8.2 沙盒 feed（新增模型文件 + 替换运行库/模型），状态更新；
   - 运行包内 `Uninstall.ps1` → 恢复原版 501F、删除原始与更新新增的全部自有文件、清理空目录和状态目录、哨兵不变；
 - 2026-12-22 v8.1 沙盒复测：`ALL SETUP E2E TESTS PASS`（新装 v8.1 → 本地 HTTP feed 8.2 增量更新并新增文件 → 卸载；未知 Assembly 零写入；旧 v7.5 覆盖升级 v8.1 + 卸载；哨兵及真实游戏二进制未变）。
-- 2026-12-22 v8.2 沙盒复测：`ALL SETUP E2E TESTS PASS`（新装 v8.2 → 本地 HTTP feed 8.3 增量更新并新增文件 → 卸载；未知 Assembly 零写入；旧 v7.5 覆盖升级 v8.2 + 卸载；哨兵及真实游戏二进制未变）。
+- 2026-12-22 v8.3.1 沙盒复测：`ALL SETUP E2E TESTS PASS`（新装 v8.3.1 → 本地 HTTP feed 8.4 增量更新并新增文件 → 卸载；未知 Assembly 零写入；旧 v7.5 覆盖升级 v8.3.1 + 卸载；哨兵及真实游戏二进制未变）。
+- 2026-12-22 v8.2 沙盒复测（历史）：`ALL SETUP E2E TESTS PASS`（新装 v8.2 → 本地 HTTP feed 8.3 增量更新并新增文件 → 卸载；未知 Assembly 零写入；旧 v7.5 覆盖升级 v8.2 + 卸载；哨兵及真实游戏二进制未变）。
   - 未知 Assembly 场景被拒绝且零写入；旧 v7.5 已修补游戏的升级/卸载通过；真实游戏二进制哈希在沙盒测试前后未变。
 - 真实电脑还原与 zip 实机验证由仓库主人在本地执行（见交付说明）；本仓库不包含任何玩家本地状态。
 
