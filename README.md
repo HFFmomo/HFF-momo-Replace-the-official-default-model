@@ -145,7 +145,7 @@ file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 
 | 文件 | 字节数 | SHA256 |
 |---|---:|---|
-| `releases/HFFMomo_Setup_v8.1.zip` | 8,385,062 | `6f53bc9f93e67e8c0b0a387ad0dc28cc15b0cf4cd467681823577e020ec752dc` |
+| `releases/HFFMomo_Setup_v8.1.zip` | 8,385,133 | `ec67de5b788e3d28052ea2c3e6bc1f420eaeb0185db78c7b980586368cf75862` |
 | `Human_Data/Managed/HFFMomo/HFFMomoUpdater.exe`（zip 内） | 29,184 | `4e7212f565228ebd6e2eeb168200738e9ef41278a8508706c1428b6b31834235` |
 | `runtime/Managed/Assembly-CSharp.dll` | 2,626,560 | `9badbc2399091bcd7e9e3af419351485539f5320d765c363de5702ab531a90a3` |
 | `runtime/Managed/HFFHairPatch.dll` | 45,056 | `b028de57f0b53ac1b4b59f4942c51ce08568412b3030ce4576b3897eed09cec2` |
