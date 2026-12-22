@@ -1,0 +1,13 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "Kipfel · 全身初版",
+  "description": "Kipfel PMX 本地转换：头发、贝雷帽、眼镜、服饰、身体、背包和尾巴合并为一个整身模型（43,799 顶点 / 67,424 三角形 / 27 个材质）；173 根源骨经 16 段布娃娃驱动。初版不含独立头发/裙摆物理，避免进入涂装界面。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 1600665783248066812,
+  "model": "HFFChar_Kipfel"
+}

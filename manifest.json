@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "HFF-momo",
+  "release": "v7.5",
+  "manifestRevision": 1,
+  "gameBuild": "v109791198",
+  "baseUrl": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
+  "notes": "固定启动器 + 仓库清单驱动。仓库更新文件与清单即可；本地启动器无需随版本更新。兼容 YxMod（不修改其加载器/文件）。",
+  "assembly": {
+    "target": "Human_Data/Managed/Assembly-CSharp.dll",
+    "originalSha256": "501FCD606B87F67E22B081F80E9543D80FA68E74C1185A0CBCA20EB0A0D2EC82",
+    "originalUrl": "runtime/Managed/Assembly-CSharp.original.dll"
+  },
+  "packages": [
+    {
+      "id": "core",
+      "kind": "core",
+      "title": "HFF-momo 运行时 v7.5",
+      "version": "7.5",
+      "files": [
+        {
+          "path": "runtime/Managed/Assembly-CSharp.dll",
+          "target": "Human_Data/Managed/Assembly-CSharp.dll",
+          "sha256": "06CEC6CF4341D4EFA9A9491E107B112CBEBB9A2DC0C4C016377CC31CE8A45AF6",
+          "size": 2626560
+        },
+        {
+          "path": "runtime/Managed/HFFHairPatch.dll",
+          "target": "Human_Data/Managed/HFFHairPatch.dll",
+          "sha256": "11BC1EF2C9EF16CB789AC47B24542381500252F78B7C31D01CFB85BEB60C4BC9",
+          "size": 36864
+        }
+      ]
+    },
+    {
+      "id": "model-kipfel",
+      "kind": "model",
+      "title": "Kipfel · 全身初版",
+      "version": "7.5",
+      "files": [
+        {
+          "path": "models/HFFChar_Kipfel_v01/data",
+          "target": "Human_Data/Workshop/Models/HFFChar_Kipfel_v01/data",
+          "sha256": "FE6C5F3CB55CF45993FC23DBF1B334AC11C55A97811A7CDA697EEC7FEF73AEC3",
+          "size": 7451458
+        },
+        {
+          "path": "models/HFFChar_Kipfel_v01/metadata.json",
+          "target": "Human_Data/Workshop/Models/HFFChar_Kipfel_v01/metadata.json",
+          "sha256": "AEAF0503B18CA67E1CBB6F15FAE33A6465DE5FBD0EF0B2FDA6D777B6778ED33C",
+          "size": 551
+        },
+        {
+          "path": "models/HFFChar_Kipfel_v01/thumbnail.png",
+          "target": "Human_Data/Workshop/Models/HFFChar_Kipfel_v01/thumbnail.png",
+          "sha256": "F543AEC9FE27E1C398695F7FE6FCDBC8DCCD41C11B83F3F989473DA69F6CA100",
+          "size": 138746
+        }
+      ]
+    }
+  ]
+}
