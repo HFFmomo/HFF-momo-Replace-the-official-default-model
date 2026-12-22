@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$ManifestUrl = 'https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/manifest.json',
+    [string]$ManifestUrl = 'https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/manifest-v2.json',
     [string]$ManifestPath = '',
     [string]$RepoRoot = '',
     [string]$GameDir = '',

@@ -2,7 +2,7 @@
 
 当前仓库发布：**Kipfel 全身版 v7.5**（游戏 Build `v109791198`）。
 
-本地只需要保留一份固定启动器；模型、补丁和后续新功能全部由本仓库分发。启动器每次运行都会读取仓库里的 `manifest.json`，自动下载缺失或变更的文件并部署，不用再反复下载整包或替换本地脚本。
+本地只需要保留一份固定启动器；模型、补丁和后续新功能全部由本仓库分发。启动器每次运行都会读取仓库里的 `manifest-v2.json`，自动下载缺失或变更的文件并部署，不用再反复下载整包或替换本地脚本。
 
 ## 玩家使用
 
@@ -16,7 +16,7 @@
 - 部署失败时窗口会停止并显示原因：游戏未退出、游戏版本不匹配、网络/文件校验失败、`Assembly-CSharp.dll` 被其他模组修改等。
 - **只检查不改文件**（仍会读取仓库清单并联网）：在命令行运行
   `powershell -ExecutionPolicy Bypass -File launcher\HFFMomoLauncher.ps1 -CheckOnly`。
-- 启动器本身不需要跟随每次更新：以后发布新模型、新表情/功能时，只需要更新仓库里的文件和 `manifest.json`，再运行本地启动器即可。
+- 启动器本身不需要跟随每次更新：以后发布新模型、新表情/功能时，只需要更新仓库里的文件和 `manifest-v2.json`，再运行本地启动器即可。
 
 ### 从旧版一键包迁移
 
@@ -41,7 +41,7 @@
 ## 仓库结构
 
 ```text
-manifest.json                     # 唯一更新入口（每次带时间戳参数读取，不走 CDN 旧缓存）
+manifest-v2.json                     # 唯一更新入口（每次带时间戳参数读取，不走 CDN 旧缓存）
 launcher/                         # 固定本地入口：2 个 ps1 + 2 个 bat
   HFFMomoLauncher.ps1
   Start-HFF-momo.bat
@@ -60,7 +60,7 @@ releases/Kipfel_OneClick_v7.5.zip # 旧版一键包，归档保留
 latest.json                       # 旧版一键包更新清单，归档保留（新启动器不读取）
 ```
 
-## `manifest.json` 说明
+## `manifest-v2.json` 说明
 
 ```json
 {
@@ -69,7 +69,7 @@ latest.json                       # 旧版一键包更新清单，归档保留�
   "release": "v7.5",
   "manifestRevision": 1,
   "gameBuild": "v109791198",
-  "baseUrl": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
+  "baseUrl": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/87174d9/",
   "assembly": {
     "target": "Human_Data/Managed/Assembly-CSharp.dll",
     "originalSha256": "501FCD60…D2EC82",
@@ -89,7 +89,9 @@ latest.json                       # 旧版一键包更新清单，归档保留�
 }
 ```
 
-- 实际文件使用完整 64 位哈希，上方仅为缩略展示；以仓库 `manifest.json` 为准。
+- 实际文件使用完整 64 位哈希，上方仅为缩略展示；以仓库 `manifest-v2.json` 为准（`manifest.json` 保留为同内容镜像）。
+- `baseUrl` 钉在包含本次发布文件的不可变提交 `87174d9`，文件经 Raw 读取时不受 `main` 分支 CDN 旧缓存影响；以后发新版时先提交文件，再把 `baseUrl` 更新为该提交号并提交清单。
+- `.gitattributes` 设置 `* -text`，禁止 Git 自动转换换行；发布文件必须按字节原样入库，否则 `metadata.json` 等文本载荷的大小/SHA256 会与清单不符。
 - `gameBuild` 必须与游戏根 `BuildVersion.txt` 完全一致，不一致时启动器拒绝部署。
 - `packages` 里每个 `files` 项包含：仓库相对路径 `path`、游戏内目标 `target`、字节数 `size`、SHA256 `sha256`。目标只允许 `Human_Data/` 下；任何 `..`、绝对路径、YxMod/代理加载文件都会被拒绝。
 - 启动器把 `packages` 内所有文件展开成一个部署计划；同一目标重复、哈希非法或清单缺字段都会在改动游戏前失败。
@@ -98,9 +100,9 @@ latest.json                       # 旧版一键包更新清单，归档保留�
 
 所有更新只提交到仓库，不需要重新制作一键安装包，也不需要让玩家更新本地启动器：
 
-1. **新增模型**：把模型包放进 `models/<唯一目录名>/`，在 `manifest.json` 新增一个 `kind: "model"` 的 package，列出 `data`、`metadata.json`、`thumbnail.png` 的 `path/target/sha256/size`。每个本地模型目录对应 `Human_Data/Workshop/Models/<唯一目录名>`；启动器下次运行只下载新增/变更文件。
+1. **新增模型**：把模型包放进 `models/<唯一目录名>/`，在 `manifest-v2.json` 新增一个 `kind: "model"` 的 package，列出 `data`、`metadata.json`、`thumbnail.png` 的 `path/target/sha256/size`。每个本地模型目录对应 `Human_Data/Workshop/Models/<唯一目录名>`；启动器下次运行只下载新增/变更文件。
 2. **新增功能（例如更多表情、动作、材质）**：如需改运行时，更新 `runtime/Managed/HFFHairPatch.dll` 与 `Assembly-CSharp.dll`（来自新的完整构建），在 `core` package 中更新它们的哈希和大小；如果功能带资源包，新增一个 `kind: "feature"` 的 package，把资源放到 `features/<功能名>/` 并部署到 `Human_Data/` 下约定位置。启动器对 package 的 `kind` 只做展示，不限制新增功能类型。
-3. **同步版本**：更新 `release`，递增 `manifestRevision`，确保 `gameBuild` 仍是已适配版本；提交并推送后，玩家再次运行 `Start-HFF-momo.bat` 即自动增量更新。
+3. **同步版本**：更新 `release`，递增 `manifestRevision`，确保 `gameBuild` 仍是已适配版本；先提交并推送载荷文件，把 `manifest-v2.json` 的 `baseUrl` 指向该提交号，再提交推送清单；玩家再次运行 `Start-HFF-momo.bat` 即自动增量更新。
 4. **不要改清单语义字段**：`schema` 保持 `1`、`assembly` 与 `core` 包保持原结构；只增加文件与 package 无需改动启动器。
 
 ## 当前版本：Kipfel v7.5（2026-12-22）
