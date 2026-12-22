@@ -116,7 +116,7 @@ notes=版本说明（单行）
 file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 ```
 
-当前 v8.2 feed 包含 5 个文件：`Assembly-CSharp.dll`、`HFFHairPatch.dll`、`data`、`metadata.json`、`thumbnail.png`。每个文件给 Gitee / GitHub raw / jsDelivr 三条 URL（附 `?v=8.2` 避免旧缓存），更新器按顺序回退；Gitee 暂未同步到新版，旧文件哈希不匹配会自动回退到 GitHub。生成器在项目工作区 `scripts/build_repo_feed.py`。
+当前 v8.2 feed 包含 5 个文件：`Assembly-CSharp.dll`、`HFFHairPatch.dll`、`data`、`metadata.json`、`thumbnail.png`。每个文件给 Gitee / GitHub raw / jsDelivr 三条 URL（附 `?v=8.2` 避免旧缓存），更新器按顺序回退。2026-12-22 18:33 实测 Gitee raw 的 autoupdate.txt 与 HFFHairPatch.dll 已同步为 v8.2 且哈希一致；更新器首读 GitHub，文件下载若某源失败或哈希不符则自动回退下一源。生成器在项目工作区 `scripts/build_repo_feed.py`。
 
 发新版流程（已有 v8.0 / v8.1 安装的玩家启动旧版更新器即可自动升级到 v8.2，不用重新下载 zip）：
 
