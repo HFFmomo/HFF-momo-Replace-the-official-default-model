@@ -52,11 +52,11 @@
 - 更新日志：`%LOCALAPPDATA%\HFFMomo\logs\updater.log`
 - 临时关闭自动更新（排障用）：设置环境变量 `HFFMOMO_DISABLE_AUTOUPDATE=1` 后再启动游戏。
 
-### Gitee 镜像状态（重要）
+### Gitee 镜像状态（已上线并实测）
 
-- 更新器/bootstrapper 已内置 Gitee 优先源；但 **Gitee 上的同名仓库目前还没有建立**（账号 `hffmomo` 存在、公开仓库数为 0）。
-- 仓库主人只需在 Gitee 一次性操作：新建或从 GitHub 导入公开仓库 `HFFmomo/HFF-momo-Replace-the-official-default-model`（默认分支 `main`），或把本仓库完整 push 为 Gitee 镜像。之后 **`autoupdate.txt` 里的 Gitee 链接会自动生效，无需重新发 zip 或改脚本**。
-- 未建 Gitee 之前，更新器访问 Gitee 会得到 404 并自动走 GitHub raw / jsDelivr；如果玩家网络访问不了 GitHub，请先完成上面的 Gitee 建库/导入。
+- Gitee 公开镜像已建立并同步：`https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-model`（默认分支 `main`）。
+- 已实测 Gitee raw 的 `autoupdate.txt`、运行库、模型与 zip 哈希均与 GitHub 一致；更新器优先访问 Gitee 并成功从 Gitee 下载补齐缺失文件、校验并应用，第二次运行显示已是最新。
+- 维护时请同步推送 GitHub 与 Gitee 两个仓库的 `main`（更新器优先 Gitee；Gitee 访问失败会自动回退 GitHub raw / jsDelivr）。
 
 ---
 
