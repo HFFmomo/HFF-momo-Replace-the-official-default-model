@@ -1,0 +1,10 @@
+{
+  "version": "v7.5",
+  "gameBuild": "v109791198",
+  "url": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/releases/Kipfel_OneClick_v7.5.zip",
+  "sha256": "56CBCB4A44A5CE01B0FF424898CE6B9C6BF5880E5D1F0C03B549A14D29E43522",
+  "notes": "Kipfel v7.5：修复远程首次加入浮空/腿抽搐；新增自然眨眼。",
+  "minVersion": "v7.5",
+  "force": false,
+  "size": 8234151
+}
