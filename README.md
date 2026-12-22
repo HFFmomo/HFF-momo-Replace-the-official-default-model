@@ -2,6 +2,8 @@
 
 当前发布：**v8.4**（Kipfel 全身模型整体放大 1.1 倍 + 按住 Ctrl + 滚轮切换表情 + 层级式手臂重定向、手随前臂 + 头发/尾巴动态 + 无 Mod 玩家默认小人兜底，游戏 Build `v109791198`，Unity 2017.4.13f1，Steam 版）。
 
+> **v8.5-local（BepInEx 迁移本地验证归档，非自动更新版）**：BepInEx/Harmony 加载、Alt+滚轮切表情、手掌朝向修复的本地验证源码与交接包已归档在 [`bepinex/v8.5-local/`](bepinex/v8.5-local/) 与 [`releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip`](releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip)。该版本尚未接入本仓库的自动更新器/一键安装器，下面的公开稳定发布与 `autoupdate.txt` 仍为 **v8.4（静态 DLL 方案）**，请勿把本归档手动覆盖进正在使用的旧安装；详见[第九节](#九v85-local-bepinex-迁移本地验证归档)。
+
 从 v8.0 开始玩家不再需要保留本地启动器或反复下载脚本：
 **新玩家只需下载一次 zip、双击一次「一键部署.bat」，之后每次启动游戏自动从本仓库检查并更新。**
 
@@ -181,4 +183,50 @@ file=<游戏内目标路径>|<字节数>|<sha256>|<url1>;<url2>;<url3>
 ## 八、版权与来源
 
 - Kipfel 模型源：BOOTH / VRChat 角色，PMX 转换 `キプフェル-PMX格式_by_银河9612`；仅供本地外观转换与个人娱乐，版权归原作者所有，请勿商用或二次分发模型资产。
-- HFF-momo 只修改/分发本工具的运行补丁、自动更新器与转换后的本地模型数据；不包含 `winhttp.dll`、`YxModDll.dll` 或任何代理加载 DLL。
+- HFF-momo 只修改/分发本工具的运行补丁、自动更新器与转换后的本地模型数据。v8.4 及此前公开发布包不包含 `winhttp.dll`、`YxModDll.dll` 或任何代理加载 DLL；v8.5-local 交接归档包含 BepInEx 5.4.21 x86 官方 Doorstop 的 `winhttp.dll` 供 YxMod 侧接入验证，不包含 `YxModDll.dll`，也未改动任何用户仓库或线上 feed。
+
+---
+
+## 九、v8.5-local：BepInEx 迁移本地验证归档
+
+状态：**本地验证 / 待接入发布，不是公开自动更新版**。本仓库的 `autoupdate.txt`、`runtime/`、`releases/HFFMomo_Setup_v8.4.zip` 仍保持 v8.4 稳定发布不变；旧更新器/安装器/卸载器尚未适配 BepInEx，本机测试时更新器已临时停用。
+
+### 改动
+- 加载方式：从硬改 `Human_Data\Managed\Assembly-CSharp.dll` + `Managed\HFFHairPatch.dll`，迁移为 **BepInEx 5.4.21 x86（Doorstop 5） + HarmonyX 运行时补丁**；游戏原版 `Assembly-CSharp.dll`（2,664,448B，`501fcd60…d2ec82`）已恢复，旧托管 `HFFHairPatch.dll` 已移除，`YxModDll.dll` 保持原样。
+- 插件 `HFFMomo.Plugin.dll` 版本 `0.9.0`：Harmony 转译 `RagdollCustomization.BindToSkin`、`CustomizationSelectModelMenuItem.Bind`、`RagdollPresetMetadata.Serialize()` 与 `Deserialize(byte[])`，由 `HFFHairPatch.RuntimeHelpers` 承担模型缓存/绑定、菜单、联机无扩展玩家兜底。
+- 在 v8.4 已有功能（Kipfel 三分件、头发 v7.4、尾巴 v7.4、10 个表情形态键与自然眨眼、1.1 倍缩放、拉长手臂）基础上保留/更新：
+  - 表情热键改为 **按住 Alt + 鼠标滚轮**循环（避开 Ctrl 冲突）；
+  - 手臂/手掌重定向 v8.5-local：按目标掌心方向对齐（垂手朝身体、前伸朝下、抓地朝后）；
+  - 轮盘改为按住修饰键时显示、滚轮切换；本机已完成加载/绑定/初始化与滚轮日志验证。
+
+### BepInEx 兼容关键点（YxMod 接入用）
+1. **启动顺序：BepInEx 预加载先、YxMod 后**。若先启动 YxMod，它订阅的 `SceneManager.activeSceneChanged` 会过早加载 UnityEngine.CoreModule，BepInEx 5.4.21 会跳过该程序集补丁并导致 Chainloader 不启动（白屏、无 LogOutput.log）。
+2. 链引导 `BepInEx/core/HFFMomoChain.dll`（`Doorstop.Entrypoint.Start()`）先补齐 `DOORSTOP_*` 环境变量并调用 `BepInEx.Preloader.PreloaderRunner.PreloaderPreMain()`，返回后再加载游戏根 `YxModDll.dll` 并调用其 `Doorstop.Entrypoint.Start()`；BepInEx 失败时回退到仅 YxMod。
+3. 必须使用配套 **Mono.Cecil 0.10.4**（0.11.4 与 0Harmony/MonoMod.Utils 22.1.29.1 签名不兼容，会在 Harmony `AccessTools` 抛 `GenericParameter.get_Constraints` 缺失）。BepInEx 5.4.23.6 依赖 netstandard 2.0，本游戏不适用。
+4. `[BepInPlugin]` 版本用合法三段式 `0.9.0`；`RagdollPresetMetadata.Deserialize(byte[])` 是 **static**，反射 flags 必须包含 `BindingFlags.Static`。
+5. 若 YxMod 侧已有自己的 `winhttp.dll`/Doorstop 代理，将上述“先 BepInEx 后 YxMod”流程合并进现有启动器，**不要同时放两个代理**。
+
+### 归档文件
+- [`bepinex/v8.5-local/给YxMod的说明.md`](bepinex/v8.5-local/给YxMod的说明.md)：交接主文档。
+- `bepinex/v8.5-local/deploy/`：可直接合并到游戏根的归档部署目录（Doorstop 5 x86 `winhttp.dll`、`.doorstop_version`、`doorstop_config.ini`、`BepInEx/{core,plugins,config}`）。
+- `bepinex/v8.5-local/source/`：`HFFMomoChain.cs`、`HFFMomoBepInExPlugin.cs`、`HFFHairPatch.cs`、`AutoUpdateHook.cs`、`SkinFallback.cs` 与编译/staging 脚本。
+- [`releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip`](releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip)：以上归档的同内容 zip，便于发送。
+
+### 本地验证与哈希（2026-12-22 20:10，HFF 游戏 PID 30588）
+- BepInEx `LogOutput.log`：`1 plugins to load`、`BindToSkin transpiler: ensure=1 bind=1 keepBundle=1 loadCached=1`、`Serialize/Deserialize transpiler inserted into 1 return path(s)`、`All runtime patches applied successfully.`
+- 游戏 `output_log.txt`：`[YxMod] Mod injected successfully after scene change.`、`YxMod 加载成功!`；Kipfel 绑定、1.10 缩放、`Hand retarget v8.5-local mode=target-palm-align`、`Driver mode=FK_TORSO_ARMS_LEGACY_LEGS bones=173`、`Kipfel hair+tail solver v7.4`、`Kipfel face system v8.5-local ... input=hold-Alt + mouse-wheel cycle` 均出现；错误关键字扫描全 0。尚未替换旧自动更新器/安装器；本机实机目视（Alt+滚轮轮盘、手掌方向、联机兜底）仍待确认。
+
+| 文件 | 字节数 | SHA256 |
+|---|---:|---|
+| `deploy/BepInEx/plugins/HFFMomo.Plugin.dll` | 67,584 | `f594ee4eeecdd2d54998d7d62150bf3c2b4374a70d6ceb86bc7da9dced454999` |
+| `deploy/BepInEx/core/HFFMomoChain.dll` | 7,168 | `873b21d65593171513f2510f27a62b516702cf4418406e40f4dcceb1c2dd7c025` |
+| `deploy/winhttp.dll`（Doorstop 5 x86） | 22,528 | `a7dbf78f320144421fd964ef8d06c18b5b85ae419e7bda563360498f508185bd` |
+| `bepinex/v8.5-local/source/patch/HFFHairPatch.cs` | 100,666 | `b148bb469ed6271a816f3b76cd3e2fd4cf7ec23899db72914c9022b6ac3807cc` |
+| `bepinex/v8.5-local/source/patch/bepinex/HFFMomoChain.cs` | 6,390 | `2caedf71daa12fe623f903e889438f541279608f6bf8e34118091a5a2dc7cea1` |
+| `bepinex/v8.5-local/source/patch/bepinex/HFFMomoBepInExPlugin.cs` | 11,928 | `c4c5c4e0eeb5d31a237a9c4a5af66c0a5517e09d33767e60604afd96a4f1eda0` |
+| `releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip` | 708,519 | `CD2E0008A20CACEF68220D9AC4BA1222242E27BB075CBCBF69B912F9057DA5AB` |
+
+### 尚未完成 / 发布前待办
+- YxMod 作者侧接入 BepInEx 启动顺序/接口；本仓库不改动也不替代 YxMod 仓库。
+- 面向 BepInEx 的一键部署、卸载与自动更新器（含 feed 布局）尚未改造；不得把本归档的 `winhttp`/BepInEx 文件与旧 v8.4 静态 DLL 方案混装上线。
+- 本机确认 Alt+滚轮 UI、手掌朝向、YxMod 功能与联机兜底后，再决定是否将 v8.5 作为公开稳定版发布。
