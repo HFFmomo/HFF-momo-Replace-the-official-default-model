@@ -15,10 +15,11 @@
 
 ## 工作原理
 
-1. 玩家的官方 x64 YxMod 启动时读取本仓库 `extensions/hffmomo/manifest.json`，把扩展安装到 `<游戏>\HFFMomo\Extensions\hffmomo\versions\<版本>_<sha8>\`（旧版本保留可回退，后台更新下次启动生效）。
-2. 扩展启动时读取 `models/hffmomo_models.json`，用 `Deploy-HFFMomoModels.ps1` 把模型下载到 `<游戏>\Human_Data\Workshop\Models\<id>\`；逐文件校验 **大小 + SHA-256**，已一致则跳过。
-3. 模型镜像顺序：**Gitee 优先 → GitHub raw → fastly/cdn jsDelivr**；Gitee 同步延迟或哈希不符时自动回退，`[Mirror]` 日志可查。
-4. 联机时双方都需要安装扩展且本地有对应模型；表情数据走 Steam P2P 私有频道 3 的小包同步。
+1. 玩家的官方 x64 YxMod 启动时读取本仓库 `extensions/hffmomo/manifest.json`，把 **固定外层引导器（bootstrap 2.0.0）** 安装到 `<游戏>\HFFMomo\Extensions\hffmomo\versions\<版本>_<sha8>\`。从旧 1.0.5 升级需要最后一次退出重进。
+2. 之后每次启动，外层引导器都会同步运行 `HFFMomo.Updater.exe` 检查 `extensions/hffmomo/runtime/manifest.json`（**内层可更新运行时**）：有新版本就弹窗下载、校验 SHA-256、解压到 `<游戏>\HFFMomo\Runtime\versions\<版本>_<sha8>\`，完成后**直接在本局加载新 runtime**，无需退出重进；无更新时不闪窗。
+3. runtime 启动时读取 `models/hffmomo_models.json`，用 `Deploy-HFFMomoModels.ps1` 把模型下载到 `<游戏>\Human_Data\Workshop\Models\<id>\`；逐文件校验 **大小 + SHA-256**，已一致则跳过。
+4. 下载镜像顺序：**Gitee 优先 → GitHub raw → fastly/cdn jsDelivr**；Gitee 同步延迟或哈希不符时自动回退，`[Mirror]` 日志可查。
+5. 联机时双方都需要安装扩展且本地有对应模型；表情数据走 Steam P2P 私有频道 3 的小包同步。
 
 ## 游戏内使用
 
@@ -30,9 +31,12 @@
 
 ```text
 extensions/hffmomo/
-  manifest.json                        # 扩展宿主清单（当前 1.0.5）
-  packages/hffmomo-extension-1.0.5.zip # 扩展包（含 DLL + 依赖 + 模型下载脚本）
-  source/                              # 扩展 C# 源码 + README-runtime.txt
+  manifest.json                        # 外层引导器清单（固定 2.0.0）
+  packages/hffmomo-extension-2.0.0.zip # 固定外层包（bootstrap + 启动更新器 + 模型脚本；1.0.x 旧包保留）
+  bootstrap/source/                    # 固定外层源码（bootstrap / updater / zip）
+  runtime/manifest.json                # 可更新内层运行时清单（当前 2.0.0）
+  runtime/packages/hffmomo-runtime-2.0.0.zip # 内层运行时包（DLL + 依赖 + 模型脚本）
+  source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
   hffmomo_models.json                  # 模型清单（schema 1，revision 11）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
@@ -45,8 +49,8 @@ models/
 
 | 项 | 值 |
 |---|---|
-| 扩展版本 | `1.0.5`（minHost 1） |
-| 扩展包 | 491,616 B，SHA-256 `dcc3b7312fb3124bda1384a7e9fa27a0ce0b2c8915f52ab0b5ad301788ac3b47` |
+| 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
+| 内层 runtime（可更新） | `2.0.0`，`hffmomo-runtime-2.0.0.zip` 489,467 B，SHA-256 `6daa808e0c0f55c178d569415fc4c20a878b32a04f2b4426c91ca4f8cf9930f8` |
 | 模型清单 | revision 11（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小 | data SHA-256 |
@@ -58,7 +62,8 @@ models/
 
 ## 更新规则（维护者）
 
-- **扩展**：新版本必须使用新 semver，新增包文件、更新 `manifest.json`，不覆盖已发布版本的 zip；改完跑 `verify_repo.py`。
+- **常规功能/性能更新只发内层 runtime**：改 `extensions/hffmomo/source/`，升 runtime 版本，新增 `runtime/packages/hffmomo-runtime-<新版本>.zip` 并更新 `runtime/manifest.json`；不覆盖旧版本 zip，**不要再改外层 `manifest.json`**（否则又会变成下次启动生效）。
+- **外层引导器 2.0.0 固定**：只承担启动时检查并加载新 runtime；仅破坏性更新机制变更时才考虑新外层版本。改完跑 `verify_repo.py`。
 - **模型**：覆盖对应 `models/<id>/` 文件后，更新 `hffmomo_models.json` 中 `files[].size` 与 `sha256`，并递增 `revision`。`installDir` 固定 `Human_Data/Workshop/Models/<id>`。
 - **禁止热覆盖运行中的模型 data**：先退出游戏，等下次启动自动更新，否则会 `archive:/CAB-... is corrupted!`。
 - **模型规范**：头部（不含帽子/头饰）整体等比放大到官方头顶高约 1.555 m 或略高，不拉长；手臂长度接近官方 0.728 m（可略短）；材质使用不透明 Geometry、ZWrite On、Blend Off，闭合部件 Cull Back，参考 Kipfel 亮度参数。
@@ -66,6 +71,7 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-24：**双层更新架构 2.0.0**（离线校验通过；运行时功能等同 1.0.5，模型清单 rev11 未变）：外层固定引导器 + 可更新内层 runtime；启动时同步弹出进度窗更新并在同一次启动直接加载新版，无需退出重进；更新失败自动回退本地可用版本。1.0.5 旧单层入口与历史包仍保留。
 - 2026-12-24：扩展 1.0.4 / 模型清单 revision 10（已离线校验，未实机）：
   - 新增模型 **Q版菲比**（作者 木子恶魔，`HFFChar_Feibi_v01`，optional）。`FeibiBody` 14,482 顶点 / 21,280 三角 + 独立后发 `FeibiHair` 2,845 顶点 / 5,432 三角 / 1 材质（一整片、不拆股），共 87 骨；`FeibiHairDriver` 后台 CPU 线程 `HFFMomo-FeibiHairSolver` 单链 4 关节整体飘动（根部固定，3 段动态），直立自然下垂、弯腰整片平行飘在身后并略上扬。等比放大使头顶（不含帽）1.60 m，手臂分段拉长至指尖 ±0.96 m（比官方略短）。
   - **Q版gimine 调整**：身高改按不含呆毛的真实头顶（猫耳尖）对齐官方 1.555 m，含呆毛顶部约 1.630 m（此前误把呆毛尖当头顶对齐，导致本体偏矮）；`JinmeiHairDriver` 在弯腰/趴下（胸 up Y 0.92→0.20）时把三条后发链平滑混合到菲比式统一后飘方向 + 略上扬的阻尼弹簧导向，直立仍保留原 Verlet 风/重力，尾巴不变。
