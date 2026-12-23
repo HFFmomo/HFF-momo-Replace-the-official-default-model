@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -36,13 +36,13 @@
       "files": [
         {
           "path": "models/HFFChar_Jinmei_v01/data",
-          "size": 5919301,
-          "sha256": "00e1c1ed926cbe066fa6344654aa4497c87e05126016e3ae3b81a82207ded447"
+          "size": 5880346,
+          "sha256": "f5453fcf8a8af3f0b47bbd1bc3e6c57f80594f8b8b4dd01a8aa605e2c8511fd8"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/metadata.json",
           "size": 580,
-          "sha256": "0a7b95f0dec751b5f4d98ddef509e558324eac68176ad5a97d43711b720c0be7"
+          "sha256": "fa0075fb05f406ef0d3b5f2c969100c56d6dd542c98e3400af7fa974dfde076e"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/thumbnail.png",
@@ -59,13 +59,13 @@
       "files": [
         {
           "path": "models/HFFChar_Nailong_v01/data",
-          "size": 2024131,
-          "sha256": "fedba63f846bc176a5556747d48e96854be898e54d87f4cdc17e111287c4a07c"
+          "size": 2024253,
+          "sha256": "1f6ed1cfc61da138967cba10eee5b9f9fae6abde866b81cd9ced9c45606dd639"
         },
         {
           "path": "models/HFFChar_Nailong_v01/metadata.json",
           "size": 498,
-          "sha256": "c0f5bdd8f65a2037a2493541b15941cacb1c0ca8b43ad660290201daf1ad2123"
+          "sha256": "6ee3d462c48a047843b2fffb3769feaf25e6b1f3e9e4bdab68d5fc45aefc838c"
         },
         {
           "path": "models/HFFChar_Nailong_v01/thumbnail.png",
