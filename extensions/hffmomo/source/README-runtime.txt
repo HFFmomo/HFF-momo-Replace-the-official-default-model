@@ -1,4 +1,4 @@
-HFFMomo Extension 1.0.3 for YxMod x64 extension host API v1
+HFFMomo Extension 1.0.4 for YxMod x64 extension host API v1
 -------------------------------------------------------------------
 This package is installed automatically by the YxMod extension host into
 <game>/HFFMomo/Extensions/hffmomo/versions/<version>_<sha8>/.
@@ -22,6 +22,30 @@ newest versions folder (an older valid version is kept).
 
 Included components: HFFMomo.Extension.dll, Deploy-HFFMomoModels.ps1 and
 unmodified HarmonyX / MonoMod / Mono.Cecil runtime dependencies.
+
+Version 1.0.4
+  * Added Q版菲比 (Feibi, model author 木子恶魔) support: FeibiBody is driven by RamuneDriver
+    with the standard 16 ragdoll segments; an independent FeibiHair SMR holds the rear hair as
+    ONE continuous sheet (2,845 verts / 5,432 tris, material 'hair', 87-bone shared skeleton).
+  * Added FeibiHairDriver: the single 4-joint rear-hair chain attach_HouHair_0..3 (root pinned,
+    3 dynamic joints) is simulated as one stiff ribbon on a dedicated background CPU thread
+    (HFFMomo-FeibiHairSolver, snapshot mailbox, one-frame latency, worker=True). No strand
+    splitting and no independent gravity droop: upright it hangs straight down along the torso;
+    as the chest bends forward the whole sheet blends to horizontal-behind + slight upward lift
+    (about 15 degrees at full bend) with light damped sway, so it floats parallel behind the back
+    instead of falling into the body. Feibi has no facial blendshape driver (source morphs unused).
+  * Feibi model itself is scaled so the head top (excluding hat) is 1.60 m, about 4.8 cm above the
+    official 1.552 m body; arm sleeves are stretched piecewise (arm 2.27x, hand 0.75x) so the
+    fingertip span is +-0.96 m (official +-0.9843 m, slightly shorter), shoulder-to-wrist ~0.691 m.
+    Materials follow Kipfel exposure: dim 0.88, fill and self-illumination x0.10, double-sided opaque.
+  * Jinmei update (model catalog revision 10): the baked overall scale now aligns the true head top
+    EXCLUDING the ahoge to the official 1.555 m (cat-ear tips = 1.555 m; ahoge tip ~1.630 m, runtime
+    localScale stays 1.35); fingertip span stays at +-0.7382 m (the requested 75% arm length).
+  * JinmeiHairDriver bent-float guide: upright hair/tail keep the Verlet wind+gravity behaviour; when
+    the torso bends forward / goes prone (chest-up Y falls 0.92 -> 0.20) the three rear-hair chains
+    blend to a Feibi-style common float direction behind the back with slight upward lift, damped
+    spring steering on the same background CPU worker (worker=True), so they float together instead
+    of scattering/hanging down into the body. Tail simulation is unchanged.
 
 Version 1.0.3
   * Q版gimine (Jinmei) hair is now an independent skinned part (JinmeiHair, 15,353 verts / 14,867 tris)

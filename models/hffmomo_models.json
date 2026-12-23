@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 8,
+  "revision": 10,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -37,13 +37,13 @@
       "files": [
         {
           "path": "models/HFFChar_Jinmei_v01/data",
-          "size": 5911935,
-          "sha256": "dc3945e3b402e93134058cb601670899fa0de1a4575d5e6c037630f2439678f3"
+          "size": 5912866,
+          "sha256": "8a4a7ff26e8fecca503fb15b02774427239e1f41b45ccbc4a974d3bec84f3d81"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/metadata.json",
-          "size": 1025,
-          "sha256": "6d95480ff2bb204a07c0221054c6dcfa3be0496aea52e8baa3f6615def41e34a"
+          "size": 1266,
+          "sha256": "21e1db1627adfd147e0d2fd0303528f3901c1ca000e53ebf65fe589f84df1941"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/thumbnail.png",
@@ -76,6 +76,30 @@
         }
       ],
       "author": "宾格洛"
+    },
+    {
+      "id": "HFFChar_Feibi_v01",
+      "title": "Q版菲比",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Feibi_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Feibi_v01/data",
+          "size": 1326220,
+          "sha256": "7f1ccc09712a9936001e85e90ef06ce49c009d8fe359ccd8405195f1399c4fd7"
+        },
+        {
+          "path": "models/HFFChar_Feibi_v01/metadata.json",
+          "size": 1057,
+          "sha256": "d7611978d2b4262f7c4091097b6a8f0b7af84030d2ef91e9613361ee9a644946"
+        },
+        {
+          "path": "models/HFFChar_Feibi_v01/thumbnail.png",
+          "size": 114214,
+          "sha256": "b539fd60df17efb9db2ad627d56072b205b4d3a6c985f79bf19c27c5f92fb7b7"
+        }
+      ],
+      "author": "木子恶魔"
     }
   ]
 }

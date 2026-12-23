@@ -51,6 +51,14 @@ namespace HFFHairPatch
         private const float TailAirDrag = 6.5f;
         private const float TailMaxSpeed = 2.2f;
         private const float TailGroundOffset = 0.055f;
+        // 2026-12-24: when the torso bends forward / goes prone (chest up Y drops), rear hair switches from
+        // upright Verlet wind/gravity to a Feibi-style common float guide behind the back. All rear strands use
+        // the same world-space float direction and spring toward it, so they stay parallel floating instead of
+        // scattering and hanging down through the body.
+        private const float FloatBendLift = 0.28f;
+        private const float FloatSpringK = 160f;
+        private const float FloatDampC = 15f;
+        private const float FloatSwaySide = 0.030f;
         private const float SubstepSeconds = 0.020f;
         private const int MaxSubsteps = 2;
         // Culling LOD: inside NearAlwaysDistance always simulate (local player / close remote);
@@ -547,6 +555,7 @@ namespace HFFHairPatch
             Vector3 downLocal = invRefRot * Vector3.down;
             Vector3 upToLocal = w2l.MultiplyVector(Vector3.up);
             float upright = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.25f, 0.80f, jobChestUpY));
+            float floatBend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.92f, 0.20f, jobChestUpY));
             float floorBase = jobFloorBase;
             float floorLimit = floorBase + GroundMargin;
             int sub = Mathf.Clamp(Mathf.CeilToInt(frameDt / SubstepSeconds), 1, MaxSubsteps);
@@ -587,8 +596,23 @@ namespace HFFHairPatch
                     float windScale = upright * rootWind * (0.8f + 0.2f * md);
                     Vector3 acc = downLocal * (-Gravity) + (back * (WindBack * gust) + sideDir * (WindSide * side) + upLocal * lift) * windScale;
                     Vector3 old = curPos[i];
+                    Vector3 prevP = prevPos[i];
                     prevPos[i] = old;
-                    curPos[i] = old + vel + acc * h2;
+                    Vector3 nextPos = old + vel + acc * h2;
+                    if (floatBend > 0.0001f)
+                    {
+                        int pIndex = parentIndex[i];
+                        Vector3 fAnchor = (pIndex >= 0 && pIndex < bones.Length && isDynamic[pIndex]) ? curPos[pIndex] : pinnedPos[pIndex];
+                        float floatSway = FloatSwaySide * Mathf.Sin(t * 1.8f) + 0.012f * Mathf.Sin(t * 3.3f + 0.6f);
+                        Vector3 floatDir = back + upLocal * (FloatBendLift * (0.35f + 0.65f * floatBend)) + sideDir * (floatSway * (0.45f + 0.55f * floatBend));
+                        if (floatDir.sqrMagnitude > 1e-8f) floatDir.Normalize(); else floatDir = back;
+                        Vector3 fTarget = fAnchor + floatDir * restLen[i];
+                        Vector3 fVel = (old - prevP) * Mathf.Exp(-FloatDampC * h);
+                        float fvm = fVel.magnitude; float fmaxStep = MaxSpeed * h; if (fvm > fmaxStep) fVel *= fmaxStep / fvm;
+                        Vector3 floatPos = old + fVel + (fTarget - old) * (FloatSpringK * h2);
+                        nextPos = nextPos * (1f - floatBend) + floatPos * floatBend;
+                    }
+                    curPos[i] = nextPos;
                 }
                 // 2) Distance constraints + analytic capsule / ground contacts.
                 for (int it = 0; it < (int)SolverIterations; it++)

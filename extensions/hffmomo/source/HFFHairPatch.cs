@@ -121,11 +121,13 @@ namespace HFFHairPatch
         private const int DriverCount = 16;
         private KipfelHairDriver hairDriver;
         private JinmeiHairDriver jinmeiHairDriver;
+        private FeibiHairDriver feibiHairDriver;
         public Transform[] Bones { get { return bones; } }
         public Vector3[] RestPos { get { return restPos; } }
         public int[] ParentIndex { get { return parentIndex; } }
         public void SetHairDriver(KipfelHairDriver hd) { hairDriver = hd; }
         public void SetJinmeiHairDriver(JinmeiHairDriver hd) { jinmeiHairDriver = hd; }
+        public void SetFeibiHairDriver(FeibiHairDriver hd) { feibiHairDriver = hd; }
         // Lowest world-space Y of the 16 HFF ragdoll segments; used as a robust floor estimate for the hair solver.
         public float LowestSegmentY()
         {
@@ -340,6 +342,7 @@ namespace HFFHairPatch
             // RamuneDriver overwrites every bone; KipfelHairDriver then overrides only the hair bones.
             if (hairDriver != null) hairDriver.Simulate(Time.unscaledDeltaTime);
             if (jinmeiHairDriver != null) jinmeiHairDriver.Simulate(Time.unscaledDeltaTime);
+            if (feibiHairDriver != null) feibiHairDriver.Simulate(Time.unscaledDeltaTime);
             if (useFk && armLogCount < 5)
             {
                 armLogTimer += Time.unscaledDeltaTime;
@@ -657,6 +660,7 @@ namespace HFFHairPatch
             // v8.2: Kipfel is a little smaller than HFF's native models; enlarge the whole visual rig by 10% about the ground origin. Driver math stays in unscaled local space.
             bool isKipfel = model.gameObject.name.StartsWith("HFFChar_Kipfel", StringComparison.Ordinal);
             bool isJinmei = model.gameObject.name.StartsWith("HFFChar_Jinmei", StringComparison.Ordinal);
+            bool isFeibi = model.gameObject.name.StartsWith("HFFChar_Feibi", StringComparison.Ordinal);
             if (isJinmei) tr.localScale = new Vector3(1.35f, 1.35f, 1.35f);
             else tr.localScale = isKipfel ? new Vector3(1.1f, 1.1f, 1.1f) : Vector3.one;
             if (isKipfel) Debug.Log("[HFFHairPatch] Kipfel visual rig scale set to " + tr.localScale.x.ToString("F2") + " (v8.2, whole model +10% about ground origin)");
@@ -664,6 +668,7 @@ namespace HFFHairPatch
             Transform bodyT = tr.Find("RamuneBody");
             if (bodyT == null) bodyT = tr.Find("KipfelBody");
             if (bodyT == null) bodyT = tr.Find("JinmeiBody");
+            if (bodyT == null) bodyT = tr.Find("FeibiBody");
             SkinnedMeshRenderer smr = bodyT != null ? bodyT.GetComponent<SkinnedMeshRenderer>() : null;
             if (smr == null) smr = model.GetComponentInChildren<SkinnedMeshRenderer>(true);
             if (smr == null || smr.bones == null || smr.bones.Length == 0) throw new Exception("HFFChar_: RamuneBody SkinnedMeshRenderer/bones missing");
@@ -705,7 +710,25 @@ namespace HFFHairPatch
             }
             // Facial driver is model-specific: Kipfel uses 10 mood shapes; Jinmei Q uses its own
             // 8 native shapes (Blink / BlinkLeft / BlinkRight / Mouth A I U E O).
-            if (smr.sharedMesh != null && smr.sharedMesh.blendShapeCount > 0)
+            // Feibi Q: independent FeibiHair SMR (one continuous rear-hair sheet, 87-bone shared skeleton).
+            // A single 4-joint chain attach_HouHair_0..3 is simulated as ONE stiff ribbon on a background
+            // CPU thread (FeibiHairDriver); when bent forward it floats parallel behind the back, slightly up.
+            if (isFeibi)
+            {
+                Transform fhairT = tr.Find("FeibiHair");
+                if (fhairT != null)
+                {
+                    SkinnedMeshRenderer fhairSmr = fhairT.GetComponent<SkinnedMeshRenderer>();
+                    if (fhairSmr != null)
+                    {
+                        FeibiHairDriver fhairDrv = model.gameObject.GetComponent<FeibiHairDriver>();
+                        if (fhairDrv == null) fhairDrv = model.gameObject.AddComponent<FeibiHairDriver>();
+                        fhairDrv.Initialize(driver, fhairSmr);
+                        driver.SetFeibiHairDriver(fhairDrv);
+                    }
+                }
+            }
+            if (!isFeibi && smr.sharedMesh != null && smr.sharedMesh.blendShapeCount > 0)
             {
                 if (isJinmei)
                 {
