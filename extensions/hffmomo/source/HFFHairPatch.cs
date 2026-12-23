@@ -539,7 +539,7 @@ namespace HFFHairPatch
     //   floor estimate follows the lowest HFF ragdoll segment. Hat bones/mesh are never touched.
     public sealed class KipfelHairDriver : MonoBehaviour
     {
-        private struct Capsule { public Vector3 a; public Vector3 b; public float r; }
+        private struct Capsule { public Vector3 a; public Vector3 b; public float r; public Vector3 center; public float boundR2; }
         private const int CapsuleCount = 14;
         private RamuneDriver driver;
         private Transform[] bones;
@@ -563,6 +563,7 @@ namespace HFFHairPatch
         private Quaternion[] pinnedRot;
         private Quaternion[] simRot;
         private Capsule[] capsules;
+        private bool[] anchorInside;
         private int headIndex = -1;
         private int iHips = -1, iChest = -1, iNeck = -1;
         private int[] iSh = new int[2], iEl = new int[2], iWr = new int[2];
@@ -587,6 +588,9 @@ namespace HFFHairPatch
         private const float TailAirDrag = 6.5f;
         private const float TailMaxSpeed = 2.2f;
         private const float TailGroundOffset = 0.055f;
+        // v7.5 performance: cap integration substeps and collide only against capsules near each joint. Geometry is unchanged.
+        private const float SubstepSeconds = 0.020f;
+        private const int MaxSubsteps = 2;
 
         private static bool IsHairName(string nm)
         {
@@ -685,9 +689,10 @@ namespace HFFHairPatch
             collisionsEnabled = iHips >= 0 && iChest >= 0 && iNeck >= 0;
             for (int s = 0; s < 2; s++) collisionsEnabled = collisionsEnabled && iSh[s] >= 0 && iEl[s] >= 0 && iWr[s] >= 0 && iLegHip[s] >= 0 && iLegKnee[s] >= 0 && iLegAnkle[s] >= 0 && iLegToe[s] >= 0;
             capsules = new Capsule[CapsuleCount];
+            anchorInside = new bool[CapsuleCount];
             hasState = false; loggedFirstFrame = false; simTime = 0f;
             if (tailCount != 6 || tailDyn != 4) Debug.LogWarning("[HFFHairPatch] Kipfel tail bones not in expected layout: tailBones=" + tailCount + " tailDynamic=" + tailDyn);
-            Debug.Log("[HFFHairPatch] Kipfel hair+tail solver v7.4 initialized: locref=pelvis(downhill) hair=" + (hairCount - tailCount) + " tailBones=" + tailCount + " tailDynamic=" + tailDyn + " dynamic=" + dynamicOrder.Length + " pinned=" + pinnedOrder.Length + " roots=" + rootCount + " headIdx=" + headIndex + " smr=" + hr.name + " capsuleBonesOk=" + collisionsEnabled + " badPinParent=" + pinBad + " badPrimary=" + primBad + " wind=" + WindBack + " gravity=" + Gravity + " tailWind=" + TailWindBack + " tailWag=" + TailWagSide + " tailDrag=" + TailAirDrag);
+            Debug.Log("[HFFHairPatch] Kipfel hair+tail solver v7.5-perf initialized: locref=pelvis(downhill) hair=" + (hairCount - tailCount) + " tailBones=" + tailCount + " tailDynamic=" + tailDyn + " dynamic=" + dynamicOrder.Length + " pinned=" + pinnedOrder.Length + " roots=" + rootCount + " headIdx=" + headIndex + " smr=" + hr.name + " capsuleBonesOk=" + collisionsEnabled + " badPinParent=" + pinBad + " badPrimary=" + primBad + " wind=" + WindBack + " gravity=" + Gravity + " tailWind=" + TailWindBack + " tailWag=" + TailWagSide + " tailDrag=" + TailAirDrag + " substepSeconds=" + SubstepSeconds + " maxSubsteps=" + MaxSubsteps + " nearCapsuleBroadphase=sphere");
         }
 
         private Vector3 PosOf(int i)
@@ -733,7 +738,12 @@ namespace HFFHairPatch
 
         private void AddCapsule(ref int k, Vector3 a, Vector3 b, float r)
         {
-            capsules[k].a = a; capsules[k].b = b; capsules[k].r = r; k++;
+            Capsule cap;
+            cap.a = a; cap.b = b; cap.r = r;
+            cap.center = (a + b) * 0.5f;
+            float br = (b - a).magnitude * 0.5f + r + 1e-4f;
+            cap.boundR2 = br * br;
+            capsules[k] = cap; k++;
         }
 
         private void UpdateCapsules(Matrix4x4 w2l)
@@ -766,9 +776,14 @@ namespace HFFHairPatch
 
         private static bool PushOut(Vector3 p, Capsule c, out Vector3 normal, out float depth)
         {
-            Vector3 cp = ClosestOnSegment(p, c.a, c.b); Vector3 dv = p - cp; float dist = dv.magnitude;
-            if (dist < c.r - 1e-5f)
+            // Cheap bounding-sphere rejection: a capsule is wholly inside the sphere around its midpoint.
+            Vector3 dc = p - c.center;
+            if (dc.sqrMagnitude > c.boundR2) { normal = Vector3.zero; depth = 0f; return false; }
+            Vector3 cp = ClosestOnSegment(p, c.a, c.b); Vector3 dv = p - cp;
+            float rr = c.r - 1e-5f; float dsq = dv.sqrMagnitude;
+            if (dsq < rr * rr)
             {
+                float dist = Mathf.Sqrt(dsq);
                 depth = c.r - dist;
                 if (dist > 1e-6f) normal = dv / dist; else normal = new Vector3(0f, 0f, -1f);
                 return true;
@@ -778,7 +793,8 @@ namespace HFFHairPatch
 
         private static bool InsideCapsule(Vector3 p, Capsule c)
         {
-            Vector3 cp = ClosestOnSegment(p, c.a, c.b); return (p - cp).sqrMagnitude < (c.r - 1e-4f) * (c.r - 1e-4f);
+            Vector3 dc = p - c.center; if (dc.sqrMagnitude > c.boundR2) return false;
+            Vector3 cp = ClosestOnSegment(p, c.a, c.b); float ir = c.r - 1e-4f; return (p - cp).sqrMagnitude < ir * ir;
         }
 
         private static Quaternion SafeFromTo(Vector3 from, Vector3 to)
@@ -834,6 +850,7 @@ namespace HFFHairPatch
             Vector3 sideDir = invRefRot * sideW;
             Vector3 upLocal = invRefRot * Vector3.up;
             Vector3 downLocal = invRefRot * Vector3.down;
+            Vector3 upToLocal = w2l.MultiplyVector(Vector3.up);
             // Back wind only while the torso is upright. Bent over / on all fours gravity alone lets the hair hang
             // straight down; otherwise the backward wind would press it into the belly or legs.
             float upright = 0f;
@@ -847,7 +864,7 @@ namespace HFFHairPatch
             float floorBase = driver.LowestSegmentY() - 0.05f;
             if (float.IsNaN(floorBase) || float.IsInfinity(floorBase)) floorBase = 0f;
             float floorLimit = floorBase + GroundMargin;
-            int sub = Mathf.Clamp(Mathf.CeilToInt(frameDt / 0.012f), 1, 3);
+            int sub = Mathf.Clamp(Mathf.CeilToInt(frameDt / SubstepSeconds), 1, MaxSubsteps);
             float h = frameDt / sub;
             float h2 = h * h;
             float dragFactor = Mathf.Exp(-AirDrag * h);
@@ -918,22 +935,25 @@ namespace HFFHairPatch
                                 Vector3 nrm; float depth;
                                 if (PushOut(Pi, capsules[c], out nrm, out depth)) Pi += nrm * (depth + 0.006f);
                             }
+                            // The anchor does not change during this joint's segment sweep; evaluate its 14 capsule masks once.
+                            for (int c = 0; c < capsules.Length; c++) anchorInside[c] = InsideCapsule(anchor, capsules[c]);
                             for (int f = 0; f < 3; f++)
                             {
                                 float frac = f == 0 ? 0.35f : (f == 1 ? 0.65f : 0.88f);
                                 Vector3 S = anchor + (Pi - anchor) * frac;
                                 for (int c = 0; c < capsules.Length; c++)
                                 {
-                                    if (InsideCapsule(anchor, capsules[c])) continue;
+                                    if (anchorInside[c]) continue;
                                     Vector3 nrm; float depth;
                                     if (PushOut(S, capsules[c], out nrm, out depth)) Pi += nrm * ((depth + 0.006f) / frac);
                                 }
                             }
                         }
-                        // Ground stays a world-space horizontal plane: clamp in world space, then return to pelvis frame.
-                        Vector3 PiW = l2w.MultiplyPoint3x4(Pi);
+                        // Ground stays a world-space horizontal plane. Evaluate world Y from the affine row, then lift
+                        // directly along the pelvis-local direction of world +Y (equiv. to w2l * (world+up*delta), no scale assumptions).
+                        float worldY = l2w.m10 * Pi.x + l2w.m11 * Pi.y + l2w.m12 * Pi.z + l2w.m13;
                         float limitY = floorLimit + (isTail[i] ? TailGroundOffset : 0f);
-                        if (PiW.y < limitY) { PiW.y = limitY; Pi = w2l.MultiplyPoint3x4(PiW); }
+                        if (worldY < limitY) Pi += upToLocal * (limitY - worldY);
                         if (float.IsNaN(Pi.x) || float.IsNaN(Pi.y) || float.IsNaN(Pi.z) || float.IsInfinity(Pi.x) || float.IsInfinity(Pi.y) || float.IsInfinity(Pi.z))
                         {
                             int r = rootId[i]; Vector3 fallback = restLen[i] > 1e-6f ? restOff[i] / restLen[i] : Vector3.down;
@@ -989,8 +1009,8 @@ namespace HFFHairPatch
                 loggedFirstFrame = true;
                 Vector3 tip = curPos[dynamicOrder.Length > 0 ? dynamicOrder[dynamicOrder.Length - 1] : hairOrder[0]];
                 Vector3 tipWorld = l2w.MultiplyPoint3x4(tip);
-                Debug.Log(string.Format("[HFFHairPatch] Kipfel hair+tail solver v7.4 first frame: ref=pelvis(downhill) floorBase={0:F3} floorLimit={1:F3} upright={2:F2} sub={3} h={4:F4} dyn={5} tipWorld={6} tipLocal={7}", floorBase, floorLimit, upright, sub, h, dynamicOrder.Length, tipWorld.ToString("F3"), tip.ToString("F3")));
-                Debug.Log("[HFFHairPatch] Kipfel tail dynamics v7.4 active: dynamicJoints=4 (shippo3..6), pinnedRoot=shippo1..2, tailWind=" + TailWindBack + " tailWag=" + TailWagSide + " tailDrag=" + TailAirDrag + " maxSpeed=" + TailMaxSpeed + " groundOffset=" + TailGroundOffset);
+                Debug.Log(string.Format("[HFFHairPatch] Kipfel hair+tail solver v7.5-perf first frame: ref=pelvis(downhill) floorBase={0:F3} floorLimit={1:F3} upright={2:F2} sub={3} h={4:F4} dyn={5} tipWorld={6} tipLocal={7}", floorBase, floorLimit, upright, sub, h, dynamicOrder.Length, tipWorld.ToString("F3"), tip.ToString("F3")));
+                Debug.Log("[HFFHairPatch] Kipfel tail dynamics v7.5-perf active: dynamicJoints=4 (shippo3..6), pinnedRoot=shippo1..2, tailWind=" + TailWindBack + " tailWag=" + TailWagSide + " tailDrag=" + TailAirDrag + " maxSpeed=" + TailMaxSpeed + " groundOffset=" + TailGroundOffset);
             }
         }
     }
