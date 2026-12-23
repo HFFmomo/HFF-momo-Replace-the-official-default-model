@@ -1,4 +1,4 @@
-HFFMomo Extension 1.0.1 for YxMod x64 extension host API v1
+HFFMomo Extension 1.0.2 for YxMod x64 extension host API v1
 -------------------------------------------------------------------
 This package is installed automatically by the YxMod extension host into
 <game>/HFFMomo/Extensions/hffmomo/versions/<version>_<sha8>/.
@@ -23,9 +23,17 @@ newest versions folder (an older valid version is kept).
 Included components: HFFMomo.Extension.dll, Deploy-HFFMomoModels.ps1 and
 unmodified HarmonyX / MonoMod / Mono.Cecil runtime dependencies.
 
+Version 1.0.2
+ * Kipfel hair/tail physics now runs asynchronously on a dedicated background
+   CPU thread per visible Kipfel. The main thread only snapshots the rigid bones,
+   applies the latest solved pose in pelvis-local space (one frame latency, still
+   attached while moving), and never waits for the solver.
+ * Distance / visibility LOD: beyond 18 m a Kipfel is not simulated at all; beyond
+   4.5 m instances outside the main camera frustum are skipped. Skipped hair stays
+   rigid with the skull and resets to a clean state when visible again.
+ * Visual wind, gravity, damping, collision shapes and the tail parameters are
+   unchanged from 1.0.1.
+
 Version 1.0.1
- * Kipfel hair/tail performance pass: integrates with at most 2 substeps
-   (doubling the substep budget instead of adding a third below 60 fps),
-   rejects distant body capsules with bounding-sphere tests, evaluates the
-   fixed-anchor inside test once per joint, and clamps ground in local space.
-   Visual parameters and collision shapes are unchanged.
+ * Bounded substeps (max 2), capsule bounding-sphere broadphase, precomputed
+   anchor-inside masks and affine ground clamp.

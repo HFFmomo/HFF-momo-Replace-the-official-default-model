@@ -6,7 +6,7 @@ using HFFHairPatch;
 
 namespace HFFMomo.Extension
 {
-    // Stable YxMod extension entry point. Version 1.0.1 adds the Kipfel hair/tail performance pass to the 1.0.0 feature set.
+    // Stable YxMod extension entry point. Version 1.0.2 moves Kipfel hair/tail solving to a background CPU thread and culls far/off-screen instances.
     // Everything below is owned/updated by the HFFMomo repository, never by YxMod.
     public sealed class HFFMomoExtension : IYxExtension
     {
