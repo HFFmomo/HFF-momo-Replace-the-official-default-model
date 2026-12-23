@@ -3,12 +3,12 @@
   "workshopId": 0,
   "title": "Q版gimine",
   "author": "bruce5800",
-  "description": "Q版gimine（原金妹 Q 版）本地转换，模型作者：bruce5800。紫发猫耳Q版模型：JinmeiBody（62,357 顶点 / 73,112 三角形 / 9 材质）+ 独立头发 JinmeiHair（15,353 顶点 / 14,867 三角形，与身体共用 tripo 材质），合计 77,710 顶点 / 87,979 三角形 / 49 根骨骼，由 HFF 16 段布娃娃驱动。独立头发与尾巴由后台 CPU 线程做风/重力/碰撞模拟（JinmeiHairDriver）；原生双眼/左右眨眼、A I U E O 口型，按住 Alt + 滚轮切换专属表情；新增 EarFoldL/EarFoldR 猫耳趴耳/立起形状并随机快速趴耳；手臂缩短 1/4，头身整体等比放大到官方原版头顶高度（1.555m）。请勿在涂装界面保存该模型。",
+  "description": "Q版gimine（原金妹 Q 版）本地转换，模型作者：bruce5800。紫发猫耳Q版模型：JinmeiBody（62,357 顶点 / 73,112 三角形 / 9 材质）+ 独立头发 JinmeiHair（15,353 顶点 / 14,867 三角形，与身体共用 tripo 材质），合计 77,710 顶点 / 87,979 三角形 / 49 根骨骼，由 HFF 16 段布娃娃驱动。独立头发与尾巴由后台 CPU 线程做风/重力/碰撞模拟（JinmeiHairDriver）；原生双眼/左右眨眼、A I U E O 口型，按住 Alt + 滚轮切换专属表情；EarFoldL/EarFoldR 猫耳趴耳/立起形状（耳根固定、外耳渐变弯折，随机快速趴耳）；手臂缩短 1/4，头身整体等比放大到官方原版头顶高度（1.555m）。请勿在涂装界面保存该模型。",
   "specialDescription": "",
   "typeTags": 1,
   "playerTags": 7,
   "themeTags": "",
   "flags": 0,
-  "hash": 6745516258313881849,
+  "hash": 3670540547534869237,
   "model": "HFFChar_Jinmei"
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 7,
+  "revision": 8,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -37,13 +37,13 @@
       "files": [
         {
           "path": "models/HFFChar_Jinmei_v01/data",
-          "size": 5922123,
-          "sha256": "9de5dc1a5e4fdc2cab42748fb0aba2f2fda5f74e73669e97c30e0226d102f4a7"
+          "size": 5911935,
+          "sha256": "dc3945e3b402e93134058cb601670899fa0de1a4575d5e6c037630f2439678f3"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/metadata.json",
-          "size": 993,
-          "sha256": "d568b8474333ed4d90108ca20b0e5104fa4c49bbe011f540b27c407f2cc923f3"
+          "size": 1025,
+          "sha256": "6d95480ff2bb204a07c0221054c6dcfa3be0496aea52e8baa3f6615def41e34a"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/thumbnail.png",
