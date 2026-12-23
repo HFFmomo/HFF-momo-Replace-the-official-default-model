@@ -1,12 +1,8 @@
 # HFF-momo：Human Fall Flat 角色模型 · 一键部署 + 启动时自动更新
 
-> **2026-12-23 当前 BepInEx 版本（插件 0.9.2-local）**：本仓库现在是 HFFMomo 的维护源头。BepInEx x64 插件、源码快照、版本清单在 [`bepinex/plugin/`](bepinex/plugin/)（当前 `HFFMomo.Plugin.dll` 102,400 B，SHA256 `91520518bbc97f88b74939b8a7ff2295f02dcfb23094953f93fc3783195ee268`，含 Kipfel/金妹表情联机同步）；模型与模型清单在 `models/`。YxMod 侧只负责提供 BepInEx 加载/扩展入口，不再把 HFFMomo 功能反复写进 YxMod；后续插件更新也从本仓库清单拉取。
+> **2026-12-23 当前：YxMod 扩展（Host API v1，不再依赖 BepInEx）**：本仓库是 HFFMomo 的维护源头。扩展清单 [`extensions/hffmomo/manifest.json`](extensions/hffmomo/manifest.json) 指向自包含扩展包 `extensions/hffmomo/packages/hffmomo-extension-1.0.0.zip`（含 `HFFMomo.Extension.dll`、模型自动部署脚本与无修改的 HarmonyX/MonoMod 运行库），源码在 [`extensions/hffmomo/source/`](extensions/hffmomo/source/)。YxMod x64 只提供一次性的通用扩展宿主与稳定契约；玩家启动后，宿主从本仓库读取清单并自动安装/更新扩展，扩展到游戏目录 `HFFMomo/Extensions/hffmomo/`，模型由扩展按 `models/hffmomo_models.json` 下载到 `Human_Data/Workshop/Models/`，下次启动无需重复下载。下载顺序为 **Gitee 优先 → GitHub raw → jsDelivr**；Gitee 缺失或落后时自动回退。模型与清单在 `models/`。
 >
-> **下面 v8.4 章节仅为旧静态 DLL / 旧一键安装器历史归档**，其中的 `autoupdate.txt`、`releases/HFFMomo_Setup_v8.4.zip` 不适用于 BepInEx 0.9.2 插件。下载顺序以 Gitee 为首选，Gitee 缺失或落后时由脚本回退 GitHub raw 与 jsDelivr；Gitee 仓库需与 GitHub main 同步后才会出现 `bepinex/plugin/` 最新文件。
-
-当前发布：**v8.4（历史归档）**（Kipfel 全身模型整体放大 1.1 倍 + 按住 Ctrl + 滚轮切换表情 + 层级式手臂重定向、手随前臂 + 头发/尾巴动态 + 无 Mod 玩家默认小人兜底，游戏 Build `v109791198`，Unity 2017.4.13f1，Steam 版）。
-
-> **v8.5-local（BepInEx 迁移本地验证归档，非自动更新版）**：BepInEx/Harmony 加载、Alt+滚轮切表情、手掌朝向修复的本地验证源码与交接包已归档在 [`bepinex/v8.5-local/`](bepinex/v8.5-local/) 与 [`releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip`](releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip)。该版本尚未接入本仓库的自动更新器/一键安装器，下面的公开稳定发布与 `autoupdate.txt` 仍为 **v8.4（静态 DLL 方案）**，请勿把本归档手动覆盖进正在使用的旧安装；详见[第九节](#九v85-local-bepinex-迁移本地验证归档)。
+> **历史归档（不用于当前安装）**：`bepinex/plugin/` 是 BepInEx 0.9.2 阶段的插件与源码快照；下面的 v8.4 章节是旧静态 DLL/一键安装器；`bepinex/v8.5-local/` 是更早的迁移交接归档。本仓库不发布 YxMod/BepInEx 整合包，也不修改 YxMod 安装。
 
 从 v8.0 开始玩家不再需要保留本地启动器或反复下载脚本：
 **新玩家只需下载一次 zip、双击一次「一键部署.bat」，之后每次启动游戏自动从本仓库检查并更新。**
