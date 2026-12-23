@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -18,19 +18,20 @@
         },
         {
           "path": "models/HFFChar_Kipfel_v01/metadata.json",
-          "size": 551,
-          "sha256": "aeaf0503b18ca67e1cbb6f15fae33a6465de5fbd0ef0b2fda6d777b6778ed33c"
+          "size": 594,
+          "sha256": "54cceeb3f47a42271a49904c2abb4c3598b870b1200363966eb72c68fee35125"
         },
         {
           "path": "models/HFFChar_Kipfel_v01/thumbnail.png",
           "size": 138746,
           "sha256": "f543aec9fe27e1c398695f7fe6fcdbc8dccd41c11b83f3f989473da69f6ca100"
         }
-      ]
+      ],
+      "author": "银河9612"
     },
     {
       "id": "HFFChar_Jinmei_v01",
-      "title": "金妹 · Q版",
+      "title": "Q版gimine",
       "required": false,
       "installDir": "Human_Data/Workshop/Models/HFFChar_Jinmei_v01",
       "files": [
@@ -41,15 +42,16 @@
         },
         {
           "path": "models/HFFChar_Jinmei_v01/metadata.json",
-          "size": 580,
-          "sha256": "fa0075fb05f406ef0d3b5f2c969100c56d6dd542c98e3400af7fa974dfde076e"
+          "size": 641,
+          "sha256": "5283df7007a026818bed94a4ed30a14fce3675a22eb791916533ad275be402e1"
         },
         {
           "path": "models/HFFChar_Jinmei_v01/thumbnail.png",
           "size": 208876,
           "sha256": "9cc32dd0d0da29bd66dd6f95bf50739aec719fdbb7c4d2bf2169233daae0cd2d"
         }
-      ]
+      ],
+      "author": "bruce5800"
     },
     {
       "id": "HFFChar_Nailong_v01",
@@ -64,15 +66,16 @@
         },
         {
           "path": "models/HFFChar_Nailong_v01/metadata.json",
-          "size": 498,
-          "sha256": "6ee3d462c48a047843b2fffb3769feaf25e6b1f3e9e4bdab68d5fc45aefc838c"
+          "size": 550,
+          "sha256": "9a2b3bdc9bbd2edf41b5103f1b92921a126fa5f5c3d5b8a781126de94ccdf2c7"
         },
         {
           "path": "models/HFFChar_Nailong_v01/thumbnail.png",
           "size": 236250,
           "sha256": "aab95dd55c4f391c2ff6da596a0639594d1ff6d1cf2ea8c3b56a4b5874eb4a2c"
         }
-      ]
+      ],
+      "author": "宾格洛"
     }
   ]
 }
