@@ -49,6 +49,29 @@
           "sha256": "9cc32dd0d0da29bd66dd6f95bf50739aec719fdbb7c4d2bf2169233daae0cd2d"
         }
       ]
+    },
+    {
+      "id": "HFFChar_Nailong_v01",
+      "title": "奶龙 · 全身模型",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Nailong_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Nailong_v01/data",
+          "size": 2024341,
+          "sha256": "60ee58f6dbf894feb74cee39bbc3fa3fa266c800d52e834717a20e790a394f7d"
+        },
+        {
+          "path": "models/HFFChar_Nailong_v01/metadata.json",
+          "size": 468,
+          "sha256": "81bbf8b6191b5fef627578c8343708a7ebb8769c86ddef9aff3e7685814d3b38"
+        },
+        {
+          "path": "models/HFFChar_Nailong_v01/thumbnail.png",
+          "size": 236250,
+          "sha256": "aab95dd55c4f391c2ff6da596a0639594d1ff6d1cf2ea8c3b56a4b5874eb4a2c"
+        }
+      ]
     }
   ]
 }
