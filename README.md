@@ -7,7 +7,7 @@
 | 游戏内模型名 | 目录 id | 模型作者 | 说明 |
 |---|---|---|---|
 | Kipfel · 全身初版 | `HFFChar_Kipfel_v01` | **银河9612** | 43,799 顶点 / 25 材质 / 173 骨；三分件（Body / Hair / Hat），头发与尾巴物理、自然眨眼、Alt+滚轮表情轮盘 |
-| **Q版gimine**（原金妹 Q 版） | `HFFChar_Jinmei_v01` | **bruce5800** | 77,710 顶点 / 87,979 三角 / 9 材质 / 49 骨 / 8 个表情形态；Alt+滚轮 9 模式（默认 / 闭眼 / 左右眨眼 / 5 口型）；整体放大到官方头高、手臂接近官方长度 |
+| **Q版gimine**（原金妹 Q 版） | `HFFChar_Jinmei_v01` | **bruce5800** | 77,710 顶点 / 87,979 三角 / 9 材质 / 49 骨 / 10 个形态（8 个脸部表情 + 2 个猫耳趴耳）；独立 `JinmeiHair` 分件，头发与尾巴后台 CPU 物理，猫耳随机快速趴耳/立耳；Alt+滚轮 9 模式（默认 / 闭眼 / 左右眨眼 / 5 口型）；整体放大到官方头高、手臂在上一版基础上缩短 1/4 |
 | 奶龙 · 全身模型 | `HFFChar_Nailong_v01` | **宾格洛** | 22,686 顶点 / 36,001 三角 / 1 材质 / 36 骨；高 1.62 m，双臂拉长约 25% 对齐 HFF 手位；无表情、无独立头发物理 |
 
 > 模型版权归各位原作者所有：本仓库仅提供面向《Human Fall Flat》的本地外观转换与驱动适配，仅供个人娱乐，请勿商用或二次分发模型资产。
@@ -29,11 +29,11 @@
 
 ```text
 extensions/hffmomo/
-  manifest.json                        # 扩展宿主清单（当前 1.0.2）
-  packages/hffmomo-extension-1.0.2.zip # 扩展包（含 DLL + 依赖 + 模型下载脚本）
+  manifest.json                        # 扩展宿主清单（当前 1.0.3）
+  packages/hffmomo-extension-1.0.3.zip # 扩展包（含 DLL + 依赖 + 模型下载脚本）
   source/                              # 扩展 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 6）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 7）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -43,14 +43,14 @@ models/
 
 | 项 | 值 |
 |---|---|
-| 扩展版本 | `1.0.2`（minHost 1） |
-| 扩展包 | 480,742 B，SHA-256 `89c8b72bb4afeab9a20c661e18d09397bd451d86ea50c707e89d7ccfd1afd756` |
-| 模型清单 | revision 6（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
+| 扩展版本 | `1.0.3`（minHost 1） |
+| 扩展包 | 485,978 B，SHA-256 `6278668de04e9a1b48fa723f979b7d1cd08fe33d44eaca37d29585bd90c1dc9d` |
+| 模型清单 | revision 7（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小 | data SHA-256 |
 |---|---:|---|
 | Kipfel | 7,615,841 B | `150b768922ed78f26897ec22b77d4ef05de6af023ad9f743162fc018ed4c61af` |
-| Q版gimine | 5,880,346 B | `f5453fcf8a8af3f0b47bbd1bc3e6c57f80594f8b8b4dd01a8aa605e2c8511fd8` |
+| Q版gimine | 5,922,123 B | `9de5dc1a5e4fdc2cab42748fb0aba2f2fda5f74e73669e97c30e0226d102f4a7` |
 | 奶龙 | 2,024,253 B | `1f6ed1cfc61da138967cba10eee5b9f9fae6abde866b81cd9ced9c45606dd639` |
 
 ## 更新规则（维护者）
@@ -62,6 +62,7 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-24：扩展 1.0.3 / 模型清单 revision 7：Q版gimine 拆出独立头发分件 `JinmeiHair`（15,353 顶点 / 14,867 三角），新增 `JinmeiHairDriver`（头发 3 链 6 动态 + 尾巴 9 动态，后台 CPU 线程 `HFFMomo-JinmeiHairSolver`，防穿模胶囊 15 个）与 `JinmeiEarDriver`（`EarFoldL/R` 随机快速趴耳/立耳）；手臂在上版基础上缩短 1/4（世界指尖 |x|≈0.7382 m），头顶仍 1.555 m。
 - 2026-12-24：仓库整理，移除 BepInEx 时代旧文件（`bepinex/`、`runtime/`、`releases/`、`launcher/`、`autoupdate.txt`、`latest.json`、`manifest*.json`）；需要查阅可回溯 git 历史。
 - 2026-12-24：金妹 Q 版更名为 **Q版gimine**（作者 bruce5800）；三模型在 `metadata.json` 与清单中加入作者署名；金妹/奶龙材质与比例修复，清单 revision 5 → 6。
 - 旧 BepInEx / v8.x 一键安装器已废弃，不再随本仓库分发。

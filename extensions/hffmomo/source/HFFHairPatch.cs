@@ -120,10 +120,12 @@ namespace HFFHairPatch
         private float armLogTimer;
         private const int DriverCount = 16;
         private KipfelHairDriver hairDriver;
+        private JinmeiHairDriver jinmeiHairDriver;
         public Transform[] Bones { get { return bones; } }
         public Vector3[] RestPos { get { return restPos; } }
         public int[] ParentIndex { get { return parentIndex; } }
         public void SetHairDriver(KipfelHairDriver hd) { hairDriver = hd; }
+        public void SetJinmeiHairDriver(JinmeiHairDriver hd) { jinmeiHairDriver = hd; }
         // Lowest world-space Y of the 16 HFF ragdoll segments; used as a robust floor estimate for the hair solver.
         public float LowestSegmentY()
         {
@@ -337,6 +339,7 @@ namespace HFFHairPatch
             // Hair must be simulated AFTER the main skeleton has been placed for this frame.
             // RamuneDriver overwrites every bone; KipfelHairDriver then overrides only the hair bones.
             if (hairDriver != null) hairDriver.Simulate(Time.unscaledDeltaTime);
+            if (jinmeiHairDriver != null) jinmeiHairDriver.Simulate(Time.unscaledDeltaTime);
             if (useFk && armLogCount < 5)
             {
                 armLogTimer += Time.unscaledDeltaTime;
@@ -682,6 +685,24 @@ namespace HFFHairPatch
                     driver.SetHairDriver(hairDrv);
                 }
             }
+            // Jinmei Q: independent JinmeiHair SMR (6 hair objects, tripo material shared with JinmeiBody) uses
+            // the same 49-bone skeleton as the body. Its 9 Hair_* and 10 Tail_* bones are driven by a background
+            // CPU Verlet solver (JinmeiHairDriver); the body keeps its own RamuneDriver pass untouched.
+            if (isJinmei)
+            {
+                Transform jhairT = tr.Find("JinmeiHair");
+                if (jhairT != null)
+                {
+                    SkinnedMeshRenderer jhairSmr = jhairT.GetComponent<SkinnedMeshRenderer>();
+                    if (jhairSmr != null)
+                    {
+                        JinmeiHairDriver jhairDrv = model.gameObject.GetComponent<JinmeiHairDriver>();
+                        if (jhairDrv == null) jhairDrv = model.gameObject.AddComponent<JinmeiHairDriver>();
+                        jhairDrv.Initialize(driver, jhairSmr);
+                        driver.SetJinmeiHairDriver(jhairDrv);
+                    }
+                }
+            }
             // Facial driver is model-specific: Kipfel uses 10 mood shapes; Jinmei Q uses its own
             // 8 native shapes (Blink / BlinkLeft / BlinkRight / Mouth A I U E O).
             if (smr.sharedMesh != null && smr.sharedMesh.blendShapeCount > 0)
@@ -698,6 +719,14 @@ namespace HFFHairPatch
                     if (faceDrv == null) faceDrv = model.gameObject.AddComponent<KipfelFaceDriver>();
                     faceDrv.Initialize(smr, ragdoll);
                 }
+            }
+            // Jinmei Q cat ears: baked EarFoldL / EarFoldR blend shapes (0..100) on JinmeiBody, driven as a
+            // quick random idle gesture (fast fold, short hold, spring back). Local visual only.
+            if (isJinmei)
+            {
+                JinmeiEarDriver je = model.gameObject.GetComponent<JinmeiEarDriver>();
+                if (je == null) je = model.gameObject.AddComponent<JinmeiEarDriver>();
+                je.Initialize(smr, ragdoll);
             }
             FieldInfo renderersField = typeof(RagdollModel).GetField("texturedRenderers", BindingFlags.Instance | BindingFlags.NonPublic);
             if (renderersField == null) throw new Exception("RagdollModel.texturedRenderers field not found");

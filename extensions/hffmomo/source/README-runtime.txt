@@ -1,4 +1,4 @@
-HFFMomo Extension 1.0.2 for YxMod x64 extension host API v1
+HFFMomo Extension 1.0.3 for YxMod x64 extension host API v1
 -------------------------------------------------------------------
 This package is installed automatically by the YxMod extension host into
 <game>/HFFMomo/Extensions/hffmomo/versions/<version>_<sha8>/.
@@ -22,6 +22,17 @@ newest versions folder (an older valid version is kept).
 
 Included components: HFFMomo.Extension.dll, Deploy-HFFMomoModels.ps1 and
 unmodified HarmonyX / MonoMod / Mono.Cecil runtime dependencies.
+
+Version 1.0.3
+  * Q版gimine (Jinmei) hair is now an independent skinned part (JinmeiHair, 15,353 verts / 14,867 tris)
+    sharing the tripo material and the same 49-bone skeleton as JinmeiBody.
+  * Added JinmeiHairDriver: hair (3 chains, 6 dynamic bones) and tail (9 dynamic bones) run on a
+    background CPU thread per visible Jinmei using Verlet/wind/gravity/collision/LOD, with
+    Jinmei-specific body/head/limb capsules (worker=True).
+  * Added JinmeiEarDriver: baked EarFoldL / EarFoldR blendshapes give the cat ears a random quick
+    fold gesture (both ears, one ear, or a short half fold) then spring upright again.
+  * Jinmei arm chain shortened to 75% of the previous length; the whole rig is scaled to official
+    head height (1.555 m). Materials now use Kipfel-aligned dim 0.88 and fill/emission x0.10.
 
 Version 1.0.2
  * Kipfel hair/tail physics now runs asynchronously on a dedicated background
