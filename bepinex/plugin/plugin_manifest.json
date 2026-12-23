@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "product": "hff-momo",
+  "component": "bepinex-plugin",
+  "version": "0.9.2-local",
+  "gameBuild": "v109791198",
+  "file": "bepinex/plugin/HFFMomo.Plugin.dll",
+  "size": 102400,
+  "sha256": "91520518bbc97f88b74939b8a7ff2295f02dcfb23094953f93fc3783195ee268",
+  "installPath": "BepInEx/plugins/HFFMomo.Plugin.dll",
+  "sources": [
+    "https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-model/raw/main/bepinex/plugin/HFFMomo.Plugin.dll",
+    "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/bepinex/plugin/HFFMomo.Plugin.dll",
+    "https://fastly.jsdelivr.net/gh/HFFmomo/HFF-momo-Replace-the-official-default-model@main/bepinex/plugin/HFFMomo.Plugin.dll"
+  ],
+  "sourceDir": "bepinex/plugin/source",
+  "notes": "BepInEx x64 counterpart; both multiplayer peers need the same 0.9.2-local or newer plugin for expression sync. Not yet live-tested as of 2026-12-23 22:30 +08:00."
+}

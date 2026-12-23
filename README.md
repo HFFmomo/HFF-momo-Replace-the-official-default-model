@@ -1,6 +1,10 @@
 # HFF-momo：Human Fall Flat 角色模型 · 一键部署 + 启动时自动更新
 
-当前发布：**v8.4**（Kipfel 全身模型整体放大 1.1 倍 + 按住 Ctrl + 滚轮切换表情 + 层级式手臂重定向、手随前臂 + 头发/尾巴动态 + 无 Mod 玩家默认小人兜底，游戏 Build `v109791198`，Unity 2017.4.13f1，Steam 版）。
+> **2026-12-23 当前 BepInEx 版本（插件 0.9.2-local）**：本仓库现在是 HFFMomo 的维护源头。BepInEx x64 插件、源码快照、版本清单在 [`bepinex/plugin/`](bepinex/plugin/)（当前 `HFFMomo.Plugin.dll` 102,400 B，SHA256 `91520518bbc97f88b74939b8a7ff2295f02dcfb23094953f93fc3783195ee268`，含 Kipfel/金妹表情联机同步）；模型与模型清单在 `models/`。YxMod 侧只负责提供 BepInEx 加载/扩展入口，不再把 HFFMomo 功能反复写进 YxMod；后续插件更新也从本仓库清单拉取。
+>
+> **下面 v8.4 章节仅为旧静态 DLL / 旧一键安装器历史归档**，其中的 `autoupdate.txt`、`releases/HFFMomo_Setup_v8.4.zip` 不适用于 BepInEx 0.9.2 插件。下载顺序以 Gitee 为首选，Gitee 缺失或落后时由脚本回退 GitHub raw 与 jsDelivr；Gitee 仓库需与 GitHub main 同步后才会出现 `bepinex/plugin/` 最新文件。
+
+当前发布：**v8.4（历史归档）**（Kipfel 全身模型整体放大 1.1 倍 + 按住 Ctrl + 滚轮切换表情 + 层级式手臂重定向、手随前臂 + 头发/尾巴动态 + 无 Mod 玩家默认小人兜底，游戏 Build `v109791198`，Unity 2017.4.13f1，Steam 版）。
 
 > **v8.5-local（BepInEx 迁移本地验证归档，非自动更新版）**：BepInEx/Harmony 加载、Alt+滚轮切表情、手掌朝向修复的本地验证源码与交接包已归档在 [`bepinex/v8.5-local/`](bepinex/v8.5-local/) 与 [`releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip`](releases/HFFMomo_BepInEx_Handoff_v8.5-local_20261222.zip)。该版本尚未接入本仓库的自动更新器/一键安装器，下面的公开稳定发布与 `autoupdate.txt` 仍为 **v8.4（静态 DLL 方案）**，请勿把本归档手动覆盖进正在使用的旧安装；详见[第九节](#九v85-local-bepinex-迁移本地验证归档)。
 
