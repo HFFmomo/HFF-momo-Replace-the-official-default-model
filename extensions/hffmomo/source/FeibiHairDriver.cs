@@ -26,6 +26,7 @@ namespace HFFHairPatch
         private float[] restLen;
         private int headIndex = -1;
         private int chestIndex = -1;
+        private int hipsIndex = -1;
         private bool initialized;
         private bool workerStop;
         private Thread workerThread;
@@ -89,6 +90,7 @@ namespace HFFHairPatch
             if (bones == null || restPos == null || parentIndex == null) throw new Exception("FeibiHairDriver: driver arrays missing");
             headIndex = FindBoneSuffix("頭"); chestIndex = FindBoneSuffix("胸");
             if (headIndex < 0 || chestIndex < 0) throw new Exception("FeibiHairDriver: head/chest bone not found: head=" + headIndex + " chest=" + chestIndex);
+            hipsIndex = FindBoneSuffix("下半身");
             int n = bones.Length;
             int count = 0;
             for (int i = 0; i < n; i++)
@@ -153,6 +155,28 @@ namespace HFFHairPatch
             return Quaternion.FromToRotation(a, b);
         }
 
+        // Pitch/roll invariant horizontal facing of the character. Upright the torso forward axis is
+        // horizontal, but in a deep forward bow chest.forward points straight down; normalizing its tiny
+        // residual projection (or a rolled head) made the hair stream sideways. Near vertical we take the
+        // horizontal part of torso UP instead (it points toward the bow heading for a forward bend).
+        private static Vector3 HorizontalFacing(Quaternion torsoRot, Quaternion fallbackRot)
+        {
+            Vector3 f = torsoRot * Vector3.forward; f.y = 0f;
+            Vector3 u = torsoRot * Vector3.up; u.y = 0f;
+            float fm = f.sqrMagnitude, um = u.sqrMagnitude;
+            if (fm > 0.15f) return f / Mathf.Sqrt(fm);
+            if (um > 1e-4f)
+            {
+                Vector3 uh = u / Mathf.Sqrt(um);
+                Vector3 fb = fallbackRot * Vector3.forward; fb.y = 0f;
+                if (fb.sqrMagnitude > 1e-4f && Vector3.Dot(fb, uh) < 0f) uh = -uh;
+                return uh;
+            }
+            Vector3 ff = fallbackRot * Vector3.forward; ff.y = 0f;
+            if (ff.sqrMagnitude > 1e-6f) return ff.normalized;
+            return Vector3.forward;
+        }
+
         // Called by RamuneDriver.LateUpdate immediately after the rigid skeleton pass.
         public void Simulate(float dt)
         {
@@ -166,11 +190,15 @@ namespace HFFHairPatch
             Matrix4x4 w2l = head.worldToLocalMatrix;
             Quaternion refRot = head.rotation;
             Vector3 chestUpW = chest.rotation * Vector3.up;
-            Vector3 fwdW = chest.rotation * Vector3.forward;
-            fwdW.y = 0f;
-            if (fwdW.sqrMagnitude < 0.01f) { fwdW = head.rotation * Vector3.forward; fwdW.y = 0f; }
-            if (fwdW.sqrMagnitude < 1e-6f) fwdW = Vector3.forward;
-            fwdW.Normalize();
+            // Primary heading: horizontal direction the upper torso physically leans away from the hips.
+            // It follows the actual bow (any yaw/roll) without degenerate forward-vector projection.
+            Vector3 fwdW = Vector3.zero;
+            if (hipsIndex >= 0 && bones[hipsIndex] != null)
+            {
+                Vector3 leanW = chest.position - bones[hipsIndex].position; leanW.y = 0f;
+                if (leanW.sqrMagnitude > 0.0004f) fwdW = leanW.normalized;
+            }
+            if (fwdW.sqrMagnitude < 0.5f) fwdW = HorizontalFacing(chest.rotation, head.rotation);
             Vector3 chestUpLocal = w2l.MultiplyVector(chestUpW);
             Vector3 backLocal = w2l.MultiplyVector(-fwdW);
             Vector3 upLocal = w2l.MultiplyVector(Vector3.up);

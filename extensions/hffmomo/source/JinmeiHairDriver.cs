@@ -55,9 +55,11 @@ namespace HFFHairPatch
         // upright Verlet wind/gravity to a Feibi-style common float guide behind the back. All rear strands use
         // the same world-space float direction and spring toward it, so they stay parallel floating instead of
         // scattering and hanging down through the body.
-        private const float FloatBendLift = 0.28f;
+        // 2026-12-24 v1.0.5: shallower lift (about 7 deg) and near-critical damping so the thick hair does
+        // not kick up high while the character bows. Feibi keeps its own slightly higher 0.28 lift.
+        private const float FloatBendLift = 0.12f;
         private const float FloatSpringK = 160f;
-        private const float FloatDampC = 15f;
+        private const float FloatDampC = 22f;
         private const float FloatSwaySide = 0.030f;
         private const float SubstepSeconds = 0.020f;
         private const int MaxSubsteps = 2;
@@ -79,6 +81,7 @@ namespace HFFHairPatch
         private int inboxEpoch; private bool inboxReset; private float inboxDt;
         private Matrix4x4 inboxL2W, inboxW2L;
         private Quaternion inboxRefRot, inboxHeadRot;
+        private Vector3 inboxFacingW;
         private Vector3 inboxHeadPos;
         private float inboxFloorBase, inboxChestUpY;
         private Vector3[] inboxPos, inboxCapPos;
@@ -106,6 +109,7 @@ namespace HFFHairPatch
         private int jobEpoch; private bool jobReset; private float jobDt;
         private Matrix4x4 jobL2W, jobW2L;
         private Quaternion jobRefRot, jobHeadRot;
+        private Vector3 jobFacingW;
         private Vector3 jobHeadPos;
         private float jobFloorBase, jobChestUpY;
         private Vector3[] jobPos, jobCapPos, jobOutPos;
@@ -120,7 +124,6 @@ namespace HFFHairPatch
         private bool[] anchorInside;
         private bool hasState;
         private Vector3 lastSimHeadPos;
-        private Vector3 windForward = Vector3.forward;
         private float simTime;
         private bool workerLoggedFirstFrame;
 
@@ -297,6 +300,28 @@ namespace HFFHairPatch
             return Quaternion.FromToRotation(a, b);
         }
 
+        // Pitch/roll invariant horizontal facing of the character. Upright the torso forward axis is
+        // horizontal; in a deep forward bow it points straight down, and normalizing its tiny residual
+        // projection (plus the old smoothed windForward) pointed the hair sideways, e.g. toward the right.
+        // Near vertical we use the horizontal part of torso UP, which points toward the bow heading.
+        private static Vector3 HorizontalFacing(Quaternion torsoRot, Quaternion fallbackRot)
+        {
+            Vector3 f = torsoRot * Vector3.forward; f.y = 0f;
+            Vector3 u = torsoRot * Vector3.up; u.y = 0f;
+            float fm = f.sqrMagnitude, um = u.sqrMagnitude;
+            if (fm > 0.15f) return f / Mathf.Sqrt(fm);
+            if (um > 1e-4f)
+            {
+                Vector3 uh = u / Mathf.Sqrt(um);
+                Vector3 fb = fallbackRot * Vector3.forward; fb.y = 0f;
+                if (fb.sqrMagnitude > 1e-4f && Vector3.Dot(fb, uh) < 0f) uh = -uh;
+                return uh;
+            }
+            Vector3 ff = fallbackRot * Vector3.forward; ff.y = 0f;
+            if (ff.sqrMagnitude > 1e-6f) return ff.normalized;
+            return Vector3.forward;
+        }
+
         // ===================== Main-thread side =====================
 
         private bool ShouldSimulate(Vector3 headWorld)
@@ -382,6 +407,17 @@ namespace HFFHairPatch
                 Array.Copy(snapCapPos, inboxCapPos, snapCapPos.Length);
                 inboxEpoch = epoch; inboxReset = needReset; inboxDt = frameDt;
                 inboxL2W = l2w; inboxW2L = w2l; inboxRefRot = refRot; inboxHeadPos = headWorld; inboxHeadRot = headRot;
+                Quaternion torsoRot = (iChest >= 0 && iChest < bones.Length && bones[iChest] != null) ? bones[iChest].rotation : headRot;
+                // Primary heading: horizontal direction the upper torso physically leans away from the hips.
+                // It follows the real bow (any yaw/roll) without degenerate forward-vector projection or lag.
+                Vector3 facingW = Vector3.zero;
+                if (iChest >= 0 && iChest < bones.Length && bones[iChest] != null && bones[iHips] != null)
+                {
+                    Vector3 leanW = bones[iChest].position - bones[iHips].position; leanW.y = 0f;
+                    if (leanW.sqrMagnitude > 0.0004f) facingW = leanW.normalized;
+                }
+                if (facingW.sqrMagnitude < 0.5f) facingW = HorizontalFacing(torsoRot, headRot);
+                inboxFacingW = facingW;
                 inboxFloorBase = floorBase; inboxChestUpY = chestUpY; inboxHasJob = true;
                 Monitor.PulseAll(mailboxLock);
             }
@@ -430,7 +466,8 @@ namespace HFFHairPatch
                         while (!workerStop && !inboxHasJob) Monitor.Wait(mailboxLock);
                         if (workerStop) return;
                         jobEpoch = inboxEpoch; jobReset = inboxReset; jobDt = inboxDt;
-                        jobL2W = inboxL2W; jobW2L = inboxW2L; jobRefRot = inboxRefRot; jobHeadPos = inboxHeadPos; jobHeadRot = inboxHeadRot;
+                jobL2W = inboxL2W; jobW2L = inboxW2L; jobRefRot = inboxRefRot; jobHeadPos = inboxHeadPos; jobHeadRot = inboxHeadRot;
+                jobFacingW = inboxFacingW;
                         jobFloorBase = inboxFloorBase; jobChestUpY = inboxChestUpY;
                         Array.Copy(inboxPos, jobPos, jobPos.Length);
                         Array.Copy(inboxRot, jobRot, jobRot.Length);
@@ -538,16 +575,11 @@ namespace HFFHairPatch
             }
             UpdatePinnedBonesFromJob(w2l, invRefRot);
             UpdateCapsulesFromJob(w2l, invRefRot);
-            Vector3 fwd = headRot * Vector3.forward; fwd.y = 0f;
-            if (fwd.sqrMagnitude > 0.01f)
-            {
-                Vector3 targetWind = fwd.normalized;
-                float windBlend = 1f - Mathf.Exp(-1.2f * frameDt);
-                if (windForward.sqrMagnitude < 0.25f) windForward = targetWind;
-                else { windForward = Vector3.Slerp(windForward, targetWind, windBlend); if (windForward.sqrMagnitude > 1e-6f) windForward.Normalize(); }
-            }
-            Vector3 backW = -windForward;
-            Vector3 sideW = Vector3.Cross(Vector3.up, windForward);
+            // Stable heading from the torso snapshot (not head.forward, which rolls/turns with the head).
+            Vector3 facingW = jobFacingW; facingW.y = 0f;
+            if (facingW.sqrMagnitude > 1e-6f) facingW.Normalize(); else facingW = Vector3.forward;
+            Vector3 backW = -facingW;
+            Vector3 sideW = Vector3.Cross(Vector3.up, facingW);
             if (sideW.sqrMagnitude > 1e-6f) sideW.Normalize(); else sideW = Vector3.right;
             Vector3 back = invRefRot * backW;
             Vector3 sideDir = invRefRot * sideW;

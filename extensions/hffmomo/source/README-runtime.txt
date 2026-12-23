@@ -1,4 +1,4 @@
-HFFMomo Extension 1.0.4 for YxMod x64 extension host API v1
+HFFMomo Extension 1.0.5 for YxMod x64 extension host API v1
 -------------------------------------------------------------------
 This package is installed automatically by the YxMod extension host into
 <game>/HFFMomo/Extensions/hffmomo/versions/<version>_<sha8>/.
@@ -22,6 +22,18 @@ newest versions folder (an older valid version is kept).
 
 Included components: HFFMomo.Extension.dll, Deploy-HFFMomoModels.ps1 and
 unmodified HarmonyX / MonoMod / Mono.Cecil runtime dependencies.
+
+Version 1.0.5
+  * Feibi material fix (model catalog revision 11): the mirrored VRM geometry had reversed triangle
+    winding, which made every face a back-face; combined with Cull Off this caused wrong normal
+    flipping and the washed-out / translucent look. Triangles are now wound outward: 13 solid
+    materials use Cull Back (single-sided, opaque), only the two thin hair sheets stay double-sided.
+  * Hair float heading fix for Feibi and Jinmei: the behind direction is now taken from the actual
+    torso lean (horizontal chest-minus-hips displacement), with a roll-tolerant rotation fallback when
+    upright, instead of a projected forward vector that degenerates to a sideways/right bias when
+    bowed or prone. Both models now trail straight behind the back at any yaw/roll.
+  * Jinmei rear-hair bent float is much flatter and calmer: lift reduced from 0.28 to 0.12 (~7 deg)
+    and damping raised from 15 to 22, so hair no longer spikes upward while bowing.
 
 Version 1.0.4
   * Added Q版菲比 (Feibi, model author 木子恶魔) support: FeibiBody is driven by RamuneDriver
