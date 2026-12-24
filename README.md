@@ -49,7 +49,7 @@ extensions/hffmomo/
   manifest.json                        # 外层引导器清单（固定 2.0.0）
   packages/hffmomo-extension-2.0.0.zip # 固定外层包（bootstrap + 启动更新器 + 模型脚本；1.0.x 旧包保留）
   bootstrap/source/                    # 固定外层源码（bootstrap / updater / zip）
-  runtime/manifest.json                # 可更新内层运行时清单（本地候选 2.0.4，未推送；远端最新 2.0.3）
+  runtime/manifest.json                # 可更新内层运行时清单（当前已推送 2.0.4，未实机）
   runtime/packages/hffmomo-runtime-2.0.4.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.3 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
@@ -67,7 +67,7 @@ models/
 | 项 | 值 |
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
-| 内层 runtime（可更新） | **本地候选（未推送、未实机）** `2.0.4`，`hffmomo-runtime-2.0.4.zip` 501,938 B，SHA-256 `aa0e8996f9a65eb8b48e2e8d3091e36ec22544313e59909ec8c28669fdafb837`；已发布最新（远端 `main`）仍为 `2.0.3`，`hffmomo-runtime-2.0.3.zip` 494,939 B，SHA-256 `12a3feaf20d0fd4fb8b68cc68bf7ecdac1860da9743e8dc53732469e82b898cf` |
+| 内层 runtime（可更新） | **当前已推送（未实机；commit `2676c29`）** `2.0.4`，`hffmomo-runtime-2.0.4.zip` 501,938 B，SHA-256 `aa0e8996f9a65eb8b48e2e8d3091e36ec22544313e59909ec8c28669fdafb837`；上一版 `2.0.3`，`hffmomo-runtime-2.0.3.zip` 494,939 B，SHA-256 `12a3feaf20d0fd4fb8b68cc68bf7ecdac1860da9743e8dc53732469e82b898cf` |
 | 模型清单 | revision 13（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小 | data SHA-256 |
@@ -90,7 +90,7 @@ models/
 
 ## 历史版本说明
 
-- 2026-12-25：**runtime 2.0.4：引导卡整卡上移 + 本地一键暂停物理解算（按钮/F11）+ 模型更新后台暂存（本地候选，未提交/未推送/未实机）**（外层 bootstrap 2.0.0、模型 catalog rev13/6 模型未改动）。
+- 2026-12-25：**runtime 2.0.4：引导卡整卡上移 + 本地一键暂停物理解算（按钮/F11）+ 模型更新后台暂存（已推送 commit `2676c29`，未实机）**（外层 bootstrap 2.0.0、模型 catalog rev13/6 模型未改动）。
   - **引导卡**：不是加高，而是恢复紧凑的 600×204@1080p（宽 800×0.75、基准高 272 不变，字号仍 16/20/17/17/14，六行文案/颜色/显示阶段不变）；右下边距改为 `CardBottomOffset=88f` 乘 `s`，1080p 底距 26→66px，整卡从 y=850 上移到 y=810（上移 40px），右距仍 26px。卡片右下署名行右侧新增胶囊按钮（184×24px@1080p，字号 16）：运行时紫底 `暂停物理解算 · F11`，暂停时琥珀底 `恢复物理解算 · F11`；仅该按钮区域消费鼠标左键，其他区域不拦输入。`F11` 任意时刻可切换，顶部居中 380×48px 暖色 toast 2.6s：`物理解算已暂停 · F11 恢复` / `物理解算已恢复 · F11 暂停`。
   - **一键停止（本地、不卸载）**：`source/RuntimePerformanceMode.cs` 读写 `<game>/HFFMomo/runtime-settings.json`（默认 true，重启保持）；暂停时 `RamuneDriver.LateUpdate` 仍执行基础骨架、表情/同步/耳动，但跳过 Kipfel/Jinmei/Feibi 三个 hair/tail 求解器的 `Simulate` 提交，后台 worker 无任务休眠几乎零 CPU；模型目录与更新检查完全不动。恢复时版本号变化触发各驱动 `InvalidateForResume()` 清旧 mailbox/epoch，下一帧从当前骨架姿态重置求解；不需要重启或重下。
   - **启动/更新黑屏卡顿修复**：根因是 `ExtensionModelInstaller.EnsureModels` 在 Unity 主线程同步启动 PowerShell 并 `WaitForExit(600000)`，每次启动都要联网查 Gitee/GitHub/jsDelivr、校验/下载大模型。现启动先同步执行极快的 `ApplyStagedModels`（把 `<game>/HFFMomo/ModelStaging/<id>/` 完整包替换进 live `Models/<id>`，旧目录备份到 `_applied/<id>_<ticks>`，失败回滚；仅本地磁盘移动），随后 PowerShell 由 BelowNormal 后台线程运行，日志经队列由 `PlayerGuideHint.Update` 的 `PumpLogs` 输出到游戏日志，主线程立即返回。
