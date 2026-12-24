@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.2 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.3 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -18,6 +18,18 @@ Startup flow
  * The runtime applies the HFFMomo patches, starts expression/gesture sync,
    and runs Deploy-HFFMomoModels.ps1 -Models all (in this directory) to update
    the models from the remote catalog (Gitee first, mirrors as fallback).
+
+Version 2.0.3
+ * Added a small transient hint popup shown only in the F8 free-roam camera
+   while Alt is held (Kipfel and Q版gimine / Jinmei face drivers). It is a
+   non-interactive Repaint-only panel (560 x 116 px at 1080p, centered near the
+   bottom): title "F8 自由视角 · 表情切换", the current expression/gesture,
+   "鼠标左键：上一个　·　鼠标右键：下一个" and "松开 Alt 关闭　·　滚轮仍用于镜头".
+   It disappears when Alt is released (also on OnDisable/OnDestroy). In F8 the
+   radial wheel is still never opened and scroll input is not read (the camera
+   owns FOV zoom); Alt+left/right mouse still switches previous/next and the
+   popup updates its current name live. In normal play Alt+wheel still opens
+   the radial wheel and this popup is never drawn (f8HintVisible is cleared).
 
 Version 2.0.2
  * Shrunk the player guide card at the user's request (it covered too much of the

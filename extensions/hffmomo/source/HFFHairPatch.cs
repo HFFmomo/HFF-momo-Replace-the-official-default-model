@@ -819,12 +819,15 @@ namespace HFFHairPatch
         private GUIStyle hintStyle;
         private GUIStyle hintShadowStyle;
         private int styleRadiusKey = -1;
+        // F8 free-roam: Alt-held transient popup (never opens the radial wheel).
+        private bool f8HintVisible = false;
 
         private float Range(float a, float b) { return a + (float)rng.NextDouble() * (b - a); }
 
         public void Initialize(SkinnedMeshRenderer renderer, Ragdoll ragdoll)
         {
             if (wheelOpen) EndWheelVisuals();
+            f8HintVisible = false;
             body = renderer;
             blinkIndex = -1;
             for (int k = 0; k < ExpressionCount; k++) expressionShapeIndices[k] = -1;
@@ -1018,11 +1021,19 @@ namespace HFFHairPatch
             // F8 free-roam camera: FreeRoamCam.Update reads Input.mouseScrollDelta to zoom its FOV.
             // In this mode the wheel belongs to the camera only. Alt + left mouse button steps to the
             // previous expression, Alt + right mouse button steps to the next (no wheel involved).
+            // While Alt is held here, show a small transient popup instead of the radial wheel.
             if (FreeRoamCam.allowFreeRoam)
             {
                 if (wheelOpen) CloseWheel(false);
+                bool menuBlocked = MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive;
+                bool showHint = held && !menuBlocked;
+                if (showHint != f8HintVisible)
+                {
+                    f8HintVisible = showHint;
+                    if (showHint) Debug.Log("[HFFHairPatch] Kipfel F8 expression hint shown (hold Alt): current=#" + currentExpression + " " + ExpressionDisplayNames[currentExpression] + " mouseLeft=prev mouseRight=next wheel=cameraFOV");
+                }
                 if (!held) return;
-                if (MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive) return;
+                if (menuBlocked) return;
                 bool prevDown = Input.GetMouseButtonDown(0);
                 bool nextDown = Input.GetMouseButtonDown(1);
                 if (!prevDown && !nextDown) return;
@@ -1031,6 +1042,7 @@ namespace HFFHairPatch
                 ApplyWheelExpression(buttonTarget, nextDown ? "Alt+RMB" : "Alt+LMB");
                 return;
             }
+            if (f8HintVisible) f8HintVisible = false;
             if (!wheelOpen)
             {
                 if (Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt)) OpenWheel();
@@ -1224,8 +1236,13 @@ namespace HFFHairPatch
 
         private void OnGUI()
         {
-            if (!wheelOpen) return;
             if (Event.current == null || Event.current.type != EventType.Repaint) return;
+            if (!wheelOpen)
+            {
+                // F8 free-roam only: small Alt-held hint; normal mode never draws this popup.
+                if (FreeRoamCam.allowFreeRoam && f8HintVisible) F8ExpressionHint.Draw(ExpressionDisplayNames[currentExpression]);
+                return;
+            }
             BuildWheelStyles();
             EnsureWheelTexture();
             float R = wheelRadius;
@@ -1287,11 +1304,13 @@ namespace HFFHairPatch
 
         private void OnDisable()
         {
+            f8HintVisible = false;
             if (wheelOpen) EndWheelVisuals();
         }
 
         private void OnDestroy()
         {
+            f8HintVisible = false;
             if (wheelOpen) EndWheelVisuals();
             else if (wheelTexture != null)
             {
@@ -1402,12 +1421,15 @@ namespace HFFHairPatch
         private GUIStyle hintShadowStyle;
         private GUIStyle titleStyle;
         private int styleRadiusKey = -1;
+        // F8 free-roam: Alt-held transient popup (never opens the radial wheel).
+        private bool f8HintVisible = false;
 
         private float Range(float a, float b) { return a + (float)rng.NextDouble() * (b - a); }
 
         public void Initialize(SkinnedMeshRenderer renderer, Ragdoll ragdoll)
         {
             if (wheelOpen) EndWheelVisuals();
+            f8HintVisible = false;
             body = renderer;
             blinkIndex = blinkLeftIndex = blinkRightIndex = -1;
             for (int i = 0; i < mouthIndices.Length; i++) mouthIndices[i] = -1;
@@ -1535,11 +1557,19 @@ namespace HFFHairPatch
             bool held = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
             // F8 free-roam camera: the wheel belongs to the camera only (FOV zoom).
             // Alt + left mouse button = previous gesture, Alt + right mouse button = next gesture.
+            // While Alt is held here, show a small transient popup instead of the radial wheel.
             if (FreeRoamCam.allowFreeRoam)
             {
                 if (wheelOpen) CloseWheel();
+                bool menuBlocked = MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive;
+                bool showHint = held && !menuBlocked;
+                if (showHint != f8HintVisible)
+                {
+                    f8HintVisible = showHint;
+                    if (showHint) Debug.Log("[HFFHairPatch] Jinmei F8 expression hint shown (hold Alt): current=#" + mode + " " + ModeNames[mode] + " mouseLeft=prev mouseRight=next wheel=cameraFOV");
+                }
                 if (!held) return;
-                if (MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive) return;
+                if (menuBlocked) return;
                 bool prevDown = Input.GetMouseButtonDown(0);
                 bool nextDown = Input.GetMouseButtonDown(1);
                 if (!prevDown && !nextDown) return;
@@ -1548,6 +1578,7 @@ namespace HFFHairPatch
                 ApplyMode(buttonTarget, nextDown ? "Alt+RMB" : "Alt+LMB");
                 return;
             }
+            if (f8HintVisible) f8HintVisible = false;
             if (!wheelOpen)
             {
                 if (Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt)) OpenWheel();
@@ -1687,8 +1718,13 @@ namespace HFFHairPatch
 
         private void OnGUI()
         {
-            if (!wheelOpen) return;
             if (Event.current == null || Event.current.type != EventType.Repaint) return;
+            if (!wheelOpen)
+            {
+                // F8 free-roam only: small Alt-held hint; normal mode never draws this popup.
+                if (FreeRoamCam.allowFreeRoam && f8HintVisible) F8ExpressionHint.Draw(ModeNames[mode]);
+                return;
+            }
             BuildWheelStyles();
             EnsureWheelTexture();
             float R = wheelRadius;
@@ -1748,11 +1784,13 @@ namespace HFFHairPatch
 
         private void OnDisable()
         {
+            f8HintVisible = false;
             if (wheelOpen) EndWheelVisuals();
         }
 
         private void OnDestroy()
         {
+            f8HintVisible = false;
             if (wheelOpen) EndWheelVisuals();
             if (wheelTexture != null) { UnityEngine.Object.Destroy(wheelTexture); wheelTexture = null; }
             if (pillTexture != null) { UnityEngine.Object.Destroy(pillTexture); pillTexture = null; }
