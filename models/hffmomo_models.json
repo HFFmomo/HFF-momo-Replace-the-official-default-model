@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 11,
+  "revision": 12,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -100,6 +100,30 @@
         }
       ],
       "author": "木子恶魔"
+    },
+    {
+      "id": "HFFChar_Dafeiyu_v01",
+      "title": "蓝色大肥鱼·中转站上班版（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Dafeiyu_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Dafeiyu_v01/data",
+          "size": 44482605,
+          "sha256": "8a1130aeaa708ba53024d9f4683568f4e7d5aacca520384b8635ad4e19b7720d"
+        },
+        {
+          "path": "models/HFFChar_Dafeiyu_v01/metadata.json",
+          "size": 2090,
+          "sha256": "8c792f25b9d0a09db34ec4598c2de1919f850cb908d42b7350b3163e236c9c3b"
+        },
+        {
+          "path": "models/HFFChar_Dafeiyu_v01/thumbnail.png",
+          "size": 111473,
+          "sha256": "e4b7bbce024c8e83a1bcd0b1340333d1e1a70f98f0eea7230f4201d62b66fee8"
+        }
+      ],
+      "author": "木子恶魔/MZEM（模型原作）；本地贡献者（HFFMomo 转换适配）"
     }
   ]
 }

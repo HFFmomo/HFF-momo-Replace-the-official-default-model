@@ -29,6 +29,9 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | Q版gimine（原金妹 Q 版） | `models/HFFChar_Jinmei_v01/` | bruce5800 |
 | 奶龙 · 全身模型 | `models/HFFChar_Nailong_v01/` | 宾格洛 |
 | Q版菲比 | `models/HFFChar_Feibi_v01/` | 木子恶魔 |
+| 蓝色大肥鱼·中转站上班版 | `models/HFFChar_Dafeiyu_v01/` | 木子恶魔/MZEM |
+
+**蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
 
