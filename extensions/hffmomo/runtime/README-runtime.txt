@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.0 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.1 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -18,6 +18,34 @@ Startup flow
  * The runtime applies the HFFMomo patches, starts expression/gesture sync,
    and runs Deploy-HFFMomoModels.ps1 -Models all (in this directory) to update
    the models from the remote catalog (Gitee first, mirrors as fallback).
+
+Version 2.0.1
+ * Added a non-interactive player guide card on the main menu and customization
+   screens. It shows where downloaded models are selected
+   (main menu -> Customize -> Edit -> Model) and explains Kipfel / Q版gimine
+   expression shortcuts: in normal play hold Alt + mouse wheel; in the F8
+   free-roam camera hold Alt + left mouse button for previous and Alt + right
+   mouse button for next.
+ * An amber warning line reminds players: 使用模型后不要点击「涂色」，否则会卡死。
+ * A muted footer line credits the maintainers: HFFMomo 由 墨墨、六六、灰灰 共同维护。
+   The card is 800 x 272 px at 1080p (six text lines) and scales with screen height.
+ * The card draws only on IMGUI Repaint events, never consumes input and is hidden
+   during gameplay, in the pause menu and on the model list page. It scales with
+   screen height. No model, physics or network behavior changed; the fixed outer
+   bootstrap 2.0.0 is untouched.
+ * Expression controls for both KipfelFaceDriver and JinmeiFaceDriver:
+   - Normal view keeps Alt + mouse wheel (wheel up = previous, down = next) exactly
+     as before, with the existing radial wheel.
+   - F8 free-roam camera: hold Alt + left mouse button = previous expression/
+     gesture, Alt + right mouse button = next. It uses the existing expression
+     apply/sync path and never unlocks the OS cursor. Menus are ignored.
+   - F8 camera coexistence: the game's FreeRoamCam.Update reads
+     Input.mouseScrollDelta to zoom the FOV, so while FreeRoamCam.allowFreeRoam is
+     true both drivers refuse to open the expression wheel and ignore mouse-wheel
+     input for expressions (closing an already-open wheel). The wheel belongs
+     only to the camera in that mode.
+   - There is no keyboard U/V shortcut; only Alt + wheel (normal) and Alt + mouse
+     left/right buttons (F8) are used.
 
 Future updates
 Only rebuild/package a new runtime (new version, new manifest.json in

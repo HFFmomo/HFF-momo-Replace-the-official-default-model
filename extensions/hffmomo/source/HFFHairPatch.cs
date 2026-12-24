@@ -963,6 +963,7 @@ namespace HFFHairPatch
         private void OpenWheel()
         {
             if (wheelOpen) return;
+            if (FreeRoamCam.allowFreeRoam) return; // F8 free-roam camera owns the mouse wheel (FOV zoom) while active
             if (MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive) return; // do not hijack menus or customization UI
             wheelRadius = Mathf.Min((float)Screen.width, (float)Screen.height) * 0.235f;
             if (wheelRadius < 80f) wheelRadius = 80f;
@@ -1014,6 +1015,22 @@ namespace HFFHairPatch
         private void UpdateWheelInput()
         {
             bool held = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+            // F8 free-roam camera: FreeRoamCam.Update reads Input.mouseScrollDelta to zoom its FOV.
+            // In this mode the wheel belongs to the camera only. Alt + left mouse button steps to the
+            // previous expression, Alt + right mouse button steps to the next (no wheel involved).
+            if (FreeRoamCam.allowFreeRoam)
+            {
+                if (wheelOpen) CloseWheel(false);
+                if (!held) return;
+                if (MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive) return;
+                bool prevDown = Input.GetMouseButtonDown(0);
+                bool nextDown = Input.GetMouseButtonDown(1);
+                if (!prevDown && !nextDown) return;
+                int buttonStep = nextDown ? 1 : -1;
+                int buttonTarget = ((currentExpression + buttonStep) % ExpressionCount + ExpressionCount) % ExpressionCount;
+                ApplyWheelExpression(buttonTarget, nextDown ? "Alt+RMB" : "Alt+LMB");
+                return;
+            }
             if (!wheelOpen)
             {
                 if (Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt)) OpenWheel();
@@ -1460,6 +1477,7 @@ namespace HFFHairPatch
         private void OpenWheel()
         {
             if (wheelOpen) return;
+            if (FreeRoamCam.allowFreeRoam) return; // F8 free-roam camera owns the mouse wheel (FOV zoom) while active
             if (MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive) return;
             wheelRadius = Mathf.Min((float)Screen.width, (float)Screen.height) * 0.235f;
             if (wheelRadius < 80f) wheelRadius = 80f;
@@ -1515,6 +1533,21 @@ namespace HFFHairPatch
         private void UpdateWheelInput()
         {
             bool held = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+            // F8 free-roam camera: the wheel belongs to the camera only (FOV zoom).
+            // Alt + left mouse button = previous gesture, Alt + right mouse button = next gesture.
+            if (FreeRoamCam.allowFreeRoam)
+            {
+                if (wheelOpen) CloseWheel();
+                if (!held) return;
+                if (MenuSystem.instance != null && MenuSystem.instance.state != MenuSystemState.Inactive) return;
+                bool prevDown = Input.GetMouseButtonDown(0);
+                bool nextDown = Input.GetMouseButtonDown(1);
+                if (!prevDown && !nextDown) return;
+                int buttonStep = nextDown ? 1 : -1;
+                int buttonTarget = ((mode + buttonStep) % ModeCount + ModeCount) % ModeCount;
+                ApplyMode(buttonTarget, nextDown ? "Alt+RMB" : "Alt+LMB");
+                return;
+            }
             if (!wheelOpen)
             {
                 if (Input.GetKeyDown(KeyCode.LeftAlt) || Input.GetKeyDown(KeyCode.RightAlt)) OpenWheel();

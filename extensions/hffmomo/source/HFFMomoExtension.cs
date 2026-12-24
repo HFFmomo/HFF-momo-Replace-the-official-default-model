@@ -36,6 +36,12 @@ namespace HFFMomo.Extension
             catch (Exception ex) { Warn("Model bootstrap failed: " + ex.Message); }
             hostObject = new GameObject("HFFMomo Extension Host");
             UnityEngine.Object.DontDestroyOnLoad(hostObject);
+            try
+            {
+                PlayerGuideHint guide = hostObject.AddComponent<PlayerGuideHint>();
+                guide.Initialize();
+            }
+            catch (Exception ex) { Warn("Player guide hint startup failed: " + ex.Message); }
             initialized = true;
             Info("HFFMomo extension ready (models, hair/tail physics, gestures, network sync).");
         }
