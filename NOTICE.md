@@ -1,0 +1,59 @@
+# NOTICE — 版权、署名与第三方组件声明
+
+Copyright (c) 2026 HFFmomo 及其贡献者（HFFmomo and contributors）
+
+原项目：**HFFMomo — Human Fall Flat 角色模型与表情扩展**  
+GitHub：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model>  
+Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-model>
+
+本文件说明 [`LICENSE`](./LICENSE)（HFFMomo 非商业源码公开许可证 1.0）的适用范围、模型与第三方组件的权利归属，以及二次修改时推荐的署名格式。
+
+## 1. 本许可证覆盖的内容
+
+由 HFFmomo 及贡献者原创并纳入本仓库的以下内容，适用本许可证：
+
+- `extensions/hffmomo/source/` 下的扩展运行时源码；
+- `extensions/hffmomo/bootstrap/source/` 下的引导器、更新器与安全解压源码；
+- `extensions/hffmomo/` 下的清单、说明与由上述源码构建的原始扩展包；
+- 本仓库中由 HFFmomo 原创的构建/打包/部署脚本、文档与原创配置。
+
+除非文件自身另有明确许可声明，上述内容均按《HFFMomo 非商业源码公开许可证 1.0》提供。
+
+## 2. 模型资产（不在本许可证授权范围内）
+
+模型资产的权利归各自原作者所有。本仓库仅提供面向《Human Fall Flat》的本地格式转换、绑定适配和驱动代码，不改变模型原件及角色形象的权利归属。
+
+| 模型 | 仓库目录 | 原作者（按 README 署名） |
+|---|---|---|
+| Kipfel · 全身初版 | `models/HFFChar_Kipfel_v01/` | 银河9612 |
+| Q版gimine（原金妹 Q 版） | `models/HFFChar_Jinmei_v01/` | bruce5800 |
+| 奶龙 · 全身模型 | `models/HFFChar_Nailong_v01/` | 宾格洛 |
+| Q版菲比 | `models/HFFChar_Feibi_v01/` | 木子恶魔 |
+
+**模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
+
+## 3. 第三方组件
+
+扩展包内随附的第三方组件（包括但不限于 **0Harmony / HarmonyX、MonoMod.RuntimeDetour、MonoMod.Utils、Mono.Cecil 及相关程序集**）版权归各自项目原作者所有，并继续按各自的原许可证（如 MIT 等）授权。它们不属于 HFFmomo 原创代码，也不因本许可证而被重新许可或改变许可条件。具体以各依赖包随附的许可证及上游项目页面为准。
+
+## 4. 游戏、宿主与商标
+
+- 《Human Fall Flat》及其内容版权归其权利人所有；本仓库与游戏发行商/开发商无隶属或官方合作关系。
+- Unity、Steam 为各自权利人的商标；YxMod 为其作者维护的宿主项目，本仓库不对其代码主张版权，也未获授权代表其发表声明。
+- 本许可证不授予使用上述名称、商标或标识作商业推广或暗示官方认可的权利。
+
+## 5. 二次修改的署名格式
+
+当你基于本作品制作并分发修改版时，可在 README、发行说明或“关于”页使用以下格式：
+
+> 本修改版基于 **HFFMomo**（原作者：HFFmomo 及贡献者；原项目：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model> ）。  
+> 修改者：<你的名称/ID>  
+> 修改日期：<YYYY-MM-DD>  
+> 修改内容：<简述修改的文件或功能，例如：调整头发求解参数、修复某模型驱动问题等>  
+> 本修改版与原作者官方版本无关，依《HFFMomo 非商业源码公开许可证 1.0》分发，仅限非商业用途。如需查看完整条款，见随附的 LICENSE。
+
+同时请保留原版权声明、许可证文本以及随附模型/第三方组件的原有署名和许可信息。
+
+## 6. 商业授权
+
+本仓库未通过上述许可证授予任何商业使用权。如希望获得商业使用授权，请先通过仓库主页所示联系方式（如 GitHub Issues）联系版权人；未取得书面授权前，请勿将本作品或修改版用于任何商业目的或进行售卖。
