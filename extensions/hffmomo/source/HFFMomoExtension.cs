@@ -32,6 +32,8 @@ namespace HFFMomo.Extension
             }
             try { ExpressionSync.EnsureStarted(); }
             catch (Exception ex) { Warn("ExpressionSync startup failed: " + ex.Message); }
+            try { RuntimePerformanceMode.Initialize(ctx.GameRoot); }
+            catch (Exception ex) { Warn("Performance settings startup failed (physics stays enabled): " + ex.Message); }
             try { ExtensionModelInstaller.EnsureModels(ctx.GameRoot, ctx.ExtensionDirectory, Info, Warn); }
             catch (Exception ex) { Warn("Model bootstrap failed: " + ex.Message); }
             hostObject = new GameObject("HFFMomo Extension Host");

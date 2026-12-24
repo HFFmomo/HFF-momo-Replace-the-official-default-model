@@ -347,6 +347,16 @@ namespace HFFHairPatch
 
         // Called by RamuneDriver.LateUpdate immediately after the rigid skeleton pass.
         // Main thread only snapshots rigid bones, applies the previous worker result in pelvis-local space and queues the next frame.
+        // Physics pause/resume: discard any queued or in-flight result and restart from the rigid snapshot next time.
+        public void InvalidateForResume()
+        {
+            if (!initialized) return;
+            epoch++;
+            needReset = true;
+            culled = false;
+            lock (mailboxLock) { inboxHasJob = false; outboxHasResult = false; }
+        }
+
         public void Simulate(float dt)
         {
             if (!initialized || workerThread == null) return;

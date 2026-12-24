@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.3 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.4 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -16,8 +16,40 @@ Startup flow
  * The bootstrap then loads this runtime DLL and initializes it with the
    runtime version and this version directory as ExtensionDirectory.
  * The runtime applies the HFFMomo patches, starts expression/gesture sync,
-   and runs Deploy-HFFMomoModels.ps1 -Models all (in this directory) to update
-   the models from the remote catalog (Gitee first, mirrors as fallback).
+   and runs the local half of model staging synchronously (very fast disk
+   move only), then launches Deploy-HFFMomoModels.ps1 -Models all -StageDir
+   "<game>/HFFMomo/ModelStaging" on a BelowNormal background thread. Catalog
+   requests, SHA-256 checks and downloads stage complete model packages for
+   the NEXT launch; the Unity main thread never waits for PowerShell or the
+   network and live Models/<id>/data is never overwritten while in use.
+
+Version 2.0.4
+ * Guide card lifted instead of made taller (user correction): base height is
+   back to 272 and width stays 800 at CardScale 0.75, so the compact 600x204
+   card at 1080p keeps its old fonts(16/20/17/17/14)/lines. Bottom offset base
+   88*s = 66px at 1080p (was 26px), lifting the whole card 40px; right margin
+   stays 26px. A bottom-right pill button on the credit row toggles optional
+   hair/tail physics: violet '暂停物理解算 · F11' when running, amber
+   '恢复物理解算 · F11' when paused. F11 works in game too; a 2.6s amber toast
+   (380x48px @1080p, above the F8 hint area) confirms '物理解算已暂停 · F11 恢复'
+   or '物理解算已恢复 · F11 暂停'. Pausing is local-only and persisted in
+   <game>/HFFMomo/runtime-settings.json; it never uninstalls models, stops
+   automatic model checks/updates, or disables the base skeleton. Only the
+   Kipfel/Jinmei/Feibi hair+tail solver Simulate jobs are skipped (workers sit
+   idle); faces, expressions, multiplayer and F8 controls keep working. On
+   resume the solvers invalidate old mailbox state and restart from the current
+   skeleton pose. Ear idle animation is not part of physics and stays on.
+ * Startup/update hitch fix: ExtensionModelInstaller no longer blocks the main
+   thread in WaitForExit up to 10 minutes. ApplyStagedModels runs first (local
+   directory swap before workshop load, rollback to previous folder on failure,
+   backup in HFFMomo/ModelStaging/_applied), then PowerShell runs hidden in the
+   background and output is pumped to the log from PlayerGuideHint.Update.
+   Stage-only mode never creates or modifies live Models: valid local files are
+   reused read-only, missing files are downloaded to _partial_<id>, every file
+   is re-verified (size+SHA-256), .hffmomo_ready marks a complete package and
+   it is renamed to <id> only when complete. A newly downloaded model is thus
+   available on the NEXT launch, not mid-session; the very first startup after
+   this change has no staged package and just checks/downloads in background.
 
 Version 2.0.3
  * Added a small transient hint popup shown only in the F8 free-roam camera

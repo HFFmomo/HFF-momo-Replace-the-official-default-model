@@ -122,6 +122,7 @@ namespace HFFHairPatch
         private KipfelHairDriver hairDriver;
         private JinmeiHairDriver jinmeiHairDriver;
         private FeibiHairDriver feibiHairDriver;
+        private int seenPerformanceVersion = -1;
         public Transform[] Bones { get { return bones; } }
         public Vector3[] RestPos { get { return restPos; } }
         public int[] ParentIndex { get { return parentIndex; } }
@@ -340,9 +341,29 @@ namespace HFFHairPatch
             CheckBindHealthInFrame();
             // Hair must be simulated AFTER the main skeleton has been placed for this frame.
             // RamuneDriver overwrites every bone; KipfelHairDriver then overrides only the hair bones.
-            if (hairDriver != null) hairDriver.Simulate(Time.unscaledDeltaTime);
-            if (jinmeiHairDriver != null) jinmeiHairDriver.Simulate(Time.unscaledDeltaTime);
-            if (feibiHairDriver != null) feibiHairDriver.Simulate(Time.unscaledDeltaTime);
+            // Local performance switch: when paused, no solver jobs are submitted and the workers
+            // stay asleep on their mailboxes. Apply() above still runs every frame so the custom
+            // model keeps following the vanilla ragdoll (paused hair/tail are simply rigid).
+            int performanceVersion = RuntimePerformanceMode.Version;
+            if (RuntimePerformanceMode.PhysicsEnabled)
+            {
+                if (seenPerformanceVersion != performanceVersion)
+                {
+                    // First enable or resume: drop stale queued results and re-seed from the current pose.
+                    if (hairDriver != null) hairDriver.InvalidateForResume();
+                    if (jinmeiHairDriver != null) jinmeiHairDriver.InvalidateForResume();
+                    if (feibiHairDriver != null) feibiHairDriver.InvalidateForResume();
+                    seenPerformanceVersion = performanceVersion;
+                }
+                if (hairDriver != null) hairDriver.Simulate(Time.unscaledDeltaTime);
+                if (jinmeiHairDriver != null) jinmeiHairDriver.Simulate(Time.unscaledDeltaTime);
+                if (feibiHairDriver != null) feibiHairDriver.Simulate(Time.unscaledDeltaTime);
+            }
+            else
+            {
+                // Remember the paused version so the next resume always takes the invalidate path.
+                if (seenPerformanceVersion != performanceVersion) seenPerformanceVersion = performanceVersion;
+            }
             if (useFk && armLogCount < 5)
             {
                 armLogTimer += Time.unscaledDeltaTime;

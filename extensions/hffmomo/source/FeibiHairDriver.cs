@@ -178,6 +178,15 @@ namespace HFFHairPatch
         }
 
         // Called by RamuneDriver.LateUpdate immediately after the rigid skeleton pass.
+        // Physics pause/resume: ignore old mailbox output and re-seed from the rigid head-local pose.
+        public void InvalidateForResume()
+        {
+            if (!initialized) return;
+            epoch++;
+            needReset = true;
+            lock (mailboxLock) { inboxHasJob = false; outboxHasResult = false; }
+        }
+
         public void Simulate(float dt)
         {
             if (!initialized || workerThread == null) return;
