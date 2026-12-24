@@ -49,8 +49,8 @@ extensions/hffmomo/
   manifest.json                        # 外层引导器清单（固定 2.0.0）
   packages/hffmomo-extension-2.0.0.zip # 固定外层包（bootstrap + 启动更新器 + 模型脚本；1.0.x 旧包保留）
   bootstrap/source/                    # 固定外层源码（bootstrap / updater / zip）
-  runtime/manifest.json                # 可更新内层运行时清单（当前 2.0.1）
-  runtime/packages/hffmomo-runtime-2.0.1.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0 旧包保留）
+  runtime/manifest.json                # 可更新内层运行时清单（当前 2.0.2）
+  runtime/packages/hffmomo-runtime-2.0.2.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0、2.0.1 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
   hffmomo_models.json                  # 模型清单（schema 1，revision 13）
@@ -67,7 +67,7 @@ models/
 | 项 | 值 |
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
-| 内层 runtime（可更新） | `2.0.1`，`hffmomo-runtime-2.0.1.zip` 493,133 B，SHA-256 `d5d89ca3e609d6d71a38082c32cff7fe1dd079d72091fb4edb830508c0788f0a` |
+| 内层 runtime（可更新） | `2.0.2`，`hffmomo-runtime-2.0.2.zip` 493,440 B，SHA-256 `a880123e5f48e6e3999bc8ecb2444fb7ec9efda908cd2614da825a0f68184074` |
 | 模型清单 | revision 13（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小 | data SHA-256 |
@@ -90,6 +90,7 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-25：**runtime 2.0.2：游戏内引导卡片整体缩小到 75%（修正主菜单遮挡角色）**（外层 bootstrap 2.0.0、模型 catalog rev13 未改动）。用户实机截图反馈原 800×272@1080p 卡片「太大了」；`PlayerGuideHint.cs` 新增 `CardScale = 0.75f` 并乘到布局缩放 `s` 上（`s = Clamp(Screen.height/1080, 0.72, 2.5) * 0.75f`），整卡线性缩至 **600×204@1080p**（原约 56% 面积），右下边距 34→26px、字号约 16/20/17/17/14、圆角与竖条/阴影/间距等比缩小；720p 下约 432×147。**六行文案、显示的菜单阶段、仅 Repaint 非交互绘制、普通 Alt+滚轮与 F8 下 Alt+鼠标左键/右键切表情、涂色警告与署名 `HFFMomo 由 墨墨、六六、灰灰 共同维护` 全部不变**；无输入逻辑改动。DLL 144,896 B，SHA-256 `dbf2bbfa4f9acf80516e1d9ae75510299c0658ae386cfb8c8eb9d0ba9543add9`；runtime 包 493,440 B，SHA-256 `a880123e5f48e6e3999bc8ecb2444fb7ec9efda908cd2614da825a0f68184074`；runtime manifest 437 B，SHA-256 `e06c47dc635f64fb7a6887c728545dd55187a86d9430d5a7314d7fd8edbfce13`。**已验证**：`compile_runtime.ps1` exit0（仅 5 条旧 CS0414）、`package_runtime.py --version 2.0.2 --min-bootstrap 2.0.0 --stage-repo`、`verify_repo.py` → `VERIFY REPO OK (bootstrap 2.0.0 + runtime 2.0.2)`；PIL 复刻离线预览 `build\hint_preview\hint_mock_1080.png` 实测 1080p 卡片 600×204、位置 (1294,850)、可用文本宽 556.5px，六行实测宽约 154/446/410/443/391/264px（定制根页/编辑页两行下一步文案缩后 480/494px 也容纳），720p 最小字号约束下可容纳；外层包/清单与模型清单均未动。**待确认**：2.0.2 实机加载与实机显示（2.0.1 已由用户实机加载并确认 F8 下 Alt+左右键可切换；F8 下不显示轮盘属有意设计）。
 - 2026-12-25：**runtime 2.0.1：新增游戏内玩家引导卡片 + 普通视角 Alt+滚轮 / F8 自由视角 Alt+鼠标左键/右键切表情**（外层 bootstrap 2.0.0、模型 catalog rev13 未改动）。主菜单右下角显示模型入口 `主界面 →「定制」→「编辑」→「模型」`；引导卡片六行说明（五行原有提示 + 底部维护署名）：`换表情（Kipfel / Q版gimine）｜普通视角：Alt+滚轮`、`F8 自由视角：Alt+鼠标左键 上一个 · Alt+鼠标右键 下一个`，并以琥珀色醒目文字警告 `注意：使用模型后不要点击「涂色」，否则会卡死。`，底部以低饱和淡紫色署名 `HFFMomo 由 墨墨、六六、灰灰 共同维护`。定制根页/编辑页给出下一步提示并同样显示警告，模型列表页、游戏中与暂停时不显示。仅 Repaint 绘制的非交互卡片，不拦截输入。**表情切换**：`KipfelFaceDriver`/`JinmeiFaceDriver` 的 `UpdateWheelInput` 普通模式下完全保留按住 Alt+滚轮（上=上一个 / 下=下一个、径向轮盘、轮盘帮助/日志）；仅当 `FreeRoamCam.allowFreeRoam`（F8 自由摄像机）为真时关闭已开轮盘、滚轮留给游戏调 FOV，并改为按住 Alt 时 `GetMouseButtonDown(0)`=上一个、`GetMouseButtonDown(1)`=下一个，走原有 `ApplyWheelExpression`/`ApplyMode` 表情应用与同步路径，菜单界面忽略。不移动/解锁光标；无 U/V 键盘快捷键。`OpenWheel` 仍保留 `FreeRoamCam.allowFreeRoam` 守卫。源码 `extensions/hffmomo/source/PlayerGuideHint.cs` 与 `HFFHairPatch.cs`。DLL 144,896 B，SHA-256 `17f860b7abbba0b75383056b4f3ee6d607e5f1e95f27ac5e53b9996c7097ab95`；runtime 包 493,133 B，SHA-256 `d5d89ca3e609d6d71a38082c32cff7fe1dd079d72091fb4edb830508c0788f0a`；runtime manifest 437 B，SHA-256 `5d418005304fb76d9ba2d3721382bf21ba843e9c22211c6f4dec178d30fe2bde`。**已验证**：`compile_runtime.ps1` exit0（仅 5 条旧 CS0414）、`package_runtime.py --version 2.0.1 --min-bootstrap 2.0.0 --stage-repo`、`verify_repo.py` → `VERIFY REPO OK (bootstrap 2.0.0 + runtime 2.0.1)`；CIL 扫描确认两个驱动的 `UpdateWheelInput` 先读 `FreeRoamCam.allowFreeRoam`，其分支内 `GetMouseButtonDown(0)` / `GetMouseButtonDown(1)` 分别调用上一/下一个，普通模式 `get_mouseScrollDelta` 路径保留，两个 `OpenWheel` 守卫仍在，扫描无 KeyCode.U/V 引用；DLL 内含 UTF-16 署名文本、包内 README 含署名；PIL 复刻离线预览 `build\hint_preview\hint_mock_1080.png` 校验六行文本宽 210/580/552/599/529/361px（可用 742；卡片 800×272@1080p）。**待确认**：游戏内实际菜单位置、实机显示及 F8 下 Alt+左右键切换与游戏/YxMod 默认鼠标绑定是否冲突、滚轮调镜头共存（未实机）。
 - 2026-12-25：**新增模型 大鲸鱼 · 低模全身版（哦鲸鲸）**（原作者 **突破次元的震震**，模之屋；源模型《哦鲸鲸》V0.18 · FBX 低模版；转换适配：本地贡献者；`HFFChar_dajingyu_v01`，optional）。模型清单 revision 12 → 13；扩展 runtime 未改动。data 19,531,285 B，SHA-256 `2a008469b7a70e417764351aac0f88ed5ceb762966c37b3af362bc5f94ce154a`。7,742 顶点 / 10,363 三角 / 7 个材质子网格（5 种材质）/ 65 根蒙皮骨；主发顶 1.555 m、含呆毛尖 1.736 m，肩至腕 0.728 m、指尖 ±0.960 m；不透明 Geometry，闭合部件 Cull Back，开放薄片 Cull Off；无表情切换、IK、布料或发丝物理。**已验证**：离线构建、AssetBundle 回读（`VERIFY DONE ALL_OK`）、清单大小与 SHA-256、游戏内模型选择页卡片与预览。**待确认**：实机全身动作与步态。原模型规则允许非商业二次配布，须保留完整规则、署名与借物表。
 - 2026-12-25：**新增模型 蓝色大肥鱼·中转站上班版**（原作者 **木子恶魔/MZEM**，源模型 肥鱼克.vrm；转换适配：本地贡献者；`HFFChar_Dafeiyu_v01`，optional）。模型清单 revision 11 → 12；扩展 runtime 未改动。data 44,482,605 B，SHA-256 `8a1130aeaa708ba53024d9f4683568f4e7d5aacca520384b8635ad4e19b7720d`。32,334 顶点 / 54,968 三角 / 10 个不透明材质 / 222 骨；头部保持 1.555 m（含前额细发丝 1.633 m），肩腕三维距离 0.728 m，手掌外露；闭合服装与头/身体 Cull Back，开放发片 Cull Off；被动 FK 腿。**已验证**：离线构建、AssetBundle 回读、清单大小与 SHA-256 校验。**待确认**：游戏内实机外观与步态；源模型声明禁止二次配布，公开合并前须取得原作者明确许可。

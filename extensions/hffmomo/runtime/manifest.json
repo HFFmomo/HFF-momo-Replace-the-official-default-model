@@ -2,12 +2,12 @@
   "schema": 1,
   "id": "hffmomo-runtime",
   "name": "HFFMomo 运行时",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "minHost": 1,
   "minBootstrapVersion": "2.0.0",
   "entryAssembly": "HFFMomo.Runtime.dll",
   "entryType": "HFFMomo.Extension.HFFMomoExtension",
-  "packagePath": "extensions/hffmomo/runtime/packages/hffmomo-runtime-2.0.1.zip",
-  "packageSize": 493133,
-  "packageSha256": "d5d89ca3e609d6d71a38082c32cff7fe1dd079d72091fb4edb830508c0788f0a"
+  "packagePath": "extensions/hffmomo/runtime/packages/hffmomo-runtime-2.0.2.zip",
+  "packageSize": 493440,
+  "packageSha256": "a880123e5f48e6e3999bc8ecb2444fb7ec9efda908cd2614da825a0f68184074"
 }

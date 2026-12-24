@@ -13,6 +13,9 @@ namespace HFFHairPatch
         private const string ExpressionLine2 = "F8 自由视角：Alt+鼠标左键 上一个 · Alt+鼠标右键 下一个";
         private const string WarningLine = "注意：使用模型后不要点击「涂色」，否则会卡死。";
         private const string CreditLine = "HFFMomo 由 墨墨、六六、灰灰 共同维护";
+        // Overall card size factor relative to the original 800x272@1080p layout.
+        // 0.75 => 600x204@1080p, fonts and padding shrink proportionally.
+        private const float CardScale = 0.75f;
         private static readonly string[] FontNames = new string[] { "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Arial Unicode MS", "Arial" };
 
         private Texture2D cardTexture;
@@ -191,7 +194,7 @@ namespace HFFHairPatch
             catch { return; }
             if (stage <= 0) return;
             if (Screen.width < 640 || Screen.height < 360) return;
-            float s = Mathf.Clamp(Screen.height / 1080f, 0.72f, 2.5f);
+            float s = Mathf.Clamp(Screen.height / 1080f, 0.72f, 2.5f) * CardScale;
             int w = Mathf.RoundToInt(800f * s);
             int h = Mathf.RoundToInt(272f * s);
             int maxW = Screen.width - 24;

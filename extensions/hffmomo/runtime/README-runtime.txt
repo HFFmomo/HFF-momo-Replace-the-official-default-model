@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.1 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.2 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -18,6 +18,16 @@ Startup flow
  * The runtime applies the HFFMomo patches, starts expression/gesture sync,
    and runs Deploy-HFFMomoModels.ps1 -Models all (in this directory) to update
    the models from the remote catalog (Gitee first, mirrors as fallback).
+
+Version 2.0.2
+ * Shrunk the player guide card at the user's request (it covered too much of the
+   main menu): the whole card is scaled to 75% -- 600 x 204 px at 1080p instead
+   of 800 x 272, with a 26px bottom-right margin. Title/body/warning/footer fonts
+   and padding shrink proportionally to 16/20/17/17/14 px at 1080p; all six
+   lines still fit on one line each (widest measured line 443px, available
+   556.5px) and the card still scales with screen height. Text content, stage
+   triggers, Repaint-only non-interactive drawing, normal Alt+wheel / F8
+   Alt+left/right mouse expression controls and maintainer credit are unchanged.
 
 Version 2.0.1
  * Added a non-interactive player guide card on the main menu and customization
