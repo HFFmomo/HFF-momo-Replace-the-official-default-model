@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 12,
+  "revision": 13,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -124,6 +124,30 @@
         }
       ],
       "author": "木子恶魔/MZEM（模型原作）；本地贡献者（HFFMomo 转换适配）"
+    },
+    {
+      "id": "HFFChar_dajingyu_v01",
+      "title": "大鲸鱼 · 低模全身版（规格整改 v01）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_dajingyu_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_dajingyu_v01/data",
+          "size": 19531285,
+          "sha256": "2a008469b7a70e417764351aac0f88ed5ceb762966c37b3af362bc5f94ce154a"
+        },
+        {
+          "path": "models/HFFChar_dajingyu_v01/metadata.json",
+          "size": 1940,
+          "sha256": "4b13a69d1031ca7191e7ec9921d5f980e8d7eb51f71b0516bb53c69c4a25186c"
+        },
+        {
+          "path": "models/HFFChar_dajingyu_v01/thumbnail.png",
+          "size": 127782,
+          "sha256": "c41e4f6c9b4c59778d0fb519257efff5622af1755e2cff10a60371c10e02c0e7"
+        }
+      ],
+      "author": "突破次元的震震（模型原作）；本地贡献者（HFFMomo 转换适配）"
     }
   ]
 }
