@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "大鲸鱼 · 低模全身版（规格整改 v01）",
+  "author": "突破次元的震震（模之屋，本地导入）",
+  "description": "《哦鲸鲸》V0.18 · FBX 低模版，模型制作：突破次元的震震（模之屋）；角色原型：DeepSeek 鲸鱼娘（非官方同人创作）；形象风格参考：@Y悠嗖O、@这个刀子真甜（bilibili）。源文件为 Oh-Jingjing-Low-Smooth.fbx，由用户本地转换用于 Human Fall Flat（HFFMomo）个人游玩，非官方作品。规格整改版（dajingyu v01）：65 根参与蒙皮的骨骼映射到 HFF 16 段布娃娃驱动（FK 躯干/手臂 + 原生腿部驱动）；7,742 顶点 / 10,363 三角形 / 7 个材质子网格（5 种材质：Details / Face / Tailor / Hair / Whale_Hands），内嵌 7 张 RGBA32 贴图，最大 1024。头部（主发型、脸、头饰，不含独立呆毛/配件）绕 Head 枢轴整体等比放大 1.220410 倍：主发顶由 1.4520 m 到 1.5550 m，Face 顶 1.5343 m，呆毛尖 1.7358 m，无拉伸。手臂肩至腕总长由 0.900 m 改为 0.728 m：肩 |x|=0.099 m、肘 0.489693 m、腕 0.827 m；袖管沿手臂轴向收短并保持截面半径，袖口包覆掌根，指尖到 |x|≈0.9598 m。保留此前修复：双脚内侧净间距 0.131 m；抬臂时袖管与内层手臂蒙皮同步；袖口椭圆贴合掌根。手部为刚性网格，随左右手腕骨骼运动，不含独立手指关节。材质为不透明 Geometry（_Mode=3、_Fill=0.028、ZWrite On、Blend Off）：闭合部件 Details_Closed / Face / Hair_Closed / Whale_Hands 使用 Cull Back，开放薄片 Details_Open / Tailor / Hair_Open 使用 Cull Off；保留原贴图与 UV。不含表情切换、IK、布料或发丝物理模拟。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 4687868668330377258,
+  "model": "HFFChar_dajingyu_v01"
+}

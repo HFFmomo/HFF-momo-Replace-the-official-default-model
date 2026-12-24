@@ -30,8 +30,11 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | 奶龙 · 全身模型 | `models/HFFChar_Nailong_v01/` | 宾格洛 |
 | Q版菲比 | `models/HFFChar_Feibi_v01/` | 木子恶魔 |
 | 蓝色大肥鱼·中转站上班版 | `models/HFFChar_Dafeiyu_v01/` | 木子恶魔/MZEM |
+| 大鲸鱼 · 低模全身版（哦鲸鲸） | `models/HFFChar_dajingyu_v01/` | 突破次元的震震（模之屋） |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
+
+**大鲸鱼 · 低模全身版**源模型《哦鲸鲸》V0.18 · FBX 低模版由 **突破次元的震震**（模之屋）制作；角色原型为 DeepSeek 鲸鱼娘（非官方同人创作），形象风格参考 @Y悠嗖O、@这个刀子真甜（bilibili）。原模型使用与配布规则允许非商业修改与二次配布，但须保留完整规则、原作者署名、原始配布页面信息和借物表；本条目为本地格式转换与适配修改版，非官方作品。完整规则与借物表见 [`docs/Dajingyu_source_license.txt`](./docs/Dajingyu_source_license.txt) 与 [`docs/Dajingyu_credits.txt`](./docs/Dajingyu_credits.txt)。
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
 
