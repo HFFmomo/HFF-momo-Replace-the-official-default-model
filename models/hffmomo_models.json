@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 23,
+  "revision": 24,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -316,6 +316,30 @@
         }
       ],
       "author": "白泽（模型编辑作者，原模型：战双帕弥什）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Paimon_v01",
+      "title": "原神·派蒙（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Paimon_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Paimon_v01/data",
+          "size": 17634261,
+          "sha256": "0b4bfa0b3ee319acc738691c3de755f7ba31a1b2869199ef35936ecf52d1f105"
+        },
+        {
+          "path": "models/HFFChar_Paimon_v01/metadata.json",
+          "size": 4699,
+          "sha256": "1a82fffecdbb1c59eb93ec851977fdcdc3c1640d73b30d4ae9e08c7e5079a97c"
+        },
+        {
+          "path": "models/HFFChar_Paimon_v01/thumbnail.png",
+          "size": 121643,
+          "sha256": "40a83b83b69d9c9cac120836be3e79dedca1ac152ba1fcb316bec09306f92c1e"
+        }
+      ],
+      "author": "miHoYo（模型版权，原神）；神帝宇（模型编辑）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }
