@@ -34,6 +34,7 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | 娅娅（本地导入） | `models/HFFChar_Yaya_v01/` | 木子恶魔/MZEM |
 | 糯糯（本地导入） | `models/HFFChar_Nuonuo_v01/` | 木子恶魔/MZEM |
 | 咕嘎香企鹅（本地导入） | `models/HFFChar_Gugaxiangqie_v01/` | 木子恶魔/MZEM |
+| Q版灰太狼（本地导入） | `models/HFFChar_Huitailang_v01/` | 扶摇din |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
@@ -44,6 +45,8 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **糯糯（本地导入）**源模型《弗糯糯》（糯糯.vrm）由 **木子恶魔/MZEM**（bilibili：木子恶魔）制作；其内嵌 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`，即仅限作者本人使用、禁止修改、禁止二次配布。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得原作者明确许可后才可公开分发**；署名、源授权字段与转换说明见 [`docs/Nuonuo_credits.txt`](./docs/Nuonuo_credits.txt)。
 
 **咕嘎香企鹅（本地导入）**源模型《咕嘎香企鹅》（香企鹅.vrm）由 **木子恶魔/MZEM**（bilibili：木子恶魔）制作；其内嵌 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`，即仅限作者本人使用、禁止修改、禁止二次配布。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得原作者明确许可后才可公开分发**；署名、源授权字段与转换说明见 [`docs/Gugaxiangqie_credits.txt`](./docs/Gugaxiangqie_credits.txt)。
+
+**Q版灰太狼（本地导入）**源模型《Q版灰太狼》（源文件《灰太狼.blend》，上传包《Q版灰太狼_by_扶摇din》）由 **扶摇din** 制作；源文件未内嵌作者/授权元数据，本条目依据用户提供的源文件与上传指示进行面向 Human Fall Flat 的本地格式转换与驱动适配，非官方作品，模型及角色形象权利归原作者所有；如原作者对配布有异议可联系维护者下架。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Huitailang_credits.txt`](./docs/Huitailang_credits.txt)。
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 16,
+  "revision": 17,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -220,6 +220,30 @@
         }
       ],
       "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Huitailang_v01",
+      "title": "Q版灰太狼（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Huitailang_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Huitailang_v01/data",
+          "size": 10483589,
+          "sha256": "407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015"
+        },
+        {
+          "path": "models/HFFChar_Huitailang_v01/metadata.json",
+          "size": 3142,
+          "sha256": "f2262389c4f9e4d108cf33fcfb366ed5df962fbc2a1f6986388fb977f99f6d47"
+        },
+        {
+          "path": "models/HFFChar_Huitailang_v01/thumbnail.png",
+          "size": 136911,
+          "sha256": "1e3fc82524eb17db30fad696490e2047ea5a2f64fa0d8d42b42f55f59dc12ee2"
+        }
+      ],
+      "author": "扶摇din（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }

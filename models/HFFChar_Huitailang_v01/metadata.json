@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "Q版灰太狼（本地导入）",
+  "author": "扶摇din（模型原作）；HFFMomo 及贡献者（扩展与转换适配）",
+  "description": "《Q版灰太狼》（源文件 灰太狼.blend，上传包 Q版灰太狼_by_扶摇din）模型原作：扶摇din。由 HFFMomo 及贡献者进行面向 Human Fall Flat 的本地格式转换与驱动适配（原项目 HFFMomo — Human Fall Flat 角色模型与表情扩展，原作者 HFFmomo 及贡献者，贡献者名单：https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors），非官方作品，仅供个人非商业娱乐。源文件为无骨架、无内嵌授权元数据的静态分件程序化模型（20 个网格/曲线部件），转换时在 Blender 5.3 后台模式求值全部修改器并合并为单一蒙皮网格：28,443 顶点 / 31,041 三角形 / 12 个不透明材质子网格 / 21 根骨骼；重网格化压缩了原工程中过密的缝线（约 12.8 万三角形）、肚皮 X 记号与毛发/耳朵等曲面细节；2 张 1024×1024 RGBA32 烘焙贴图（眼睛/肚皮贴花按线性空间叠加到不透明灰色底上，保留 UV）。骨架映射到 HFFMomo 16 段布娃娃驱动（FK 躯干/手臂 + JinmeiBody 被动 FK 腿），按用户要求完全保留 Q 版原始身材比例与尺寸：不做头部/整体等比放大、不拉伸躯干或腿、不做腿部外扩，仅将源模型按狼耳尖归一为总高约 1.000 m（含帽最高 0.9935 m），髋/膝/踝静止高度保持源比例（0.2150 / 0.1350 / 0.0550 m），双脚内侧净间距约 0.0248 m；因整体保持 Q 版约 1.0 m 身高而碰撞/布娃娃仍为游戏标准尺寸，实机视觉角色会明显小于官方默认身高。手臂按用户最新要求不做拉伸：完整保留源文件自然下垂的 Q 版短手臂（不重定向为 T-pose、不沿臂轴拉长、不改截面粗细），骨骼肩（左腕/右腕）至腕（左手首/右手首）约 0.2008 m，几何肩到末端约 0.236 m（短于通用 0.728 m 规范，因最新指示覆盖该条）。材质全部为不透明 Geometry（_Mode=3、_Fill=0.028、ZWrite On、Blend Off/One Zero，无透明关键字）：头部/身体烘焙贴图材质 _Tint=0.88，其余 Kipfel 风格纯色 _Tint；自发光参考 Kipfel：头/身体 0.010、毛发/四肢 0.006、腮红 0.008、补丁 0.005、衣饰/黑色 0。闭合部件 Head / Body / FurDark / FurLight（耳、内耳、脸颊毛、四肢）/ Hat / Patch / Scarf / Black / Blush 全部 Cull Back（_Cull=2）；仅开放薄片 Stitch（帽子补丁缝线）、Scar（左脸伤疤）、BlushLine（腮红斜线）使用 Cull Off（_Cull=0）。UV 顶点流按 Unity 2017.4 16 字节对齐（stream0 后补 8 字节，UV 偏移 682,640），全部 31,041 三角形绕序与法线一致。无表情切换、眨眼、IK、布料或发丝物理模拟；使用模型后请勿点击「涂色」，否则可能卡死。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 4704084844816924480,
+  "model": "HFFChar_Huitailang_v01"
+}
