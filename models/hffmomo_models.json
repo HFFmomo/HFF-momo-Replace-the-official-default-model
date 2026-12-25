@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 21,
+  "revision": 22,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -268,6 +268,30 @@
         }
       ],
       "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Klee_v01",
+      "title": "原神·可莉（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Klee_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Klee_v01/data",
+          "size": 13804837,
+          "sha256": "f5064876bf3848114f1ef1956469c66cb8127c02d24eb73100bbee9a25f382d5"
+        },
+        {
+          "path": "models/HFFChar_Klee_v01/metadata.json",
+          "size": 4428,
+          "sha256": "6b43cafdf2bc257808a2b0d4a60472b832ab3dc0d5bb11713bb7695490ac1b9d"
+        },
+        {
+          "path": "models/HFFChar_Klee_v01/thumbnail.png",
+          "size": 82030,
+          "sha256": "f97b5cadd5e0c4d3459949f172dcdf1239bd2d779f0fcc579daf3b738884166a"
+        }
+      ],
+      "author": "miHoYo（模型版权，原神）；神帝宇（模型编辑）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }
