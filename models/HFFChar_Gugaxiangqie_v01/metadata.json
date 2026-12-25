@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "咕嘎香企鹅（本地导入）",
+  "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）",
+  "description": "源模型《咕嘎香企鹅》（香企鹅.vrm，作者：木子恶魔/MZEM，bilibili：木子恶魔；VRM 1.0，仅限个人非商业使用，禁止修改与禁止二次配布）。由用户提供的压缩包本地转换用于 Human Fall Flat（HFFMomo）个人游玩，非官方作品，请勿公开分发或二次配布，版权归原作者所有。转换基于 HFFMomo 扩展项目（原作者：HFFmomo 及贡献者；https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model ，贡献者名单：https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors ），感谢原项目作者与贡献者。转换内容：23,443 顶点 / 37,819 三角形 / 6 个不透明材质子网格（Clothing_Closed / Clothing_Open / Hair_Closed / Hair_Open / Head_Closed / Head_Open，16-bit 索引），86 根蒙皮骨骼映射到 HFF 16 段布娃娃驱动（d00–d15 全覆盖：躯干/手臂 FK + JinmeiBody 被动 FK 腿；发丝、呆毛、X 形发夹、围巾、肚子、尾巴骨随所属段刚性跟随）。比例按模型规范调整：鞋底落地 0.000 m，网格与全部骨骼静止位姿整体等比放大 1.769385 倍（源地面到主发顶 0.881662 m → 1.560000 m），X/Y/Z 同比例；头部（不含企鹅兜帽/头饰，以主发顶计）最高点 1.560000 m（官方 1.555 m、略高 5 mm），颅顶 1.449668 m；企鹅兜帽最高点 1.764344 m。手臂长度：上臂根（upper_arm / 左腕·右腕）至手腕（hand / 左手首·右手首）三维直线距离由缩放后的 0.271543 m 沿臂轴拉伸到 0.728000 m（上臂 0.3736 + 前臂 0.3544，左右对称，轴向系数 2.68097），截面不放大；拉伸按臂骨权重平滑门控，手与手指骨及腕后顶点刚性平移，躯干、兜帽、脸、头发、尾巴不受影响（头发/头部顶点臂骨权重为 0）；静止 T 姿势，翼尖最远 |X| 约 1.2272（左）/1.2325（右）m。材质全部为 HFFCustom/WholeBody 不透明 Geometry（_Mode=3、ZWrite On、Blend Off/One Zero、无透明关键字、_Fill=0.028、_Tint=0.88），亮度参考 Kipfel：头部 _SelfIllum=0.010、头发 0.006、服装 0。6 个材质子网格：Clothing_Closed 16,544 三角形 / Clothing_Open 2,882 / Hair_Closed 1,516 / Hair_Open 8,183 / Head_Closed 7,976 / Head_Open 718。闭合部件（发夹、双脚、围巾闭合扣环、眼睛/眉毛/腮红等闭合五官件）与厚实体壳（企鹅连体服主体、脸部主壳）使用 Cull Back；开放薄片（整片头发、围巾飘带、企鹅嘴薄片、上下睫毛、唇片及小型开放面部片）使用 Cull Off；全部三角形绕序已对齐法线（37819/37819）。内嵌 3 张 1024×1024 RGBA32 不透明贴图（clothing / hair / head，源 4096 贴图降采样，alpha 全 255）。省略透明混合表情叠加材质 BiaoQing（60 三角形 / 98 顶点，bq.png）和全部 19 个形态键，不使用辅助 Height/MD 贴图；VRM springBone 发丝与尾巴仅作骨骼刚性跟随，无独立头发/布料物理、表情切换、眨眼或 IK；使用模型后请勿点击「涂色」，否则可能卡死。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 6914730515851572008,
+  "model": "HFFChar_Gugaxiangqie_v01"
+}

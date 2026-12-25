@@ -1,0 +1,38 @@
+咕嘎香企鹅（本地导入）· 借物表 / Credits
+
+模型名称　咕嘎香企鹅（源文件《咕嘎香企鹅》/ 香企鹅.vrm；发布包《【MZEM】咕嘎香企鹅_by_木子恶魔》）
+模型原作　木子恶魔/MZEM（bilibili：木子恶魔）
+源文件格式　VRM 1.0（glTF 2.0）
+源模型授权状态（取自香企鹅.vrm 内嵌 VRMC_vrm.meta）
+　name　咕嘎香企鹅
+　authors　Bili：木子恶魔
+　allowRedistribution　false
+　avatarPermission　onlyAuthor
+　modification　prohibited
+　commercialUsage　personalNonProfit
+　creditNotation　required
+　allowAntisocialOrHateUsage　false
+　allowExcessivelySexualUsage　false
+　allowExcessivelyViolentUsage　false
+　allowPoliticalOrReligiousUsage　false
+　version　undefined
+　licenseUrl　https://vrm.dev/licenses/1.0/
+
+原项目　HFFMomo — Human Fall Flat 角色模型与表情扩展
+原项目原作者　HFFmomo 及贡献者
+　项目主页　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model
+　贡献者名单　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors
+　（GitHub 贡献者：HFFmomo、huiawa 等；以贡献者页面实时名单为准）
+
+修改及转换　HFFMomo 及贡献者（扩展与转换适配）：将源 VRM 转换为 Human Fall Flat 的 HFFMomo 模型（Unity 2017.4 AssetBundle，模型 id HFFChar_Gugaxiangqie_v01，游戏内标题「咕嘎香企鹅（本地导入）」）；86 根蒙皮骨映射 HFF 16 段布娃娃驱动（JinmeiBody 被动 FK 躯干/手臂/腿部，d00–d15 全覆盖）；整体绕地面统一等比放大 1.769385 倍（网格与骨骼一同放大，X/Y/Z 同比例，不拉长；不含企鹅兜帽/头饰的主发顶 1.560000 m，官方基准 1.555 m、略高 5 mm；颅顶 1.449668 m，兜帽顶 1.764344 m）；手臂按模型规范沿臂轴拉伸：上臂根（upper_arm）至手腕（hand）三维直线距离由缩放后的 0.271543 m 拉伸至 0.728000 m（上臂 0.3736 m、前臂 0.3544 m，轴向系数 2.68097，截面不放大，拉伸按臂骨权重平滑门控，头发/头部臂骨权重为 0，翼尖最远 |X|≈1.2272/1.2325 m）；不透明 Geometry 材质与 Kipfel 亮度对齐（HFFCustom/WholeBody、_Mode=3、ZWrite On、Blend Off/One Zero、_Fill=0.028、_Tint=0.88，头部自发光 0.010、头发 0.006、服装 0），按焊接连通分量拓扑划分：闭合部件与厚实体壳 Cull Back、开放薄片 Cull Off；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节），全部 37,819 三角形绕序与法线一致；内嵌 3 张 1024×1024 RGBA32 不透明贴图（clothing / hair / head）；省略 BiaoQing 表情叠加层（60 三角）与 19 个形态键；2026-12-25。本修改版非官方作品，与 HFFmomo 原作者官方版本无关。
+动作与镜头　无（本仓库仅分发模型资产与适配数据）
+场景与道具　无
+音乐与音效　无
+特效及其他素材　无
+
+重要声明
+　源 VRM 元数据明确声明：仅作者本人可用（onlyAuthor）、禁止修改（prohibited）、禁止二次配布
+　（allowRedistribution=false）。本条目仅为格式转换与驱动适配，不改变源模型及角色形象的权利归属；
+　在取得原作者木子恶魔/MZEM 明确许可之前，不得公开分发或合并本模型文件。
+　本模型资产不适用 HFFMomo 代码许可证（《HFFMomo 非商业源码公开许可证 1.0》），
+　仅按原作者授权范围用于个人非商业娱乐，禁止商用。

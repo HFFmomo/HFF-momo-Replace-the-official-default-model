@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 15,
+  "revision": 16,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -193,6 +193,30 @@
           "path": "models/HFFChar_Nuonuo_v01/thumbnail.png",
           "size": 83676,
           "sha256": "3f014a27a8e96fcd6d9e976d78fa4934e30bf5f12acc785991aabadc9779a99e"
+        }
+      ],
+      "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Gugaxiangqie_v01",
+      "title": "咕嘎香企鹅（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Gugaxiangqie_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Gugaxiangqie_v01/data",
+          "size": 14413045,
+          "sha256": "28f3e2b2c40ef6dfc82948eb7bde33f5b33929f1ba8cf4feed0269d0c8b22622"
+        },
+        {
+          "path": "models/HFFChar_Gugaxiangqie_v01/metadata.json",
+          "size": 3488,
+          "sha256": "ddc66bbbd23ea71c24ff02eadf846d81ed73dd1ea4d284e649074463f9b1ccbd"
+        },
+        {
+          "path": "models/HFFChar_Gugaxiangqie_v01/thumbnail.png",
+          "size": 117542,
+          "sha256": "a72e2a384a65c3a6fb590a15376e134c682a445b8e3fbf9bb87b12dbe3435d59"
         }
       ],
       "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
