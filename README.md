@@ -9,7 +9,7 @@
 - ✅ **允许**：任何人查看、学习、下载、修改源码，用于非商业目的；
 - ❌ **禁止**：任何形式的商业使用、出售、私下/公开转售、付费下载、付费安装、付费整合包或其他变相售卖；
 - ✍️ **二次修改请署名**：分发修改版必须保留原作者与原项目链接，明确标注修改者、修改内容和日期，说明非官方版本，并继续采用同一许可证；
-- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅）版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
+- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯）版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
 
 原项目作者与贡献者：**HFFmomo 及贡献者**，名单见 [Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)。
 
@@ -26,11 +26,13 @@
 | **蓝色大肥鱼·中转站上班版** | `HFFChar_Dafeiyu_v01` | **木子恶魔/MZEM**（源模型《蓝色大肥鱼 中转站上班版》/ 肥鱼克.vrm）；转换适配：本地贡献者 | 32,334 顶点 / 54,968 三角 / 10 材质 / 222 骨（含 16 驱动骨）；头模不含帽 1.555 m、含前额细发丝 1.633 m；肩腕三维距离 0.728 m，手掌外露；全不透明 `HFFCustom/WholeBody`，闭合服装与头/身体 Cull Back、开放发片 Cull Off；被动 FK 腿，无独立头发/布料物理 |
 | **大鲸鱼 · 低模全身版**（规格整改 v01） | `HFFChar_dajingyu_v01` | **突破次元的震震**（模之屋；源模型《哦鲸鲸》V0.18 · FBX 低模版）；转换适配：本地贡献者 | 7,742 顶点 / 10,363 三角 / 7 个材质子网格（5 种材质）/ 65 根蒙皮骨映射 HFF 16 段布娃娃驱动；主发顶 1.555 m、含呆毛尖 1.736 m；肩至腕 0.728 m，指尖到 \|x\|≈0.960 m；不透明 Geometry，闭合部件 Cull Back、开放薄片 Cull Off；无表情切换、IK、布料或发丝物理 |
 | **娅娅（本地导入）** | `HFFChar_Yaya_v01` | **木子恶魔/MZEM**（模型原作，源模型《娅娅1》/ 娅娅1.vrm）；转换适配：HFFMomo 及贡献者 | 30,732 顶点 / 36,781 三角 / 4 个不透明材质子网格 / 120 根蒙皮骨映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部）；完全保留源模型原始比例与尺寸（不做放大/拉伸，包围盒 0.728×0.998×0.543 m，身高约 1.0 m）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`），闭合部件 Cull Back、开放薄片 Cull Off；被动 FK 腿，无表情切换、IK、布料或发丝物理 |
+| **糯糯（本地导入）** | `HFFChar_Nuonuo_v01` | **木子恶魔/MZEM**（模型原作，源模型《弗糯糯》/ 糯糯.vrm，bilibili：木子恶魔）；转换适配：HFFMomo 及贡献者 | 18,259 顶点 / 32,379 三角 / 6 个不透明材质子网格（Body_Closed / Clothing_Closed / Clothing_Open / Hair_Open / Head_Closed / Head_Open）/ 94 根蒙皮骨映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部）；整体等比放大 1.59608454 倍（主发顶 1.560 m，官方 1.555 m 略高，不拉长；脸部颅顶 1.331 m），手臂按用户要求不拉伸、保持源模型原始比例（肩至腕 0.274305 m，腕 \|x\|≈0.4179 m，指尖 \|x\|≈0.5577 m）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，亮度对齐 Kipfel：Body/Head 0.010、Hair 0.006、Clothing 0），闭合部件 Cull Back、开放发片/前襟细飘带/睫毛薄片 Cull Off；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节，UV 偏移 438,224），全部三角形绕序与法线一致；4 张 1024×1024 贴图；被动 FK 腿，无表情切换、IK、布料或发丝物理 |
 
 > 模型版权归各位原作者所有：本仓库仅提供面向《Human Fall Flat》的本地外观转换与驱动适配，仅供个人娱乐，请勿商用或二次分发模型资产；模型资产不适用本仓库代码许可证，详见 [`NOTICE.md`](./NOTICE.md)。
 > **蓝色大肥鱼**：源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作。源模型声明允许个人非商业使用，但**禁止将模型文件以任何形式二次配布**；本条目仅应在取得原作者明确许可后公开分发。
 > **大鲸鱼 · 低模全身版**：基于《哦鲸鲸》V0.18 · FBX 低模版（模型制作：**突破次元的震震**，模之屋；角色原型：DeepSeek 鲸鱼娘，非官方同人创作；形象风格参考：@Y悠嗖O、@这个刀子真甜）。原模型规则允许非商业修改与二次配布，但须保留完整规则、原作者署名、原始配布页面信息和借物表；本条目为本地格式转换与适配修改版，非官方作品。完整规则与借物表见 [`docs/Dajingyu_source_license.txt`](./docs/Dajingyu_source_license.txt) 与 [`docs/Dajingyu_credits.txt`](./docs/Dajingyu_credits.txt)。
 > **娅娅（本地导入）**：源模型《娅娅1》（娅娅1.vrm）由 **木子恶魔/MZEM** 制作。源 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`（仅限作者本人使用、禁止修改、禁止二次配布）；本条目仅应在取得原作者明确许可后公开分发。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Yaya_credits.txt`](./docs/Yaya_credits.txt)。
+> **糯糯（本地导入）**：源模型《弗糯糯》（糯糯.vrm）由 **木子恶魔/MZEM**（bilibili：木子恶魔）制作。源 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`（仅限作者本人使用、禁止修改、禁止二次配布）；本条目仅应在取得原作者明确许可后公开分发。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Nuonuo_credits.txt`](./docs/Nuonuo_credits.txt)。
 
 ## 工作原理
 
@@ -42,7 +44,7 @@
 
 ## 游戏内使用
 
-- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入））→ 应用。
+- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入））→ 应用。
 - Kipfel / Q版gimine：按住 **Alt + 鼠标滚轮** 切换表情。Q版菲比无表情驱动。
 - 请勿在涂装界面保存这些模型。
 
@@ -57,7 +59,7 @@ extensions/hffmomo/
   runtime/packages/hffmomo-runtime-2.0.5.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.4 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 14）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 15）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -65,6 +67,7 @@ models/
   HFFChar_Dafeiyu_v01/                  # 同上（游戏内标题 蓝色大肥鱼·中转站上班版）
   HFFChar_dajingyu_v01/                 # 同上（游戏内标题 大鲸鱼 · 低模全身版（规格整改 v01））
   HFFChar_Yaya_v01/                    # 同上（游戏内标题 娅娅（本地导入））
+  HFFChar_Nuonuo_v01/                  # 同上（游戏内标题 糯糯（本地导入））
 ```
 
 ## 当前版本
@@ -73,7 +76,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前（未实机）** `2.0.5`，`hffmomo-runtime-2.0.5.zip` 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c`；上一版 `2.0.4`，`hffmomo-runtime-2.0.4.zip` 501,938 B，SHA-256 `aa0e8996f9a65eb8b48e2e8d3091e36ec22544313e59909ec8c28669fdafb837` |
-| 模型清单 | revision 14（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
+| 模型清单 | revision 15（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -84,6 +87,7 @@ models/
 | 蓝色大肥鱼 | 42.42 MB | `8a1130aeaa708ba53024d9f4683568f4e7d5aacca520384b8635ad4e19b7720d` |
 | 大鲸鱼 · 低模全身版 | 18.63 MB | `2a008469b7a70e417764351aac0f88ed5ceb762966c37b3af362bc5f94ce154a` |
 | 娅娅（本地导入） | 22.19 MB | `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c` |
+| 糯糯（本地导入） | 17.40 MB | `f63b88f57db3126c14c4e1419edc57b930ff5d6e9ebf74eeaece4182fc2e4934` |
 
 > 模型大小按 `1 MB = 1024 × 1024 字节` 换算，保留两位小数；清单中的原始字节数不变。
 
@@ -98,6 +102,7 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-25：**新增模型 糯糯（本地导入）**（模型原作 **木子恶魔/MZEM**，源模型《弗糯糯》/ 糯糯.vrm，bilibili：木子恶魔；转换适配：HFFMomo 及贡献者，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Nuonuo_v01`，optional）。模型清单 revision 14 → 15；扩展 runtime 未改动。data 17.40 MB（18,245,101 B），SHA-256 `f63b88f57db3126c14c4e1419edc57b930ff5d6e9ebf74eeaece4182fc2e4934`。18,259 顶点 / 32,379 三角 / 6 个不透明材质子网格（Body_Closed / Clothing_Closed / Clothing_Open / Hair_Open / Head_Closed / Head_Open）/ 94 根蒙皮骨（16 段布娃娃驱动，`JinmeiBody` FK 躯干/手臂/腿部）；整体绕地面原点等比放大 1.59608454 倍（主发顶 1.560 m，官方 1.555 m 略高，不拉长；脸部颅顶 1.331 m），手臂按用户要求不做拉伸、保持源模型原始比例（肩至腕 0.274305 m，上臂 0.1549 m、前臂 0.1195 m，腕 |x|≈0.4179 m，指尖 |x|≈0.5577 m）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、ZWrite On、Blend Off、`_Tint=0.88`，亮度对齐 Kipfel：Body/Head 0.010、Hair 0.006、Clothing 0），闭合部件 Cull Back、开放发片/前襟细飘带/睫毛薄片 Cull Off；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节，UV 偏移 438,224），全部 32,379 三角形绕序与法线一致；4 张 1024×1024 RGBA32 贴图；无表情切换、IK、布料或发丝物理。**已验证**：离线构建、AssetBundle 回读、UV/绕序/贴图复核、清单大小与 SHA-256、游戏内实机外观（编辑角色界面贴图对齐正常、短手臂原比例、绑定健康 94 骨）。**待确认**：源 VRM 元数据声明禁止修改与二次配布，公开合并前须取得原作者明确许可。
 - 2026-12-25：**新增模型 娅娅（本地导入）**（模型原作 **木子恶魔/MZEM**，源模型《娅娅1》/ 娅娅1.vrm；转换适配：HFFMomo 及贡献者，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Yaya_v01`，optional）。模型清单 revision 13 → 14；扩展 runtime 未改动。data 22.19 MB，SHA-256 `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c`。30,732 顶点 / 36,781 三角 / 4 个不透明材质子网格 / 120 根蒙皮骨（16 段布娃娃驱动）；完全保留源模型原始体型比例与尺寸（包围盒 0.728×0.998×0.543 m，身高约 1.0 m，未做头/臂/腿放大拉伸）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、ZWrite On、Blend Off、`_Tint=0.88`，亮度对齐 Kipfel），闭合部件 Cull Back、开放薄片 Cull Off；UV 已按 Unity(v-up) 翻转；无表情切换、IK、布料或发丝物理。**已验证**：离线构建、AssetBundle 回读、贴图与 UV 复核、清单大小与 SHA-256。**待确认**：游戏内实机外观；源 VRM 元数据声明禁止修改与二次配布，公开合并前须取得原作者明确许可。
 - 2026-12-25：**runtime 2.0.5（未实机）：引导卡新增「不再提示」按钮**（外层 bootstrap 2.0.0、模型 catalog rev13/6 模型未改动）。
   - **交互**：在 600×204@1080p 引导卡的标题行右上角新增小型胶囊按钮 `不再提示`（1080p 93×24px，720p 67×20px；低饱和淡紫底、普通字重，悬停变亮）。它只占右上角很小一块，不与标题、维护署名或右下角的物理暂停/恢复按钮重叠。点击左键后立即隐藏整张引导卡，并弹出 2.6 秒 toast `提示已关闭 · 不再自动显示`；只有该按钮消费鼠标事件，其余区域照旧不拦截输入。

@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "糯糯（本地导入）",
+  "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）",
+  "description": "源模型《弗糯糯》（糯糯.vrm，作者：bili：木子恶魔/MZEM；VRM 1.0，仅限个人非商业使用，禁止修改与禁止二次配布）。由用户提供的压缩包本地转换用于 Human Fall Flat（HFFMomo）个人游玩，非官方作品，请勿公开分发或二次配布，版权归原作者所有。转换基于 HFFMomo 扩展项目（原作者：HFFmomo 及贡献者；https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model ，贡献者名单：https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors ），感谢原项目作者与贡献者。转换内容：18,259 顶点 / 32,379 三角形 / 6 个不透明材质子网格（Body_Closed / Clothing_Closed / Clothing_Open / Hair_Open / Head_Closed / Head_Open，16-bit 索引），94 根蒙皮骨骼全部映射到 HFF 16 段布娃娃驱动（d00–d15 全覆盖：d00 髋与裙摆链、d01 腰、d02 上身、d03 首/頭与眼/发丝链、d04–d06 左肩臂手与手指、d10–d12 右肩臂手与手指、d07–d09 左腿、d13–d15 右腿），身体部件名 JinmeiBody（走被动骨骼 FK 路径，FK 躯干/手臂/腿）；内嵌 4 张 1024×1024 RGBA32 贴图（body / YiFu / hair / head，原图 body/YiFu/head 由 2048→1024 LANCZOS 降采样、hair 保持 1024，全部不透明、忽略源 alpha 通道）。比例按模型规范：整体绕地面原点等比缩放 1.59608454 倍（网格顶点与全部骨骼静止位姿一同放大，X/Y/Z 同比例、法线与 UV 不变、不拉长），头部（不含帽子/头饰；本模型无帽，以主发顶为头顶）由 0.977392 m 对齐到 1.560000 m（官方基准 1.555 m，略高；脸部颅顶 1.331 m）；手臂：按用户要求不做任何拉伸，保持源模型原始手臂比例；上臂根（upper_arm）至手腕（hand）三维直线距离 0.274305 m（上臂 0.1549 m、前臂 0.1195 m），肘 |x|≈0.2985 m、腕 |x|≈0.4179 m、指尖最远 |x|≈0.5577 m，左右对称，静止 T 姿势。顶点数据 stream0（位置+法线）按 16 字节对齐后写 UV 流（补 8 字节填充，UV 偏移 438,224），全部三角形绕序与法线方向一致。材质按 HFFMomo 规范：HFFCustom/WholeBody（同 Nailong/Kipfel 模板 shader），_Mode=3 不透明 Geometry 队列、ZWrite On、Blend Off（One Zero）、无透明关键字，_Fill=0.028，_Tint=0.88（RGB），自发光参考 Kipfel 分级（Body/Head 0.010、Hair 0.006、Clothing 0）。按焊接连通分量拓扑划分：Body_Closed（躯干四肢与双手 4,020 三角）、Clothing_Closed（衣身/领口/袖管/裙摆/结饰 6,418 三角）、Head_Closed（头部壳体及眼/眉/鼻/口等封闭件 4,684 三角）使用 Cull Back（_Cull=2）；Hair_Open（长发与刘海两片开放发体 17,129 三角）、Clothing_Open（前襟细飘带 84 三角）、Head_Open（两片睫毛薄片 44 三角）使用 Cull Off（_Cull=0），全部不透明。省略源模型 alpha-mask 表情叠加层 expression（28 三角，bq.png 表情图集，位于颅内）；不含表情切换、眨眼、IK、布料或发丝/裙摆物理模拟（VRM springBone 发丝与裙骨随头/髋刚性跟随）。使用模型后请勿点击「涂色」，否则可能卡死。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 7787484059248638966,
+  "model": "HFFChar_Nuonuo_v01"
+}
