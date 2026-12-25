@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 24,
+  "revision": 25,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -340,6 +340,30 @@
         }
       ],
       "author": "miHoYo（模型版权，原神）；神帝宇（模型编辑）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Naxidan_v01",
+      "title": "原神·纳西妲（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Naxidan_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Naxidan_v01/data",
+          "size": 14828861,
+          "sha256": "a8953fe4c1b5473d89557cdc461e82a59c9cb992525dfbc202835e88daf901a5"
+        },
+        {
+          "path": "models/HFFChar_Naxidan_v01/metadata.json",
+          "size": 4438,
+          "sha256": "cfb1ede3c8f948132409a0b485a2e6ff4c8181f37e33f357f8ab4d0d42b46393"
+        },
+        {
+          "path": "models/HFFChar_Naxidan_v01/thumbnail.png",
+          "size": 102913,
+          "sha256": "3fc2b41c4d323ee902061777876650df2aeb6766b648ed15ba493e1dcc8b3912"
+        }
+      ],
+      "author": "miHoYo（模型版权，原神）；模型编辑作者未标注（源包未附带作者信息）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }
