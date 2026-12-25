@@ -65,7 +65,7 @@ extensions/hffmomo/
   runtime/packages/hffmomo-runtime-2.0.5.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.4 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 18）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 19）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -85,7 +85,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前（未实机）** `2.0.5`，`hffmomo-runtime-2.0.5.zip` 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c`；上一版 `2.0.4`，`hffmomo-runtime-2.0.4.zip` 501,938 B，SHA-256 `aa0e8996f9a65eb8b48e2e8d3091e36ec22544313e59909ec8c28669fdafb837` |
-| 模型清单 | revision 18（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
+| 模型清单 | revision 19（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -97,7 +97,7 @@ models/
 | 大鲸鱼 · 低模全身版 | 18.63 MB | `2a008469b7a70e417764351aac0f88ed5ceb762966c37b3af362bc5f94ce154a` |
 | 娅娅（本地导入） | 22.19 MB | `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c` |
 | 糯糯（本地导入） | 17.40 MB | `f63b88f57db3126c14c4e1419edc57b930ff5d6e9ebf74eeaece4182fc2e4934` |
-| 咕嘎香企鹅（本地导入） | 13.75 MB | `28f3e2b2c40ef6dfc82948eb7bde33f5b33929f1ba8cf4feed0269d0c8b22622` |
+| 咕嘎香企鹅（本地导入） | 13.75 MB | `679fe59590a4ac2b9b986ef032ae7a9d2389edeb8da782a1124bd5a8e9f65657` |
 | Q版灰太狼（本地导入） | 10.00 MB | `407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015` |
 | Doro（本地导入） | 8.99 MB | `714322233865b2230f7498740f78fd9627afde7ec7cd33d7d991c27ff7e1a4ad` |
 
@@ -114,6 +114,7 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-25：**咕嘎香企鹅（本地导入）法线翻转**（`HFFChar_Gugaxiangqie_v01`，optional）。模型清单 revision 18 → 19；扩展 runtime 未改动。data 13.75 MB（14,413,045 B，大小不变），SHA-256 `679fe59590a4ac2b9b986ef032ae7a9d2389edeb8da782a1124bd5a8e9f65657`（原 `28f3e2b2c40ef6dfc82948eb7bde33f5b33929f1ba8cf4feed0269d0c8b22622`）。将全部 23,443 个顶点的法线取反（nx, ny, nz → -nx, -ny, -nz）；顶点坐标、UV/尾部填充、索引缓冲、子网格、材质参数、BindPose 与骨骼权重、三角形绕序与剔除模式均保持不变（可见面不变，仅光照方向反向）。**已验证**：AssetBundle 回读（法线精确取反、其余数据逐字节一致）与清单大小/SHA-256 复核。**待确认**：游戏内实机光照与外观效果。
 - 2026-12-25：**新增模型 Doro（本地导入）**（模型原作 **木子恶魔/MZEM**（bilibili：木子恶魔，模之屋），源模型《Doro》/ Doro.vrm，VRM 1.0；转换适配：HFFMomo 及贡献者，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Doro_v01`，optional）。模型清单 revision 17 → 18；扩展 runtime 未改动。data 8.99 MB（9,429,973 B），SHA-256 `714322233865b2230f7498740f78fd9627afde7ec7cd33d7d991c27ff7e1a4ad`。12,640 顶点 / 20,929 三角 / 2 个不透明材质子网格（身体 7,871 三角、头发 13,058 三角，16-bit 索引）/ 109 根变换（16 段布娃娃驱动全部覆盖，`JinmeiBody` FK 躯干/手臂/腿部，发丝与饰件随头骨刚性跟随）；整体绕地面原点等比放大 1.5525342 倍（主发顶 1.00481 → 1.560 m，官方 1.555 m 略高 5 mm，不拉长；脸部颅顶 1.4422 m），X/Y/Z 同比例、法线与 UV 不变；手臂按用户要求为原始比例的两倍长、两倍粗：上臂根至手腕三维直线距离 0.16422 → 0.32844 m（沿上臂→手腕轴线性拉伸，轴向系数 2.0，腕部以外的圆手掌与拇指骨整体刚性平移），再将手臂横截面绕手臂中心线径向放大 2.0 倍（平均半径约 0.0436 → 0.087 m，肩部按权重平滑过渡），左右对称，静止 T 姿势，腕部 X=±0.6546 m、指尖最远 \|x\|≈0.7403 m；为把圆手掌与手臂合并为一体，去掉手指骨 `_左人指１/_左小指１/_左中指３`（及右侧）后缀，关闭 HFFMomo 独立掌心对齐与手腕扭转（`useHandFrames=false`），左手首/右手首与拇指骨随前臂同一旋转与位置链刚性运动，仅在肩、肘按权重自然弯曲，游戏内不再出现手掌与手臂分开；材质为不透明 Geometry（`HFFCustom/WholeBody`、`_Mode=3`、`_Fill=0.028`、ZWrite On、Blend Off、无透明关键字，`_Tint=0.88`，亮度对齐 Kipfel：身体/皮肤 0.010、头发 0.006），闭合身体壳体 Cull Back、开放发片 Cull Off；2 张 1024×1024 RGBA32 贴图；省略源模型透明混合表情叠层 BQ（184 顶点 / 134 三角形）与 17 个形态键（BlendShape 清零），不使用 body MB 描边遮罩贴图；无表情切换、IK、布料或发丝物理。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与源授权字段见 `docs/Doro_credits.txt`、`docs/Doro_source_model_disclaimer.txt`。**已验证**：离线构建、AssetBundle 回读（容器/根节点/骨骼命名与父子索引/顶点与索引/权重/BindPose/AABB/材质参数/贴图字节/Shader 哈希）、清单大小与 SHA-256、游戏内加载日志（`HFFChar_Doro_v01` 绑定成功：109 骨、16 段、`JinmeiBody`、Bind health 正常）。**待确认**：合并手掌后的实机外观与动作；源 VRM 元数据与附带《免责声明》声明禁止修改与二次配布，公开合并前须取得原作者明确许可。
 - 2026-12-25：**新增模型 Q版灰太狼（本地导入）**（模型原作 **扶摇din**，源文件《灰太狼.blend》，上传包《Q版灰太狼_by_扶摇din》；转换适配：HFFMomo 及贡献者，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Huitailang_v01`，optional）。模型清单 revision 16 → 17；扩展 runtime 未改动。data 10.00 MB（10,483,589 B），SHA-256 `407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015`。28,443 顶点 / 31,041 三角 / 12 个不透明材质子网格 / 21 根骨骼（16 段布娃娃驱动，`JinmeiBody` FK 躯干/手臂/腿部）；完全保留 Q 版原始比例与尺寸（不做头部/整体等比放大、不拉伸躯干或腿、不外扩腿；按狼耳尖归一总高 1.000 m，含帽最高 0.9935 m；髋/膝/踝 0.2150 / 0.1350 / 0.0550 m；双脚内侧净间距 0.0248 m）；手臂按用户最新要求不拉伸，保留源文件自然下垂短手臂（骨肩→腕 0.2008 m，几何肩到末端约 0.236 m，短于通用 0.728 m 规范）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、ZWrite On、Blend Off、`_Tint=0.88`，亮度对齐 Kipfel：头/身体 0.010、毛发/四肢 0.006、腮红 0.008、补丁 0.005、衣饰/黑色 0），闭合部件 Cull Back、开放薄片（帽子缝线/左脸伤疤/腮红斜线）Cull Off；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节，UV 偏移 682,640），31,041 三角形绕序与法线一致；2 张 1024×1024 RGBA32 烘焙贴图（眼睛/肚皮贴花叠加不透明灰底）；无表情切换、IK、布料或发丝物理。**已验证**：离线构建、AssetBundle 回读、UV/绕序/贴图/骨骼长度复核、清单大小与 SHA-256；同模型早先版本曾在游戏内模型选择页与主菜单正常加载显示。**待确认**：当前不拉伸手臂版本的实机动作表现；源文件未内嵌授权条款，公开配布依据用户上传指示，如原作者有异议可下架。
 - 2026-12-25：**新增模型 咕嘎香企鹅（本地导入）**（模型原作 **木子恶魔/MZEM**，源模型《咕嘎香企鹅》/ 香企鹅.vrm，bilibili：木子恶魔；转换适配：HFFMomo 及贡献者，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Gugaxiangqie_v01`，optional）。模型清单 revision 15 → 16；扩展 runtime 未改动。data 13.75 MB（14,413,045 B），SHA-256 `28f3e2b2c40ef6dfc82948eb7bde33f5b33929f1ba8cf4feed0269d0c8b22622`。23,443 顶点 / 37,819 三角 / 6 个不透明材质子网格（Clothing_Closed / Clothing_Open / Hair_Closed / Hair_Open / Head_Closed / Head_Open，16-bit 索引）/ 86 根蒙皮骨（16 段布娃娃驱动，`JinmeiBody` FK 躯干/手臂/腿部）；整体绕地面原点等比放大 1.769385 倍（网格与骨骼一同放大，X/Y/Z 同比例、不拉长；不含企鹅兜帽/头饰的主发顶 1.560000 m，官方 1.555 m 略高 5 mm；颅顶 1.449668 m，兜帽顶 1.764344 m）；手臂按模型规范沿臂轴拉伸：上臂根（upper_arm）至手腕（hand）三维距离由 0.271543 m 拉伸至 0.728000 m（上臂 0.3736 m、前臂 0.3544 m，轴向系数 2.68097，截面不放大，按臂骨权重平滑门控，头发/头部臂骨权重为 0，翼尖 \|x\|≈1.2272/1.2325 m）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、ZWrite On、Blend Off、`_Tint=0.88`，亮度对齐 Kipfel：Head 0.010、Hair 0.006、Clothing 0），闭合部件（发夹、双脚、围巾闭合扣环、闭合五官件）与厚实体壳（连体服主体、脸部主壳）Cull Back，开放薄片（整片头发、围巾飘带、企鹅嘴片、睫毛、唇片及小型开放面部片）Cull Off；全 37,819 三角形绕序与法线一致；3 张 1024×1024 RGBA32 贴图；省略 BiaoQing 表情叠加层（60 三角）与 19 个形态键；无表情切换、IK、布料或发丝物理。**已验证**：离线构建、AssetBundle 回读、清单大小与 SHA-256、游戏内模型列表卡片与缩略图、实机绑定（86 骨驱动、Bind health 正常、布娃娃动画无异常日志）。**待确认**：源 VRM 元数据声明禁止修改与二次配布，公开合并前须取得原作者明确许可。
