@@ -4,11 +4,12 @@ using UnityEngine;
 namespace HFFHairPatch
 {
     // Lightweight IMGUI card shown on the main menu and the customization pages.
-    // It only draws on Repaint events; the single bottom-right physics button is the
-    // only interactive region (everything else passes input through untouched).
+    // It draws on Repaint events; only the bottom-right physics pill and the top-right
+    // "不再提示" pill are interactive regions (everything else passes input through untouched).
     // The card never shows during gameplay. Purpose: new players can find where the
     // downloaded HFFMomo models are selected, how expressions are switched, and
     // can pause/resume optional hair/tail physics (also F11 from anywhere).
+    // Clicking "不再提示" persists guideHintDisabled=true locally and hides this card from then on.
     public sealed class PlayerGuideHint : MonoBehaviour
     {
         private const string ExpressionLine = "换表情（Kipfel / Q版gimine）｜普通视角：Alt+滚轮";
@@ -25,6 +26,7 @@ namespace HFFHairPatch
         private const float CardBottomOffset = 88f;
         private const float ToggleWidth = 246f;
         private const float ToggleHeight = 32f;
+        private const float DismissWidth = 124f;
         private static readonly string[] FontNames = new string[] { "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Arial Unicode MS", "Arial" };
 
         private Texture2D cardTexture;
@@ -45,8 +47,12 @@ namespace HFFHairPatch
         private GUIStyle buttonRunStyle;
         private GUIStyle buttonResumeStyle;
         private GUIStyle buttonShadowStyle;
+        private GUIStyle buttonDismissStyle;
+        private GUIStyle buttonDismissShadowStyle;
         private Texture2D btnRunNormal, btnRunHover, btnResumeNormal, btnResumeHover;
         private int btnTexW, btnTexH;
+        private Texture2D btnDismissNormal, btnDismissHover;
+        private int dismissTexW, dismissTexH;
         private Texture2D toastTexture;
         private int toastTexW, toastTexH;
         private Font toastFont;
@@ -58,7 +64,7 @@ namespace HFFHairPatch
 
         public void Initialize()
         {
-            Debug.Log("[HFFMomo.Extension] Player guide hint ready (menu card: model path + expression controls + paint warning + maintainer credit + physics pause/resume button/F11).");
+            Debug.Log("[HFFMomo.Extension] Player guide hint ready (menu card: model path + expression controls + paint warning + maintainer credit + physics pause/resume button/F11 + dismiss/do-not-show button).");
         }
 
         private static T FindActive<T>() where T : MonoBehaviour
@@ -145,6 +151,12 @@ namespace HFFHairPatch
             buttonResumeStyle.normal.textColor = new Color(1f, 0.91f, 0.72f, 1f);
             buttonShadowStyle = new GUIStyle(buttonRunStyle);
             buttonShadowStyle.normal.textColor = new Color(0.05f, 0.03f, 0.08f, 0.95f);
+
+            buttonDismissStyle = new GUIStyle(buttonRunStyle);
+            buttonDismissStyle.fontStyle = FontStyle.Normal;
+            buttonDismissStyle.normal.textColor = new Color(0.82f, 0.80f, 0.92f, 1f);
+            buttonDismissShadowStyle = new GUIStyle(buttonDismissStyle);
+            buttonDismissShadowStyle.normal.textColor = new Color(0.05f, 0.03f, 0.08f, 0.95f);
         }
 
         private void EnsureToastStyle(float ts)
@@ -218,14 +230,20 @@ namespace HFFHairPatch
             if (btnRunHover != null) { UnityEngine.Object.Destroy(btnRunHover); btnRunHover = null; }
             if (btnResumeNormal != null) { UnityEngine.Object.Destroy(btnResumeNormal); btnResumeNormal = null; }
             if (btnResumeHover != null) { UnityEngine.Object.Destroy(btnResumeHover); btnResumeHover = null; }
-            btnTexW = 0; btnTexH = 0;
+            if (btnDismissNormal != null) { UnityEngine.Object.Destroy(btnDismissNormal); btnDismissNormal = null; }
+            if (btnDismissHover != null) { UnityEngine.Object.Destroy(btnDismissHover); btnDismissHover = null; }
+            btnTexW = 0; btnTexH = 0; dismissTexW = 0; dismissTexH = 0;
         }
 
         private void EnsureToggleTextures(float s)
         {
             int bw = Mathf.Max(80, Mathf.RoundToInt(ToggleWidth * s));
             int bh = Mathf.Max(18, Mathf.RoundToInt(ToggleHeight * s));
-            if (btnRunNormal != null && btnTexW == bw && btnTexH == bh) return;
+            int dw = Mathf.Max(64, Mathf.RoundToInt(DismissWidth * s));
+            int dh = Mathf.Max(20, Mathf.RoundToInt(ToggleHeight * s));
+            bool physicsOk = btnRunNormal != null && btnTexW == bw && btnTexH == bh;
+            bool dismissOk = btnDismissNormal != null && dismissTexW == dw && dismissTexH == dh;
+            if (physicsOk && dismissOk) return;
             DestroyButtonTextures();
             btnTexW = bw; btnTexH = bh;
             float radius = bh * 0.5f;
@@ -235,6 +253,10 @@ namespace HFFHairPatch
             btnRunHover = BuildPillTexture(bw, bh, radius, new Color32(78, 64, 132, 248), new Color32(46, 38, 88, 248), new Color32(214, 184, 255, 255), bb);
             btnResumeNormal = BuildPillTexture(bw, bh, radius, new Color32(122, 74, 42, 248), new Color32(80, 48, 29, 248), new Color32(255, 190, 108, 255), bb);
             btnResumeHover = BuildPillTexture(bw, bh, radius, new Color32(154, 96, 50, 250), new Color32(100, 62, 35, 250), new Color32(255, 224, 160, 255), bb);
+            // Secondary top-right "不再提示" pill: quieter slate-violet, brighter on hover.
+            btnDismissNormal = BuildPillTexture(dw, dh, dh * 0.5f, new Color32(48, 42, 76, 238), new Color32(30, 26, 52, 238), new Color32(96, 88, 140, 255), bb);
+            btnDismissHover = BuildPillTexture(dw, dh, dh * 0.5f, new Color32(72, 64, 110, 246), new Color32(44, 38, 74, 246), new Color32(170, 156, 228, 255), bb);
+            dismissTexW = dw; dismissTexH = dh;
         }
 
         private void EnsureToastTexture(float ts)
@@ -333,7 +355,12 @@ namespace HFFHairPatch
 
         private void ShowToast(bool physicsEnabledNow)
         {
-            toastText = physicsEnabledNow ? "物理解算已恢复 · F11 暂停" : "物理解算已暂停 · F11 恢复";
+            ShowToastMessage(physicsEnabledNow ? "物理解算已恢复 · F11 暂停" : "物理解算已暂停 · F11 恢复");
+        }
+
+        private void ShowToastMessage(string message)
+        {
+            toastText = message;
             toastUntil = Time.unscaledTime + 2.6f;
         }
 
@@ -365,6 +392,8 @@ namespace HFFHairPatch
                 else toastText = "";
             }
             if (evt.type != EventType.Repaint && evt.type != EventType.MouseDown) return;
+            // Player chose "不再提示": local persisted preference, keep only F11/toast functioning.
+            if (RuntimePerformanceMode.GuideHintDisabled) return;
             int stage;
             try { stage = DetectStage(); }
             catch { return; }
@@ -388,6 +417,10 @@ namespace HFFHairPatch
             float ty = y + 18f * s;
             float creditY = y + 226f * s;
             Rect buttonRect = new Rect(x + w - 20f * s - ToggleWidth * s, creditY - 3f * s, ToggleWidth * s, ToggleHeight * s);
+            int dismissW = Mathf.Max(64, Mathf.RoundToInt(DismissWidth * s));
+            int dismissH = Mathf.Max(20, Mathf.RoundToInt(ToggleHeight * s));
+            // Top-right of the title row, well clear of the title and of the bottom physics pill.
+            Rect dismissRect = new Rect(x + w - 20f * s - dismissW, y + 13f * s, dismissW, dismissH);
             bool repaint = evt.type == EventType.Repaint;
 
             if (repaint)
@@ -434,13 +467,29 @@ namespace HFFHairPatch
                 GUIStyle buttonStyle = physicsOn ? buttonRunStyle : buttonResumeStyle;
                 GUI.Label(new Rect(buttonRect.x + 1.2f * s, buttonRect.y + 1.5f * s, buttonRect.width, buttonRect.height), buttonLabel, buttonShadowStyle);
                 GUI.Label(buttonRect, buttonLabel, buttonStyle);
+
+                bool dismissHover = dismissRect.Contains(evt.mousePosition);
+                GUI.DrawTexture(dismissRect, dismissHover ? btnDismissHover : btnDismissNormal, ScaleMode.StretchToFill, true);
+                string dismissLabel = "不再提示";
+                GUI.Label(new Rect(dismissRect.x + 1.2f * s, dismissRect.y + 1.5f * s, dismissRect.width, dismissRect.height), dismissLabel, buttonDismissShadowStyle);
+                GUI.Label(dismissRect, dismissLabel, buttonDismissStyle);
             }
-            else if (evt.button == 0 && buttonRect.Contains(evt.mousePosition))
+            else if (evt.button == 0)
             {
-                bool enabledNow = RuntimePerformanceMode.TogglePhysics("guide-button");
-                ShowToast(enabledNow);
-                evt.Use();
-                return;
+                if (buttonRect.Contains(evt.mousePosition))
+                {
+                    bool enabledNow = RuntimePerformanceMode.TogglePhysics("guide-button");
+                    ShowToast(enabledNow);
+                    evt.Use();
+                    return;
+                }
+                if (dismissRect.Contains(evt.mousePosition))
+                {
+                    RuntimePerformanceMode.DismissGuideHint("guide-dismiss-button");
+                    ShowToastMessage("提示已关闭 · 不再自动显示");
+                    evt.Use();
+                    return;
+                }
             }
 
             if (repaint && !loggedFirstShow)
@@ -460,6 +509,7 @@ namespace HFFHairPatch
             titleStyle = null; titleShadowStyle = null; lineStyle = null; lineShadowStyle = null; subStyle = null; subShadowStyle = null;
             warnStyle = null; warnShadowStyle = null; creditStyle = null; creditShadowStyle = null;
             buttonRunStyle = null; buttonResumeStyle = null; buttonShadowStyle = null;
+            buttonDismissStyle = null; buttonDismissShadowStyle = null;
             toastStyle = null; toastShadowStyle = null; toastStyleKey = -1;
         }
     }

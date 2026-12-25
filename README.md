@@ -49,8 +49,8 @@ extensions/hffmomo/
   manifest.json                        # 外层引导器清单（固定 2.0.0）
   packages/hffmomo-extension-2.0.0.zip # 固定外层包（bootstrap + 启动更新器 + 模型脚本；1.0.x 旧包保留）
   bootstrap/source/                    # 固定外层源码（bootstrap / updater / zip）
-  runtime/manifest.json                # 可更新内层运行时清单（当前已推送 2.0.4，未实机）
-  runtime/packages/hffmomo-runtime-2.0.4.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.3 旧包保留）
+  runtime/manifest.json                # 可更新内层运行时清单（当前 2.0.5，未实机）
+  runtime/packages/hffmomo-runtime-2.0.5.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.4 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
   hffmomo_models.json                  # 模型清单（schema 1，revision 13）
@@ -67,7 +67,7 @@ models/
 | 项 | 值 |
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
-| 内层 runtime（可更新） | **当前已推送（未实机；commit `2676c29`）** `2.0.4`，`hffmomo-runtime-2.0.4.zip` 501,938 B，SHA-256 `aa0e8996f9a65eb8b48e2e8d3091e36ec22544313e59909ec8c28669fdafb837`；上一版 `2.0.3`，`hffmomo-runtime-2.0.3.zip` 494,939 B，SHA-256 `12a3feaf20d0fd4fb8b68cc68bf7ecdac1860da9743e8dc53732469e82b898cf` |
+| 内层 runtime（可更新） | **当前（未实机）** `2.0.5`，`hffmomo-runtime-2.0.5.zip` 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c`；上一版 `2.0.4`，`hffmomo-runtime-2.0.4.zip` 501,938 B，SHA-256 `aa0e8996f9a65eb8b48e2e8d3091e36ec22544313e59909ec8c28669fdafb837` |
 | 模型清单 | revision 13（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
@@ -92,6 +92,10 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-25：**runtime 2.0.5（未实机）：引导卡新增「不再提示」按钮**（外层 bootstrap 2.0.0、模型 catalog rev13/6 模型未改动）。
+  - **交互**：在 600×204@1080p 引导卡的标题行右上角新增小型胶囊按钮 `不再提示`（1080p 93×24px，720p 67×20px；低饱和淡紫底、普通字重，悬停变亮）。它只占右上角很小一块，不与标题、维护署名或右下角的物理暂停/恢复按钮重叠。点击左键后立即隐藏整张引导卡，并弹出 2.6 秒 toast `提示已关闭 · 不再自动显示`；只有该按钮消费鼠标事件，其余区域照旧不拦截输入。
+  - **本地持久化**：`RuntimePerformanceMode`（`<game>/HFFMomo/runtime-settings.json`）新增 `guideHintDisabled`（默认 false）。旧版只有 `physicsEnabled` 的设置文件仍照常显示卡片；点击后保存为 true，之后重启游戏、切换物理暂停或更新 runtime 都保持隐藏。隐藏的只是菜单引导卡，F11 物理按钮/提示、表情切换、F8 提示、模型校验下载和联机都不受影响。想恢复提示：退出游戏后把该本地文件的 `"guideHintDisabled"` 改为 `false` 再启动（删除文件会同时把 `physicsEnabled` 恢复为默认 true）。
+  - **验证**：`compile_runtime.ps1` exit0（仅旧 5 条 CS0414）；`package_runtime.py --version 2.0.5 --min-bootstrap 2.0.0 --stage-repo`；`verify_repo.py` → `VERIFY REPO OK (bootstrap 2.0.0 + runtime 2.0.5)`。DLL 162,304 B SHA-256 `2e8a8f1bf9be083d70b70fe0652ccd46dfc9a135eaafd0408079d3a033c4e2e3`；zip 503,042 B SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c`；runtime manifest 437 B SHA-256 `67f45be2873bc7d55388ed24f0f8591fe1adac83c001693d4e334a98db90ebb0`。Mono harness 加载编译后 DLL：旧设置（physicsEnabled=false、无新键）读为可见 → DismissGuideHint 写回两个键 → 连续两个新进程读回 guideHintDisabled=true，期间 TogglePhysics 保留隐藏标记。PIL 离线预览（非实机）`build/hint_preview/hint_mock_1080.png`、`hint_toast_dismissed_1080.png`；1080p 按钮文字宽 64px/按钮 93px，720p 56px/67px。**未实机验证**。
 - 2026-12-25：**runtime 2.0.4：引导卡整卡上移 + 本地一键暂停物理解算（按钮/F11）+ 模型更新后台暂存（已推送 commit `2676c29`，未实机）**（外层 bootstrap 2.0.0、模型 catalog rev13/6 模型未改动）。
   - **引导卡**：不是加高，而是恢复紧凑的 600×204@1080p（宽 800×0.75、基准高 272 不变，字号仍 16/20/17/17/14，六行文案/颜色/显示阶段不变）；右下边距改为 `CardBottomOffset=88f` 乘 `s`，1080p 底距 26→66px，整卡从 y=850 上移到 y=810（上移 40px），右距仍 26px。卡片右下署名行右侧新增胶囊按钮（184×24px@1080p，字号 16）：运行时紫底 `暂停物理解算 · F11`，暂停时琥珀底 `恢复物理解算 · F11`；仅该按钮区域消费鼠标左键，其他区域不拦输入。`F11` 任意时刻可切换，顶部居中 380×48px 暖色 toast 2.6s：`物理解算已暂停 · F11 恢复` / `物理解算已恢复 · F11 暂停`。
   - **一键停止（本地、不卸载）**：`source/RuntimePerformanceMode.cs` 读写 `<game>/HFFMomo/runtime-settings.json`（默认 true，重启保持）；暂停时 `RamuneDriver.LateUpdate` 仍执行基础骨架、表情/同步/耳动，但跳过 Kipfel/Jinmei/Feibi 三个 hair/tail 求解器的 `Simulate` 提交，后台 worker 无任务休眠几乎零 CPU；模型目录与更新检查完全不动。恢复时版本号变化触发各驱动 `InvalidateForResume()` 清旧 mailbox/epoch，下一帧从当前骨架姿态重置求解；不需要重启或重下。

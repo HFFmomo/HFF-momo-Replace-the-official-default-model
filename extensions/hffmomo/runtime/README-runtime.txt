@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.4 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.5 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -22,6 +22,24 @@ Startup flow
    requests, SHA-256 checks and downloads stage complete model packages for
    the NEXT launch; the Unity main thread never waits for PowerShell or the
    network and live Models/<id>/data is never overwritten while in use.
+
+Version 2.0.5
+ * Guide card: added a small top-right pill button "不再提示" (do not show again).
+   It is 93x24 px at 1080p / 67x20 px at 720p (top-right inside the card,
+   clear of the title); the card stays 600x204 at 1080p and all six text lines
+   are unchanged. Clicking it hides the menu guide card immediately and
+   persists guideHintDisabled=true in <game>/HFFMomo/runtime-settings.json,
+   the same local-only file used for physicsEnabled. Existing settings files
+   without this key default to showing the card. The hidden choice survives
+   restarts and runtime updates and does not disable the F11 physics toggle,
+   its toast, model downloads, expressions, multiplayer or any other feature.
+   A 2.6s toast confirms '提示已关闭 · 不再自动显示'. To restore the card later,
+   edit the local settings file to "guideHintDisabled": false (or delete the
+   file; deleting it also resets physicsEnabled to its default true).
+ * Verified offline: runtime compiled; a Mono harness loading the built DLL
+   read legacy settings (physicsEnabled=false, no guide key) as visible,
+   dismissed it once, wrote both keys, then two fresh processes loaded
+   guideHintDisabled=true while a physics toggle preserved the hidden flag.
 
 Version 2.0.4
  * Guide card lifted instead of made taller (user correction): base height is
