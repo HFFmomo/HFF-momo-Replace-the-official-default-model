@@ -1,0 +1,31 @@
+娅娅（本地导入）· 借物表 / Credits
+
+模型名称　娅娅（源文件《娅娅1》/ 娅娅1.vrm）
+模型原作　木子恶魔/MZEM
+源文件格式　VRM 1.0（glTF 2.0）
+源模型授权状态（取自娅娅1.vrm 内嵌 VRMC_vrm.meta）
+　allowRedistribution　false
+　avatarPermission　onlyAuthor
+　modification　prohibited
+　commercialUsage　personalNonProfit
+　creditNotation　required
+　licenseUrl　https://vrm.dev/licenses/1.0/
+
+原项目　HFFMomo — Human Fall Flat 角色模型与表情扩展
+原项目原作者　HFFmomo 及贡献者
+　项目主页　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model
+　贡献者名单　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors
+　（GitHub 贡献者：HFFmomo、huiawa 等；以贡献者页面实时名单为准）
+
+修改及转换　本地贡献者（HFFMomo 转换适配）：将源 VRM 转换为 Human Fall Flat 的 HFFMomo 模型（Unity 2017.4 AssetBundle、120 根蒙皮骨映射 HFF 16 段布娃娃驱动、不透明 Geometry 材质与 Kipfel 亮度对齐、闭合/开放拓扑拆分 Cull 模式、Unity v-up UV 转换）；完全保留源模型原始比例与体型，未做放大或拉伸；2026-12-25。本修改版非官方作品，与 HFFmomo 原作者官方版本无关。
+动作与镜头　无（本仓库仅分发模型资产与适配数据）
+场景与道具　无
+音乐与音效　无
+特效及其他素材　无
+
+重要声明
+　源 VRM 元数据明确声明：仅作者本人可用（onlyAuthor）、禁止修改（prohibited）、禁止二次配布
+　（allowRedistribution=false）。本条目仅为格式转换与驱动适配，不改变源模型及角色形象的权利归属；
+　在取得原作者木子恶魔/MZEM 明确书面许可之前，不得公开分发或合并本模型文件。
+　本模型资产不适用 HFFMomo 代码许可证（《HFFMomo 非商业源码公开许可证 1.0》），
+　仅按原作者授权范围用于个人非商业娱乐，禁止商用。

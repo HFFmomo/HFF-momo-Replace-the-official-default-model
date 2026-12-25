@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 13,
+  "revision": 14,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -148,6 +148,30 @@
         }
       ],
       "author": "突破次元的震震（模型原作）；本地贡献者（HFFMomo 转换适配）"
+    },
+    {
+      "id": "HFFChar_Yaya_v01",
+      "title": "娅娅（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Yaya_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Yaya_v01/data",
+          "size": 23269485,
+          "sha256": "dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c"
+        },
+        {
+          "path": "models/HFFChar_Yaya_v01/metadata.json",
+          "size": 1702,
+          "sha256": "f2e52d1ebf08ccd515b4cc0ed2aacb79be6ec7b3a3378de3ee2f77876f6c220d"
+        },
+        {
+          "path": "models/HFFChar_Yaya_v01/thumbnail.png",
+          "size": 112456,
+          "sha256": "aa66634b4f9f7cf47939f1fdc03016f8c7ed7b6b6e828e8cc6df37bebb8547ab"
+        }
+      ],
+      "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }
