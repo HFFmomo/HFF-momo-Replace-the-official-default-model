@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.5 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.6 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -22,6 +22,29 @@ Startup flow
    requests, SHA-256 checks and downloads stage complete model packages for
    the NEXT launch; the Unity main thread never waits for PowerShell or the
    network and live Models/<id>/data is never overwritten while in use.
+
+Version 2.0.6
+ * Performance fix for the menu guide card (PlayerGuideHint): while the card was
+   enabled, every OnGUI Repaint called DetectStage(), which ran up to four
+   FindObjectOfType<T>() scene scans (CustomizationSelectModelMenu,
+   CustomizationEditMenu, CustomizationRootMenu, MainMenu) on the Unity main
+   thread every frame - even in gameplay where the card is not shown. On the
+   reporting player's machine a fresh single-player run still dropped frames
+   with the card enabled; clicking '不再提示' skipped the scans and restored
+   full vsync (~162-165 FPS, 1% low 162). The card content and artwork are
+   unchanged. Stage detection is now O(1) and event-driven instead of polling:
+   it first checks MenuSystem.instance.state. Outside MenuSystemState.MainMenu
+   (normal gameplay, pause menu, free-roam, loading) it returns immediately -
+   no FindObjectOfType<T>, no scene scan and no polling timer at all. In the
+   main-menu flow it reads the game's own MenuSystem.activeMenu reference and
+   maps MainMenu -> 1, CustomizationRootMenu -> 2, CustomizationEditMenu -> 3,
+   CustomizationSelectModelMenu (and every other active menu) -> hidden. The
+   game updates activeMenu in FadeInForward/FadeInBack and clears it in
+   ExitMenus/HideMenus, so page changes are reflected immediately without any
+   throttle or input invalidation. Dismissed cards still return before any
+   lookup; the lightweight F11 input check and F11 toast/hotkey are untouched.
+   Verified offline only (compile and IL inspection); the new DLL needs an
+   in-game run to confirm.
 
 Version 2.0.5
  * Guide card: added a small top-right pill button "不再提示" (do not show again).

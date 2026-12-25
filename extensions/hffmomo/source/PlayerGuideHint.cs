@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using UnityEngine;
 
 namespace HFFHairPatch
@@ -10,6 +11,8 @@ namespace HFFHairPatch
     // downloaded HFFMomo models are selected, how expressions are switched, and
     // can pause/resume optional hair/tail physics (also F11 from anywhere).
     // Clicking "不再提示" persists guideHintDisabled=true locally and hides this card from then on.
+    // Stage detection is event-driven: read MenuSystem.instance.activeMenu (the menu the game
+    // itself activated). No FindObjectOfType/scene scan is performed, especially outside menus.
     public sealed class PlayerGuideHint : MonoBehaviour
     {
         private const string ExpressionLine = "换表情（Kipfel / Q版gimine）｜普通视角：Alt+滚轮";
@@ -28,6 +31,7 @@ namespace HFFHairPatch
         private const float ToggleHeight = 32f;
         private const float DismissWidth = 124f;
         private static readonly string[] FontNames = new string[] { "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "Arial Unicode MS", "Arial" };
+        private static readonly FieldInfo MenuSystemActiveMenuField = typeof(MenuSystem).GetField("activeMenu", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
 
         private Texture2D cardTexture;
         private int texW;
@@ -67,21 +71,21 @@ namespace HFFHairPatch
             Debug.Log("[HFFMomo.Extension] Player guide hint ready (menu card: model path + expression controls + paint warning + maintainer credit + physics pause/resume button/F11 + dismiss/do-not-show button).");
         }
 
-        private static T FindActive<T>() where T : MonoBehaviour
-        {
-            T found = UnityEngine.Object.FindObjectOfType<T>();
-            if (found != null && found.gameObject != null && found.gameObject.activeInHierarchy) return found;
-            return null;
-        }
-
         // 1 = main menu, 2 = customization root (定制角色), 3 = edit menu (编辑角色).
         // 0 = hidden (in game, pause menu, model list page, transitions).
         private static int DetectStage()
         {
-            if (FindActive<CustomizationSelectModelMenu>() != null) return 0;
-            if (FindActive<CustomizationEditMenu>() != null) return 3;
-            if (FindActive<CustomizationRootMenu>() != null) return 2;
-            if (FindActive<MainMenu>() != null) return 1;
+            // O(1) state lookup only. In gameplay/pause MenuSystem.state is not MainMenu,
+            // so we return before touching activeMenu or scanning the scene at all.
+            MenuSystem ms = MenuSystem.instance;
+            if (ms == null || ms.state != MenuSystemState.MainMenu) return 0;
+            if (MenuSystemActiveMenuField == null) return 0;
+            MenuTransition active = MenuSystemActiveMenuField.GetValue(ms) as MenuTransition;
+            if (active == null) return 0;
+            if (active is CustomizationSelectModelMenu) return 0;
+            if (active is CustomizationEditMenu) return 3;
+            if (active is CustomizationRootMenu) return 2;
+            if (active is MainMenu) return 1;
             return 0;
         }
 
@@ -394,6 +398,8 @@ namespace HFFHairPatch
             if (evt.type != EventType.Repaint && evt.type != EventType.MouseDown) return;
             // Player chose "不再提示": local persisted preference, keep only F11/toast functioning.
             if (RuntimePerformanceMode.GuideHintDisabled) return;
+            // No polling and no FindObjectOfType<T>: outside the game's MainMenu state this
+            // returns immediately; inside menus the game's own activeMenu reference tells the page.
             int stage;
             try { stage = DetectStage(); }
             catch { return; }
