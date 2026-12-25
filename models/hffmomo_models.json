@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 22,
+  "revision": 23,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -292,6 +292,30 @@
         }
       ],
       "author": "miHoYo（模型版权，原神）；神帝宇（模型编辑）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Laiya_v01",
+      "title": "莱亚Q（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Laiya_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Laiya_v01/data",
+          "size": 9182917,
+          "sha256": "592b2ce847445042fd587e82f420be963c13acd97f052721b58a3629d5157ac7"
+        },
+        {
+          "path": "models/HFFChar_Laiya_v01/metadata.json",
+          "size": 3414,
+          "sha256": "037cb83fd433d195a7c333b05a14951db63e2b54a65d3c757755e3ab034a20fc"
+        },
+        {
+          "path": "models/HFFChar_Laiya_v01/thumbnail.png",
+          "size": 276791,
+          "sha256": "e5d51fb10234a30ead05963743f9502cf60f058fda4ae50dacd9a18ec5210c00"
+        }
+      ],
+      "author": "白泽（模型编辑作者，原模型：战双帕弥什）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }

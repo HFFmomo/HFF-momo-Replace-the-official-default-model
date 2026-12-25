@@ -37,6 +37,7 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | Q版灰太狼（本地导入） | `models/HFFChar_Huitailang_v01/` | 扶摇din |
 | Doro（本地导入） | `models/HFFChar_Doro_v01/` | 木子恶魔/MZEM |
 | 原神·可莉（本地导入） | `models/HFFChar_Klee_v01/` | miHoYo（原神，模型版权）；神帝宇（模型编辑） |
+| 莱亚Q（本地导入） | `models/HFFChar_Laiya_v01/` | 白泽（模型编辑）；战双帕弥什（原模型版权） |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
@@ -53,6 +54,7 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **Doro（本地导入）**源模型《Doro》（Doro.vrm，VRM 1.0）由 **木子恶魔/MZEM**（bilibili：木子恶魔）制作；其内嵌 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlySeparatelyLicensedPerson`、`modification: prohibited`，原附带《免责声明》允许个人非商业使用与不影响基础外观的轻量修改，但明确禁止二次配布且修改后的版本不得二次配布。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得原作者明确许可后才可公开分发**；署名、源授权字段与转换说明见 [`docs/Doro_credits.txt`](./docs/Doro_credits.txt) 与 [`docs/Doro_source_model_disclaimer.txt`](./docs/Doro_source_model_disclaimer.txt)。
 
 **原神·可莉（本地导入）**源模型《可莉》（源文件「可莉2.0.pmx」，压缩包《可莉_by_原神》）模型编辑 **神帝宇**，模型版权 **miHoYo**（原神）；源包《使用规则.txt》与 PMX 注释写明：允许改造、优化骨骼和刚体、重制 UV，但**请勿二次配布、请勿用于商业用途**（另禁止用于 18 禁、极端宗教宣传、血腥恐怖猎奇、人身攻击等）。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得模型编辑者与权利人明确许可后才可公开分发**；署名、源规则与转换说明见 [`docs/Klee_credits.txt`](./docs/Klee_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
+**莱亚Q（本地导入）**源模型《莱亚Q》（源文件「莱亚Q.pmx」，源包《【战双帕弥什】莱亚Q_配布用_by_白泽》）模型编辑 **白泽**（bilibili：<https://space.bilibili.com/1855686587>），角色与模型版权属 **战双帕弥什**（官方模型配布：<https://www.aplaybox.com/u/870811726>）。源包《Readme.txt》要求借物表注明「模型：战双帕弥什/白泽」，允许改造与物理、权重、表情、spa、toon 等优化，但**禁止拆取部件/贴图、禁止「制作视频以外的用途」、禁止「对于模型的二次配布（无论是否改造）」**，并禁止改造为其他角色、用于违法/R18/血腥暴力/侮辱角色/违反公序良俗的内容、商业使用及谎称原作者。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**已取得模型编辑作者白泽与权利人的明确许可，可在本仓库公开配布（仅限非商业；2026-12-26 维护者 huiawa 确认）**；如需下架或调整署名请联系维护者。完整源规则与借物表见 [`docs/Laiya_source_license.txt`](./docs/Laiya_source_license.txt) 与 [`docs/Laiya_credits.txt`](./docs/Laiya_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
 
