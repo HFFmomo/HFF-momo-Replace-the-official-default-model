@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 17,
+  "revision": 18,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -244,6 +244,30 @@
         }
       ],
       "author": "扶摇din（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_Doro_v01",
+      "title": "Doro（本地导入）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Doro_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Doro_v01/data",
+          "size": 9429973,
+          "sha256": "714322233865b2230f7498740f78fd9627afde7ec7cd33d7d991c27ff7e1a4ad"
+        },
+        {
+          "path": "models/HFFChar_Doro_v01/metadata.json",
+          "size": 3747,
+          "sha256": "acbc264121f7128425088de246b6a73ec713b99cf5d000b7fea37855730cca98"
+        },
+        {
+          "path": "models/HFFChar_Doro_v01/thumbnail.png",
+          "size": 161579,
+          "sha256": "1680fe956c14670f605905c36fe31498d016052c2c8683c91b0626305c8f001c"
+        }
+      ],
+      "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）"
     }
   ]
 }
