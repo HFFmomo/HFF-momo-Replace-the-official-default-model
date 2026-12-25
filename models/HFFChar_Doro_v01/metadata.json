@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "Doro（本地导入）",
+  "author": "木子恶魔/MZEM（模型原作）；HFFMomo 及贡献者（扩展与转换适配）",
+  "description": "《Doro》（源模型 Doro.vrm，VRM 1.0）模型原作：木子恶魔/MZEM（bilibili：木子恶魔，发布于模之屋）。由 HFFMomo 及贡献者进行面向 Human Fall Flat 的本地格式转换与驱动适配（原项目 HFFMomo — Human Fall Flat 角色模型与表情扩展，原作者 HFFmomo 及贡献者，贡献者名单：https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors），非官方作品，仅供个人非商业娱乐；模型内嵌 VRM 元数据声明 allowRedistribution=false、avatarPermission=onlySeparatelyLicensedPerson、modification=prohibited，原附带《免责声明》允许个人非商业使用与不影响基础外观的轻量修改，但禁止二次配布且修改版不得二次配布，取得原作者明确书面许可前不得公开分发。源模型映射到 HFF 16 段布娃娃驱动，输出 109 根骨骼变换（16 个驱动段全部覆盖：d00 髋与腹部弹簧链、d01 腰、d02 上半身、d03 首/頭及发丝与眼部链、d04–d06 左肩臂手、d10–d12 右肩臂手、d07–d09 左腿、d13–d15 右腿），身体部件名 JinmeiBody（走被动骨骼 FK 路径），12,640 顶点 / 20,929 三角形，2 个不透明材质子网格（身体 7,871 三角形、头发 13,058 三角形），内嵌 2 张 1024×1024 RGBA32 贴图（身体、头发），16-bit 索引。比例按模型规范调整：整体等比缩放 1.5525342 倍（网格顶点与全部骨骼静止位姿一同绕地面原点放大），头部（不含帽子/头饰，主发顶）最高点由 1.00481 米对齐到 1.56000 米（官方基准 1.555 米、略高），不拉长，X/Y/Z 同比例、法线与 UV 不变；身体（脸部颅顶）最高点约 1.44223 米。手臂长度与粗细：以不拉伸版本为基准，默认手臂长度调整为原始比例（整体等比缩放后）的两倍，上臂根至手腕三维直线距离由 0.16422 米调整到 0.32844 米（沿上臂→手腕轴线性拉伸，轴向系数 2.00000），并将手臂横截面加粗到原始的 2 倍（绕手臂中心线径向放大 2.0 倍，手臂平均半径约 0.0436 米增至约 0.0872 米、直径翻倍，沿手臂权重在肩部平滑过渡），腕部以外的圆手掌与拇指骨整体刚性平移并随手臂一同加粗，左右对称，静止 T 姿势，腕部 X=±0.6546 米、指尖最远 |X|≈0.7403 米。手掌与手臂合并：去掉手指骨的 _左人指１/_左小指１/_左中指３ 等后缀，关闭 HFFMomo 的独立掌心对齐与手腕扭转（useHandFrames=false），左手首/右手首与拇指骨随前臂使用同一旋转与位置链刚性运动，圆手掌与前臂合并为一体、无缝连续，仅在肩、肘处按蒙皮权重自然弯曲，游戏内不再出现手掌与手臂分开。材质按 HFFMomo 规范：HFFCustom/WholeBody，_Mode=3 不透明 Geometry 队列、ZWrite On、Blend Off、无透明关键字，_Fill=0.028，_Tint=0.88（RGB），自发光参考 Kipfel 分级（身体/皮肤 0.010、头发 0.006）；身体为闭合壳体使用 Cull Back，开放发片/薄片使用 Cull Off，全部不透明。省略源模型透明混合的表情叠加层 BQ（184 顶点 / 134 三角形，bq.png 表情贴图）与 17 个形态键（BlendShape 清零），不使用 body MB 描边宽度遮罩贴图；头发与饰件随头骨刚性跟随，无独立发丝/布料物理模拟。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 1005430062830948423,
+  "model": "HFFChar_Doro_v01"
+}

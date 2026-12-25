@@ -1,0 +1,42 @@
+Doro（本地导入）· 借物表 / Credits
+
+模型名称　Doro（源文件《Doro》/ Doro.vrm，压缩包《Doro_by_木子恶魔_....zip》）
+模型原作　木子恶魔/MZEM（bilibili：木子恶魔）
+发布平台　模之屋
+联系方式　https://space.bilibili.com/95816706
+源文件格式　VRM 1.0（glTF 2.0，VRMC_vrm）
+源模型授权状态（取自 Doro.vrm 内嵌 VRMC_vrm.meta）
+　name　Doro
+　authors　bili：木子恶魔
+　allowRedistribution　false
+　avatarPermission　onlySeparatelyLicensedPerson
+　modification　prohibited
+　commercialUsage　personalNonProfit
+　creditNotation　required
+　allowAntisocialOrHateUsage　false
+　allowExcessivelySexualUsage　false
+　allowExcessivelyViolentUsage　false
+　allowPoliticalOrReligiousUsage　false
+　version　undefined
+　licenseUrl　https://vrm.dev/licenses/1.0/
+源模型附带声明　压缩包内《免责声明.txt》（见 Doro_source_model_disclaimer.txt）：允许个人非商业使用与不影响基础外观识别度的轻量修改，
+　禁止将模型文件以任何形式二次配布，修改后的版本不得二次配布；商业使用须事先取得版权人书面授权。
+
+原项目　HFFMomo — Human Fall Flat 角色模型与表情扩展
+原项目原作者　HFFmomo 及贡献者
+　项目主页　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model
+　贡献者名单　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors
+　（GitHub 贡献者：HFFmomo、huiawa 等；以贡献者页面实时名单为准）
+
+修改及转换　本地贡献者（HFFMomo 转换适配）：将源 Doro.vrm 转换为 Human Fall Flat 的 HFFMomo 模型（Unity 2017.4 AssetBundle，模型 id HFFChar_Doro_v01，游戏内标题「Doro（本地导入）」）；109 根变换（含 16 根驱动骨与蒙皮骨）映射 HFF 16 段布娃娃驱动（JinmeiBody 被动 FK 躯干/手臂/腿部），12,640 顶点 / 20,929 三角形 / 2 个不透明材质子网格（身体 7,871 三角形、头发 13,058 三角形）/ 2 张 1024×1024 RGBA32 贴图；整体绕地面原点等比放大 1.5525342 倍（主发顶 1.00481 → 1.560 m，官方 1.555 m 略高 5 mm，不拉长；脸部颅顶 1.4422 m）；手臂按用户要求保持默认长度的两倍并加粗到两倍：上臂根至手腕 0.16422 → 0.32844 m（轴向系数 2.0，截面不变形，腕部以外的圆手掌与拇指骨整体刚性平移），再绕手臂中心线径向放大 2.0 倍（平均半径约 0.0436 → 0.087 m，沿手臂权重在肩部平滑过渡），左右对称，腕部 X=±0.6546 m、指尖最远 |x|≈0.7403 m；为把圆手掌与手臂合并为一体，去掉手指骨 _左人指１/_左小指１/_左中指３ 等后缀以关闭 HFFMomo 独立掌心对齐与手腕扭转（useHandFrames=false），左手首/右手首与拇指骨随前臂同一旋转与位置链刚性运动，仅在肩、肘按权重弯曲，游戏内不再出现手掌与手臂分开；材质全部为不透明 Geometry（HFFCustom/WholeBody、_Mode=3、ZWrite On、Blend Off、无透明关键字，_Fill=0.028、_Tint=0.88），自发光对齐 Kipfel（身体/皮肤 0.010、头发 0.006）；身体闭合壳体 Cull Back，开放发片/薄片 Cull Off；省略源模型透明混合表情叠层 BQ（184 顶点 / 134 三角形，bq.png）与 17 个形态键（BlendShape 清零），不使用 body MB 描边宽度遮罩贴图；无独立发丝/布料物理；2026-12-25。本修改版非官方作品，与 HFFmomo 原作者官方版本无关。
+动作与镜头　无（本仓库仅分发模型资产与适配数据）
+场景与道具　无
+音乐与音效　无
+特效及其他素材　无
+
+重要声明
+　源 VRM 元数据明确声明：禁止修改（prohibited）、禁止二次配布（allowRedistribution=false），
+　原附带《免责声明》同时规定修改版不得二次配布。本条目仅为格式转换与驱动适配，不改变源模型及角色形象的权利归属；
+　在取得原作者木子恶魔/MZEM 明确书面许可之前，不得公开分发或合并本模型文件；如原作者对配布有异议可联系维护者下架。
+　本模型资产不适用 HFFMomo 代码许可证（《HFFMomo 非商业源码公开许可证 1.0》），
+　仅按原作者授权范围用于个人非商业娱乐，禁止商用。
