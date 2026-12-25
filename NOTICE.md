@@ -33,6 +33,7 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | 大鲸鱼 · 低模全身版（哦鲸鲸） | `models/HFFChar_dajingyu_v01/` | 突破次元的震震（模之屋） |
 | 娅娅（本地导入） | `models/HFFChar_Yaya_v01/` | 木子恶魔/MZEM |
 | 糯糯（本地导入） | `models/HFFChar_Nuonuo_v01/` | 木子恶魔/MZEM |
+| 咕嘎香企鹅（本地导入） | `models/HFFChar_Gugaxiangqie_v01/` | 木子恶魔/MZEM |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
@@ -41,6 +42,8 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **娅娅（本地导入）**源模型《娅娅1》（娅娅1.vrm）由 **木子恶魔/MZEM** 制作；其内嵌 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`，即仅限作者本人使用、禁止修改、禁止二次配布。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得原作者明确许可后才可公开分发**；署名、源授权字段与转换说明见 [`docs/Yaya_credits.txt`](./docs/Yaya_credits.txt)。
 
 **糯糯（本地导入）**源模型《弗糯糯》（糯糯.vrm）由 **木子恶魔/MZEM**（bilibili：木子恶魔）制作；其内嵌 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`，即仅限作者本人使用、禁止修改、禁止二次配布。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得原作者明确许可后才可公开分发**；署名、源授权字段与转换说明见 [`docs/Nuonuo_credits.txt`](./docs/Nuonuo_credits.txt)。
+
+**咕嘎香企鹅（本地导入）**源模型《咕嘎香企鹅》（香企鹅.vrm）由 **木子恶魔/MZEM**（bilibili：木子恶魔）制作；其内嵌 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlyAuthor`、`modification: prohibited`，即仅限作者本人使用、禁止修改、禁止二次配布。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得原作者明确许可后才可公开分发**；署名、源授权字段与转换说明见 [`docs/Gugaxiangqie_credits.txt`](./docs/Gugaxiangqie_credits.txt)。
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
 
