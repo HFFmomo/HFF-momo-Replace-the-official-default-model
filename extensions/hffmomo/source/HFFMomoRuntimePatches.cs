@@ -40,6 +40,8 @@ namespace HFFMomo.Extension
                 Warn("RagdollPresetMetadata.Deserialize(byte[]) not found; SkinFallback.Deserialize patch skipped. Other three patches applied.");
             }
             Info("Selected patch targets: " + Describe(bindToSkin) + " | " + Describe(bindMenu) + " | " + Describe(serialize) + " | deserialize=" + Describe(deserialize));
+            try { PaintSafety.Apply(h, infoCallback, warnCallback); }
+            catch (Exception ex) { warnCallback("[HFFMomo.PaintGuard] guard install failed (other runtime patches continue): " + ex.GetType().Name + ": " + ex.Message); }
         }
 
         private static void Info(string m) { if (info != null) info("[HFFMomo.RuntimePatches] " + m); }

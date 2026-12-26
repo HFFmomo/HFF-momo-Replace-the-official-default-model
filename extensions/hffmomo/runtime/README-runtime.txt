@@ -1,4 +1,4 @@
-HFFMomo Runtime 2.0.6 (inner runtime for the fixed 2.0.0 bootstrap)
+HFFMomo Runtime 2.0.7 (inner runtime for the fixed 2.0.0 bootstrap)
 ==========================================================================
 This directory is an immutable runtime version installed by HFFMomo.Updater.exe
 under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
@@ -23,6 +23,22 @@ Startup flow
    the NEXT launch; the Unity main thread never waits for PowerShell or the
    network and live Models/<id>/data is never overwritten while in use.
 
+Version 2.0.7
+ * Paint-freeze protection for HFFMomo custom models (PaintSafety.cs, new Harmony guards).
+   The game's native paint flow bakes every renderer and calls BuildPaddedMesh.GeneratePadded
+   for every SkinnedMeshRenderer; its open-edge matching is quadratic in open boundary edges,
+   and HFFMomo models have many split/open meshes and extra renderers. AllowPaint=false only
+   hid the button: RagdollTexture.LoadFromPreset still forced paintingEnabled=true and could
+   load a ModelFull.png saved by an accidental paint session, so the hang could persist after
+   restart. 2.0.7 now: (1) skips native RagdollTexture.LoadFromPreset for HFFChar_/HFFHair_
+   models and leaves paintingEnabled=false (painted texture/bytes are never read); (2) forces
+   RagdollCustomization.AllowPaint=false for those models; (3) blocks CustomizationEditMenu.PaintClick
+   for a protected main model, so the paint menu is never entered; (4) defense in depth removes
+   protected models from PaintTool.parts after Initialize and skips RagdollPaddedModel.CreatePaddedMesh
+   for them. Existing accidental saves are recovered automatically: the stray painted
+   MainCharacter/ModelFull.png is renamed to ModelFull.png.hffmomo-saved-paint-<utc>.bak in the
+   same folder (kept as backup, never loaded by custom models); vanilla models are untouched.
+   Logs are prefixed [HFFMomo.PaintGuard]. Offline build/IL verified only, not yet real-game tested.
 Version 2.0.6
  * Performance fix for the menu guide card (PlayerGuideHint): while the card was
    enabled, every OnGUI Repaint called DetectStage(), which ran up to four

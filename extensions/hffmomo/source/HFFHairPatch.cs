@@ -570,7 +570,12 @@ namespace HFFHairPatch
         {
             if (go == null) return null;
             RagdollModel existing = go.GetComponent<RagdollModel>();
-            if (existing != null) return existing;
+            if (existing != null)
+            {
+                // Prefabs that happen to carry a RagdollModel still must opt out of native painting/unwrap.
+                if (existing.gameObject.name.StartsWith("HFFChar_", StringComparison.Ordinal) || existing.gameObject.name.StartsWith("HFFHair_", StringComparison.Ordinal)) existing.AllowPaint = false;
+                return existing;
+            }
             if (go.name.StartsWith("HFFChar_", StringComparison.Ordinal))
             {
                 RagdollModel full = go.AddComponent<RagdollModel>();
@@ -777,6 +782,7 @@ namespace HFFHairPatch
             renderersField.SetValue(model, model.GetComponentsInChildren<Renderer>(true));
             RagdollTexture tex = model.gameObject.AddComponent<RagdollTexture>();
             tex.BindToModel(model);
+            tex.paintingEnabled = false; // native LoadFromPreset is skipped for HFFMomo models by PaintSafety; stay opted out from birth
             model.texture = tex;
             Debug.Log("[HFFHairPatch] Full-body driver attached to " + model.gameObject.name + ": bones=" + smr.bones.Length + " segments=16 smr=" + smr.name + " rootParent=" + tr.parent.name);
         }
