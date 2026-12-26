@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 26,
+  "revision": 27,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -301,13 +301,13 @@
       "files": [
         {
           "path": "models/HFFChar_Laiya_v01/data",
-          "size": 9182917,
-          "sha256": "592b2ce847445042fd587e82f420be963c13acd97f052721b58a3629d5157ac7"
+          "size": 10382789,
+          "sha256": "93e9538d56fa15fadb460ea74ab7271389f88e75002c3d61b3596e7c25862ba9"
         },
         {
           "path": "models/HFFChar_Laiya_v01/metadata.json",
-          "size": 3414,
-          "sha256": "037cb83fd433d195a7c333b05a14951db63e2b54a65d3c757755e3ab034a20fc"
+          "size": 5031,
+          "sha256": "506d08980aa072c8927cf90ed4374b1bb93b73b52ff1b10d898a61c666ee5eec"
         },
         {
           "path": "models/HFFChar_Laiya_v01/thumbnail.png",
