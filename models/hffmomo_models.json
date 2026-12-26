@@ -109,8 +109,8 @@
       "files": [
         {
           "path": "models/HFFChar_Dafeiyu_v01/data",
-          "size": 44482605,
-          "sha256": "68f53b4644deb221583254fac7d2e98f7b6bca84e581a2f44bc2d803750a1003"
+          "size": 9530205,
+          "sha256": "7d4ea663df847e93a7e6111f5a8d8394120f473e0e74f4ac19fd73c0c95bd992"
         },
         {
           "path": "models/HFFChar_Dafeiyu_v01/metadata.json",
