@@ -73,7 +73,7 @@ extensions/hffmomo/
   runtime/packages/hffmomo-runtime-2.0.7.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.6 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 27）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 28）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -97,7 +97,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前 `2.0.7`（已推送 commit `6f2f1a7`，未实机）**，`hffmomo-runtime-2.0.7.zip` 506,624 B，SHA-256 `a41ebe4965d2d8cedb42bb48dc589aca284a78276c5b81cdab6a49f1214201e7`（新增涂色卡死防护）；上一版 `2.0.6`（已实机验证），`hffmomo-runtime-2.0.6.zip` 503,659 B，SHA-256 `b026afbdb5b761b14384f1d27c09b886dee18db2c7b1c14495dcb2e5ddbf8316`；`2.0.5` 包 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c` |
-| 模型清单 | revision 27（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
+| 模型清单 | revision 28（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -111,7 +111,7 @@ models/
 | 糯糯（本地导入） | 17.40 MB | `f63b88f57db3126c14c4e1419edc57b930ff5d6e9ebf74eeaece4182fc2e4934` |
 | 咕嘎香企鹅（本地导入） | 13.75 MB | `679fe59590a4ac2b9b986ef032ae7a9d2389edeb8da782a1124bd5a8e9f65657` |
 | Q版灰太狼（本地导入） | 10.00 MB | `407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015` |
-| Doro（本地导入） | 8.99 MB | `714322233865b2230f7498740f78fd9627afde7ec7cd33d7d991c27ff7e1a4ad` |
+| Doro（本地导入） | 8.99 MB | `7801f7e60e396a01f1d718e62146f1ec57e46bbf1bfefd2daf357d952544bef0` |
 | 原神·可莉（本地导入） | 13.17 MB | `f5064876bf3848114f1ef1956469c66cb8127c02d24eb73100bbee9a25f382d5` |
 | 莱亚Q（本地导入） | 9.90 MB | `93e9538d56fa15fadb460ea74ab7271389f88e75002c3d61b3596e7c25862ba9` |
 | 原神·派蒙（本地导入） | 16.82 MB | `0b4bfa0b3ee319acc738691c3de755f7ba31a1b2869199ef35936ecf52d1f105` |
@@ -130,6 +130,7 @@ models/
 
 ## 历史版本说明
 
+- 2026-12-27：**修复 Doro（本地导入）选择后无法加载并崩溃**（`HFFChar_Doro_v01`，仅更新模型数据，metadata.json 与缩略图不变）。原因：AssetBundle 内 Prefab 资产名为 `hffchar_doro`，与 `metadata.json` 的 `model` 字段 `HFFChar_Doro_v01` 不一致，游戏 `BindToSkin` 按 `model` 字段 `LoadAsset` 得到 null 后 `Instantiate(null)` 抛出 `ArgumentException` 并引发后续空引用崩溃。修复：将包内资产路径改为 `assets/hairmod/doro/prefabs/hffchar_doro_v01.prefab`。模型清单 revision 27 → 28；data 9,429,973 B（大小不变），SHA-256 由 `71432223...` 更新为 `7801f7e60e396a01f1d718e62146f1ec57e46bbf1bfefd2daf357d952544bef0`。
 - 2026-12-27：**莱亚Q（本地导入）新增 Kipfel 式表情切换与表情特效**（`HFFChar_Laiya_v01`，optional，仅更新模型数据）。模型清单 revision 26 → 27；扩展 runtime 未改动（沿用 `HFFHairPatch.KipfelFaceDriver` 的 10 模式，形态键按固定名读取）。data 9.90 MB（10,382,789 B，上一版 9,182,917 B），SHA-256 `93e9538d56fa15fadb460ea74ab7271389f88e75002c3d61b3596e7c25862ba9`；metadata.json 5,031 B，SHA-256 `506d08980aa072c8927cf90ed4374b1bb93b73b52ff1b10d898a61c666ee5eec`（`hash` 8797212696783350163）；thumbnail.png 不变（276,791 B）。网格新增 10 个单帧形态键（Blink / Smile / Happy / Surprised / Angry / Sad / Wry / Star / Dizzy / Playful，权重 0–100，单帧 frameCount=1、fullWeight=100），权重由源 PMX 面部形态（まばたき / え / あ / お / う / 笑い / びっくり / じと目 / ウィンク 等）加权合成；新增 1 个表情特效子网格（材质 `HFFChar_Laiya_Mat_15_face_fx`、128×128 色板贴图 `laiya_fx_atlas`，613 顶点 / 578 三角，绑头骨索引 5，静止时藏在头部内部），随表情键移出：怒气符号（Angry）、睁眼含泪的泪膜 + 眼角泪珠与小泪滴 + 腮红（Sad）、半睁眼含泪（Wry）、星星闪光（Star）、螺旋白眼球（Dizzy）、吐舌（Playful）；合成后 10,148 顶点 / 13,904 三角 / 16 个材质子网格（15 个不透明 + 1 个 fx），索引 83,424 B；贴图、材质参数、骨骼与 BindPose、UV 对齐（偏移 228,848）、绕序、Cull、法线方向、缩放 0.14719488 均与上一版一致。眨眼叠加策略：允许自动眨眼的模式只使用可与 `まばたき` 叠加的形态（微笑 / 惊讶 / 生气 / 难过 / 星星眼 / 晕），开心 / 委屈 / 俏皮吐舌不眨眼；Sad 的含泪特效不写入 Blink 隐藏位移，闭眼时泪膜与泪珠仍留在睑下，全程不穿帮；未使用会让虹膜发白的 `瞳小 / 恐ろしい子！` 与被刘海遮挡的眉毛形态。使用模型后请勿点击「涂色」，否则可能卡死。**已验证**：`work\expr\verify_laiya_expr2.py` ALL_OK（形态键通道与权重数组、顶点 / 索引增量、fx 子网格几何与色板贴图、AssetBundle 回读）。
 - 2026-12-27：**Q版灰太狼（本地导入）修复里外翻转（恢复朝外法线与绕序）**（`HFFChar_Huitailang_v01`，optional）。模型清单 revision 25 → 26；扩展 runtime 未改动。data 10.00 MB（10,483,589 B，大小不变），SHA-256 `407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015`（原 `c50a1a2f7c0b0165e5e72d657ffbe64b584aad759fd1237b474b4dc0ca4425ef`）。根因：此前“法线翻转”提交同时反转了全部 28,443 个顶点法线与 31,041 个三角形绕序，使闭合部件全部背面朝外，在 Cull Back 下外侧被剔除、游戏内看到头部/身体内壁而呈现五官与贴图错位；本次回退该变更，恢复与官方模型一致的朝外法线 + 绕序（cross·N > 0，31,041/31,041 一致，闭合子网格有向体积均为正）。顶点坐标、UV/尾部填充、子网格、材质参数、烘焙贴图、BindPose 与骨骼权重不变。**已验证**：AssetBundle 回读（法线朝外、绕序与法线一致、贴图/材质/UV 完好、metadata hash 4704084844816924480 匹配、带背面剔除的正面渲染正常）与清单大小/SHA-256 复核。
 - 2026-12-26：**新增模型 原神·纳西妲（本地导入）**（模型版权 **miHoYo**（原神）；模型编辑作者未标注，源包未附带作者信息与授权条款，源文件「纳西妲.pmx」；转换适配：HFFMomo 及贡献者，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Naxidan_v01`，optional）。模型清单 revision 24 → 25；扩展 runtime 未改动。data 14.14 MB（14,828,861 B），SHA-256 `a8953fe4c1b5473d89557cdc461e82a59c9cb992525dfbc202835e88daf901a5`。29,511 顶点 / 30,747 三角 / 19 个不透明材质子网格（16-bit 索引）/ 344 根骨骼映射 HFF 16 段布娃娃驱动（源骨架 444 根，含 343 根蒙皮骨与上半身3；`JinmeiBody` FK 躯干/手臂，双腿被动骨骼 FK）；总高 1.678 m，髋 / 大腿 / 膝 / 踝 / 趾拟合 HFF 原生关节高度（0.9305→0.7340、0.8163→0.6500、0.4232→0.3896、0.0906→0.0982 m），头部（不含头饰）绕頭骨枢轴整体等比放大（髮/前髮最高点 1.4177→1.5550 m，系数 1.43167，不单独拉长），双臂沿上臂→手腕轴拉伸（0.3751→0.7280 m，系数 1.94089，截面不放大、手部整体平移）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，自发光对齐 Kipfel：眼/白目 0.010、颜/肌2 0.008、髮/前髮/眉/睫 0.006、头饰/体饰/披风 0.005），实心部件 Cull Back、仅二重/眉/睫薄面 Cull Off，修正裙2 中与法线相反的三角绕序；**腿脚分开**：受腿驱动/权重的 6,321 个顶点与 10 根腿骨（左右足D、左右ひざD、左右足首D、左右足先EX、左右脚环）沿 X 轴整体外移 0.038 m（踝部满额，0.66–0.76 m 高度平滑衰减为 0；骨盆、裙、披风不动），同步更新这 10 根骨骼的位置与绑定矩阵，并补正短裤裆部 19 个被拉开的近退化三角绕序；修复后鞋内缘净距 0.085→0.161 m、小腿 0.002→0.078 m、大腿上部由交叠 0.026 m 变为间距 0.049 m，脚掌中心 ±0.125 m（0.0745×身高）、踝骨中心 ±0.1095 m；**法线整体翻转**（按用户要求：全部 29,511 顶点 nx/ny/nz → -n，长度保持 1，取反后法线平均 Y 由 +0.0514 变为 -0.0514；顶点位置、UV/尾填充、索引与 30,747 个三角形绕序、蒙皮权重、344 根骨骼与 BindPose、19 个材质、3 张贴图、AABB 均与上一版逐字节相同，绕序与顶点法线一致率由 100% 变为 0%，Cull 行为不变）；**UV 16 字节对齐修复**：原包 UV 顶点流偏移 708,264 字节（仅 8 字节对齐，Unity 会从 708,272 读取导致贴图整体错位），修复为在 stream0 后补 8 字节零填充（UV 流偏移 708,272，与官方 Kipfel / 糯糯一致），顶点位置/法线/UV 数值、索引、蒙皮、骨骼、材质、贴图、绕序与剔除全部不变，仅 data 大小 14,828,853→14,828,861 字节；UV 按 Unity(v-up) 翻转；3 张 1024×1024 RGBA32 贴图（颜 / 髮1 / 体1）；省略表情叠加材质 颜2、星目、加色发层 髪+，以及使用 肌.png 的透明皮肤叠层槽 16（实际皮肤由槽 17 肌2 采样实心 体1.png 提供）；球面贴图与追加 UV 未使用；头发、衣裙、披风均为骨骼刚性跟随，无表情切换、IK、布料或发丝物理。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 `docs/Naxidan_credits.txt`。**已验证**：离线构建与 AssetBundle 回读（容器 / 根节点 / 骨骼命名与父索引 / 顶点流 / UV 对齐 / 索引 / 权重 / BindPose / AABB / 材质 / 贴图 / Shader 引用，`VERIFY DONE ALL_OK`）、腿脚外移前后逐项比对（仅 6,321 个顶点位置、19 个三角形索引与 10 根腿骨 TRS/BindPose 改动）、法线翻转前后逐项比对（`VERIFY FLIP DONE`：法线精确取反，UV / 索引 / 蒙皮 / 材质 / 贴图 / Transform 全同）、软件光栅化渲染（正 / 四分之三 / 侧 / 背 / 脸 / 腿脚）、清单大小与 SHA-256 复核。**待确认**：法线翻转后实机光照与外观；源包未附带作者信息与授权条款，如原作者（模型编辑者）或权利人对配布有异议，请联系维护者下架或调整署名。

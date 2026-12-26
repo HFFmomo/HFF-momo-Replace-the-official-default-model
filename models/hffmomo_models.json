@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 27,
+  "revision": 28,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -254,7 +254,7 @@
         {
           "path": "models/HFFChar_Doro_v01/data",
           "size": 9429973,
-          "sha256": "714322233865b2230f7498740f78fd9627afde7ec7cd33d7d991c27ff7e1a4ad"
+          "sha256": "7801f7e60e396a01f1d718e62146f1ec57e46bbf1bfefd2daf357d952544bef0"
         },
         {
           "path": "models/HFFChar_Doro_v01/metadata.json",
