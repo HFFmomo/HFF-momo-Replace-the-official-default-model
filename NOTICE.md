@@ -40,6 +40,7 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | 莱亚Q（本地导入） | `models/HFFChar_Laiya_v01/` | 白泽（模型编辑）；战双帕弥什（原模型版权） |
 | 原神·派蒙（本地导入） | `models/HFFChar_Paimon_v01/` | miHoYo（原神，模型版权）；神帝宇（模型编辑） |
 | 原神·纳西妲（本地导入） | `models/HFFChar_Naxidan_v01/` | miHoYo（原神，模型版权）；模型编辑作者未标注 |
+| 桑多涅猫猫（修改版） | `models/HFFChar_SandroneCat_v01/` | 突破次元的震震（模型制作，模之屋）；miHoYo（《原神》角色与设计来源，非官方同人） |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
@@ -60,6 +61,8 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **莱亚Q（本地导入）**源模型《莱亚Q》（源文件「莱亚Q.pmx」，源包《【战双帕弥什】莱亚Q_配布用_by_白泽》）模型编辑 **白泽**（bilibili：<https://space.bilibili.com/1855686587>），角色与模型版权属 **战双帕弥什**（官方模型配布：<https://www.aplaybox.com/u/870811726>）。源包《Readme.txt》要求借物表注明「模型：战双帕弥什/白泽」，允许改造与物理、权重、表情、spa、toon 等优化，但**禁止拆取部件/贴图、禁止「制作视频以外的用途」、禁止「对于模型的二次配布（无论是否改造）」**，并禁止改造为其他角色、用于违法/R18/血腥暴力/侮辱角色/违反公序良俗的内容、商业使用及谎称原作者。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**已取得模型编辑作者白泽与权利人的明确许可，可在本仓库公开配布（仅限非商业；2026-12-26 维护者 huiawa 确认）**；如需下架或调整署名请联系维护者。完整源规则与借物表见 [`docs/Laiya_source_license.txt`](./docs/Laiya_source_license.txt) 与 [`docs/Laiya_credits.txt`](./docs/Laiya_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
 
 **原神·派蒙（本地导入）**源模型《派蒙》（源文件「派蒙.pmx」，压缩包《派蒙_by_原神》）模型编辑 **神帝宇**，模型版权 **miHoYo**（原神）；源包《使用规则.txt》与 PMX 注释写明：允许改造、优化骨骼和刚体、重制 UV，但**请勿二次配布、请勿用于商业用途**（另禁止用于 18 禁、极端宗教宣传、血腥恐怖猎奇、人身攻击等）。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得模型编辑者与权利人明确许可后才可公开分发**；署名、源规则与转换说明见 [`docs/Paimon_credits.txt`](./docs/Paimon_credits.txt) 与 [`docs/Paimon_source_license.txt`](./docs/Paimon_source_license.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
+
+**桑多涅猫猫（修改版）**源模型《桑多涅猫猫》V24 · FBX 低模版（`Sandrone-Cat.fbx`）由 **突破次元的震震**（模之屋；B站 UID 1220436433）制作；角色与设计来源为 **miHoYo**《原神》桑多涅（「木偶」，非官方同人模型）。源《配布规则 V1.0》允许非商业修改、格式转换与转换版/修改版的免费二次配布，条件为保留完整规则、原作者署名、原始配布页面信息和借物表并明确标注「修改版」，禁止商业用途。本条目为面向 Human Fall Flat 的转换适配修改版（含手臂缩短三分之一的改动），非官方作品。完整源规则与借物表见 [`docs/SandroneCat_source_license.txt`](./docs/SandroneCat_source_license.txt) 与 [`docs/SandroneCat_credits.txt`](./docs/SandroneCat_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者）。
 
 **原神·纳西妲（本地导入）**源模型《纳西妲》（源文件「纳西妲.pmx」），角色与模型版权属 **miHoYo**（原神）；源包未附带作者信息与授权条款，模型编辑作者未标注。本条目为依据用户提供的源文件与上传指示进行的面向 Human Fall Flat 的本地格式转换与驱动适配，非官方作品，保留并注明模型与角色版权归属；**如原作者（模型编辑者）对配布有异议，可联系维护者下架或调整署名**。署名、转换记录与源文件说明见 [`docs/Naxidan_credits.txt`](./docs/Naxidan_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者）。
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 30,
+  "revision": 31,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -364,6 +364,30 @@
         }
       ],
       "author": "miHoYo（模型版权，原神）；模型编辑作者未标注（源包未附带作者信息）；HFFMomo 及贡献者（扩展与转换适配）"
+    },
+    {
+      "id": "HFFChar_SandroneCat_v01",
+      "title": "桑多涅猫猫（修改版）",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_SandroneCat_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_SandroneCat_v01/data",
+          "size": 2046956,
+          "sha256": "b5ed45c242a20e9d78a9f22c9e4c298a365b5d3cd15a1f5eb294bc702a1a0bb2"
+        },
+        {
+          "path": "models/HFFChar_SandroneCat_v01/metadata.json",
+          "size": 1758,
+          "sha256": "9d55cf925264249f33a6ad992eda3ed418a05449cba7d196c4214b3fb928ea92"
+        },
+        {
+          "path": "models/HFFChar_SandroneCat_v01/thumbnail.png",
+          "size": 261301,
+          "sha256": "f0f541643de8ab244ea7b8fdf3f25f57e710806888561ef867ac4404538ba7c0"
+        }
+      ],
+      "author": "突破次元的震震（模型制作，模之屋）；HFFMomo 及贡献者（HFF 转换适配）"
     }
   ]
 }

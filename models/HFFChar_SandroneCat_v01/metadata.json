@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "桑多涅猫猫（修改版）",
+  "author": "突破次元的震震（模型制作，模之屋）；HFFMomo 及贡献者（HFF 转换适配）",
+  "description": "源模型《桑多涅猫猫》V24 · FBX 低模版（Sandrone-Cat.fbx），模型制作：突破次元的震震（模之屋，B站 UID 1220436433）；角色与设计来源：《原神》桑多涅（「木偶」）｜米哈游（非官方同人模型）。原始配布：模之屋 · 突破次元的震震 ·《桑多涅猫猫》V24；原作者模型展示页：https://www.bilibili.com/video/BV1tAmUzHEsY/ 。【修改版说明】由 HFFMomo 转换适配 Human Fall Flat（非官方作品）：主发顶（不含猫耳）约 1.555m、含猫耳总高约 1.662m（整体等比缩放不拉长）；手臂长度在 HFF 0.728m 拉伸适配基础上缩短三分之一，最终肩至腕约 0.485m，肩点位置与上/前臂比例不变。几何：10,632 顶点 / 13,648 三角形，2 个不透明 WholeBody 材质子网格，内嵌 2 张 1024x1024 RGBA32 贴图（面部贴图已与肤色底合成）。38 根骨骼映射 HFF 16 段布娃娃驱动（JinmeiBody，FK 躯干/手臂 + 被动 FK 腿），无表情切换、IK、布料或发丝物理；请勿在涂装界面点击涂色或保存涂装。按源《配布规则 V1.0》允许非商业修改与二次配布：须保留完整规则、原作者署名、原始配布信息与借物表，禁止商业用途；完整规则与借物表见 docs/SandroneCat_source_license.txt 与 docs/SandroneCat_credits.txt。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 2093789284384763317,
+  "model": "HFFChar_SandroneCat_v01"
+}

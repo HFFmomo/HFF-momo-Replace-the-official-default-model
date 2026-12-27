@@ -9,7 +9,7 @@
 - ✅ **允许**：任何人查看、学习、下载、修改源码，用于非商业目的；
 - ❌ **禁止**：任何形式的商业使用、出售、私下/公开转售、付费下载、付费安装、付费整合包或其他变相售卖；
 - ✍️ **二次修改请署名**：分发修改版必须保留原作者与原项目链接，明确标注修改者、修改内容和日期，说明非官方版本，并继续采用同一许可证；
-- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯、咕嘎香企鹅、Q版灰太狼、Doro、原神·可莉（本地导入）、莱亚Q（本地导入）、原神·派蒙（本地导入）、原神·纳西妲（本地导入））版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
+- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯、咕嘎香企鹅、Q版灰太狼、Doro、原神·可莉（本地导入）、莱亚Q（本地导入）、原神·派蒙（本地导入）、原神·纳西妲（本地导入）、桑多涅猫猫（修改版））版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
 
 原项目作者与贡献者：**HFFmomo 及贡献者**，名单见 [Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)。
 
@@ -34,6 +34,7 @@
 | **莱亚Q（本地导入）** | `HFFChar_Laiya_v01` | **白泽**（模型编辑作者，原模型：战双帕弥什，源文件《莱亚Q.pmx》，源包《【战双帕弥什】莱亚Q_配布用_by_白泽》；借物表：模型：战双帕弥什/白泽）；转换适配：HFFMomo 及贡献者 | 10,148 顶点 / 13,904 三角 / 16 个材质子网格（15 个不透明材质 + 1 个表情特效 `face_fx`，16-bit 索引）/ 78 根蒙皮骨映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部，被动 FK 腿、不改源关节高度）；整体绕地面原点等比缩放 0.14719488 倍（源总高 10.598 m → 1.560 m，含发顶/双侧长发），保留 Q 版原始短腿短臂（髋 0.4817 / 膝 0.2313 / 踝 0.0360 m，脚踝中心 ±0.0851 m；肩→腕 0.345 m，指尖 \|x\|≈0.384 m）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，亮度对齐 Kipfel：脸/眼 0.010–0.012、嘴内 0.008、睫毛/眉毛/头发/发饰 0.006、身体 0.008、配饰 0.005）；闭合件 Cull Back、开放薄片（眉/眼部高光/腰带飘带/蕾丝/环/发饰）Cull Off；修正 2,489 个反向三角形绕序；按用户要求整体翻转法线（全部顶点 nx/ny/nz 取反，位置/UV/绕序/Cull 不变）；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节，UV 偏移 228,848）；2 张 1024×1024 贴图 + 1 张 128×128 表情色板贴图 `laiya_fx_atlas`；省略 MMD 表情叠层 `facial`；**Kipfel 式表情切换**：网格内置 10 个单帧形态键（Blink / Smile / Happy / Surprised / Angry / Sad / Wry / Star / Dizzy / Playful，权重 0–100，由源 PMX 面部形态合成）+ 1 个表情特效子网格（材质 `HFFChar_Laiya_Mat_15_face_fx`，613 顶点 / 578 三角，绑头骨），对应怒气符号 / 睁眼含泪 / 委屈含泪 / 星星闪光 / 螺旋眼 / 吐舌；普通视角 Alt+滚轮切换，F8 视角 Alt+左右键切换；被动 FK 腿，无 IK、布料或发丝物理 |
 | **原神·派蒙（本地导入）** | `HFFChar_Paimon_v01` | **miHoYo**（模型版权，原神）；**神帝宇**（模型编辑，源文件《派蒙》/ 派蒙.pmx，上传包《派蒙_by_原神》）；转换适配：HFFMomo 及贡献者 | 10,379 顶点 / 13,356 三角 / 7 个不透明材质子网格（眼白 / 眼睛 / 脸 / 皮肤 / 衣服 / 头发 / 披风，16-bit 索引）/ 125 骨（124 蒙皮骨 + 腰）映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部）；整体等比缩放 0.16929669 倍（主发顶 1.555 m，不含悬浮王冠；王冠/头饰顶高约 1.745 m），保留源 Q 版比例、不拉伸（髋 0.8805 / 大腿 0.8110 / 膝 0.4130 / 踝 0.0859 / 足尖 0.0180 m；肩→腕约 0.400 m 短臂）；站姿：按用户 2026-12-26 要求参考可莉对齐，双腿从髋到踝 smoothstep 外移每侧 +0.066 m（v2/v3 为 +0.035），踝中心 ±0.1430 m、脚中心 ±0.1437 m、双足内侧净间距 0.2227 m、鞋外沿 \|x\|≈0.1777 m（可莉 0.1408 / 0.1445 / 0.2256 / 0.1847）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，亮度对齐 Kipfel：眼白/眼睛/脸 0.010、皮肤 0.008、衣服/头发 0.006、披风 0.005），7 个保留材质统一 Cull Back；修正 3 个反向三角形（眼白 2、衣服 1）；按用户要求整体翻转法线（全部 10,379 顶点 nx/ny/nz 取反，位置/UV/绕序/Cull 不变）；UV 顶点流 16 字节对齐（stream0 249,096 B 后补 8 字节，UV 偏移 249,104）；4 张 1024×1024 RGBA32 贴图；省略透明表情叠层「表情」；被动 FK 腿，无表情切换、IK、布料或发丝物理 |
 | **原神·纳西妲（本地导入）** | `HFFChar_Naxidan_v01` | **miHoYo**（模型版权，原神）；模型编辑作者未标注（源包未附带作者信息，源文件《纳西妲.pmx》）；转换适配：HFFMomo 及贡献者 | 29,511 顶点 / 30,747 三角 / 19 个不透明材质子网格（16-bit 索引）/ 344 根蒙皮骨映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部，被动 FK 腿）；髋 / 大腿 / 膝 / 踝 / 趾拟合到 HFF 原生关节高度（0.9305→0.7340、0.8163→0.6500、0.4232→0.3896、0.0906→0.0982 m），头部绕頭骨枢轴整体等比放大（髮/前髮最高点 1.4177→1.5550 m，系数 1.43167，不单独拉长），双臂沿上臂→手腕轴拉伸（0.3751→0.7280 m，系数 1.94089，截面不放大），总高 1.678 m；腿脚分开：受腿驱动/权重的 6,321 个顶点与 10 根腿骨（足D/ひざD/足首D/足先EX/脚环）沿 X 轴外移 0.038 m（0.66–0.76 m 高度平滑衰减），鞋内缘净距 0.085→0.161 m、小腿 0.002→0.078 m、大腿上部 −0.026→+0.049 m，脚掌中心 ±0.125 m（0.0745×身高）、踝骨中心 ±0.1095 m；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，亮度对齐 Kipfel：脸 0.008、眼 0.010、眉/睫/髮/前髮 0.006、头饰/体饰/披风 0.005）；闭合件 Cull Back、仅二重/眉/睫薄面 Cull Off；修正裙2 反向三角绕序；按用户要求整体翻转法线（全部 29,511 顶点 nx/ny/nz 取反，位置/UV/绕序/Cull 不变）；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节，UV 偏移 708,272，修复原包错位导致的贴图错乱）；3 张 1024×1024 RGBA32 贴图；省略表情叠加（颜2/星目/加色发层髪+）与透明皮肤叠层槽 16；被动 FK 腿，无表情切换、IK、布料或发丝物理 |
+| **桑多涅猫猫（修改版）** | `HFFChar_SandroneCat_v01` | **突破次元的震震**（模型制作，模之屋，B站 [突破次元的震震](https://space.bilibili.com/1220436433)）；角色来源 **miHoYo**《原神》桑多涅（非官方同人） | 10,632 顶点 / 13,648 三角形 / 2 个不透明材质子网格 / 38 骨骼映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂 + 被动 FK 腿）；主发顶（不含猫耳）约 1.555 m、含猫耳总高约 1.662 m，整体等比缩放不拉长；手臂在原 0.728 m 臂展适配基础上**缩短三分之一**（肩→腕约 0.485 m，肩关节位置不变）；不透明 WholeBody 材质、2 张 1024×1024 内嵌贴图（面部贴图已与肤色底合成）；省略源 72 个形态键表情与发丝物理，无表情切换/IK/布料物理 |
 
 > 模型版权归各位原作者所有：本仓库仅提供面向《Human Fall Flat》的本地外观转换与驱动适配，仅供个人娱乐，请勿商用或二次分发模型资产；模型资产不适用本仓库代码许可证，详见 [`NOTICE.md`](./NOTICE.md)。
 > **蓝色大肥鱼**：源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作。源模型声明允许个人非商业使用，但**禁止将模型文件以任何形式二次配布**；本条目仅应在取得原作者明确许可后公开分发。
@@ -46,6 +47,7 @@
 > **Doro（本地导入）**：源模型《Doro》（Doro.vrm，VRM 1.0）由 **木子恶魔/MZEM**（bilibili：木子恶魔，发布于模之屋）制作。源 VRM 元数据声明 `allowRedistribution: false`、`avatarPermission: onlySeparatelyLicensedPerson`、`modification: prohibited`，原附带《免责声明》允许个人非商业使用与不影响基础外观的轻量修改，但禁止二次配布、修改后的版本不得二次配布；本条目仅应在取得原作者明确许可后公开分发。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Doro_credits.txt`](./docs/Doro_credits.txt) 与 [`docs/Doro_source_model_disclaimer.txt`](./docs/Doro_source_model_disclaimer.txt)。
 > **莱亚Q（本地导入）**：源模型《莱亚Q》（莱亚Q.pmx，源包《【战双帕弥什】莱亚Q_配布用_by_白泽》）由 **白泽**（bilibili：<https://space.bilibili.com/1855686587>）编辑制作，角色与模型版权属 **战双帕弥什**（官方模型配布：<https://www.aplaybox.com/u/870811726>）。源包《Readme.txt》要求借物表注明「模型：战双帕弥什/白泽」，允许改造与物理/权重/表情/spa/toon 优化，但**禁止拆取部件/贴图、禁止「制作视频以外的用途」、禁止「对于模型的二次配布（无论是否改造）」**，并禁止违法/R18/侮辱角色/商业使用及谎称原作者。本条目仅做了面向 Human Fall Flat 的本地格式转换与驱动适配，**已取得模型编辑作者白泽与权利人的明确许可，可在本仓库公开配布（仅限非商业；2026-12-26 维护者 huiawa 确认）**；如原作者对配布有异议可联系维护者下架。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名、借物表与源规则见 [`docs/Laiya_credits.txt`](./docs/Laiya_credits.txt) 与 [`docs/Laiya_source_license.txt`](./docs/Laiya_source_license.txt)。
 > **原神·派蒙（本地导入）**：源模型《派蒙》（派蒙.pmx，上传包《派蒙_by_原神》）模型编辑 **神帝宇**，模型版权 **miHoYo**（原神）。源包《使用规则.txt》与 PMX 注释写明：允许改造、优化骨骼和刚体、重制 UV；**请勿二次配布、请勿用于商业用途**；请勿用于 18 禁、极端宗教宣传、血腥恐怖猎奇、人身攻击等作品；他人使用本模型造成的不良后果不由模型改造者与 miHoYo 承担（原文见 [`docs/Paimon_source_license.txt`](./docs/Paimon_source_license.txt)）。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得模型编辑者与权利人明确许可后才可公开分发**；如原作者对配布有异议可联系维护者下架。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Paimon_credits.txt`](./docs/Paimon_credits.txt)。
+> **桑多涅猫猫（修改版）**：源模型《桑多涅猫猫》V24 · FBX 低模版由 **突破次元的震震**（模之屋）制作，角色与设计来源为 **miHoYo**《原神》桑多涅（「木偶」，非官方同人模型）。源《配布规则 V1.0》明确允许非商业修改与转换版的免费二次配布，但须保留完整规则、原作者署名、原始配布页面信息与借物表，并标注「修改版」及改动说明，禁止商业用途。本条目为 HFFMomo 转换适配修改版（手臂较标准 0.728 m 臂展缩短三分之一，肩→腕约 0.485 m），非官方作品；作者模型展示页 <https://www.bilibili.com/video/BV1tAmUzHEsY/>（随包未附模之屋精确首发页 URL，已在借物表注明）。完整规则与借物表见 [`docs/SandroneCat_source_license.txt`](./docs/SandroneCat_source_license.txt) 与 [`docs/SandroneCat_credits.txt`](./docs/SandroneCat_credits.txt)。
 > **原神·纳西妲（本地导入）**：源模型《纳西妲》（纳西妲.pmx）的角色与模型版权属 **miHoYo**（原神）；源包未附带作者信息与授权条款（模型编辑作者未标注）。本条目为依据用户提供的源文件与上传指示进行的面向 Human Fall Flat 的本地格式转换与驱动适配，非官方作品，保留并注明模型与角色版权归属；**如原作者（模型编辑者）对配布有异议，可联系维护者下架或调整署名**。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Naxidan_credits.txt`](./docs/Naxidan_credits.txt)。
 
 ## 工作原理
@@ -58,7 +60,7 @@
 
 ## 游戏内使用
 
-- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入） / 咕嘎香企鹅（本地导入） / Q版灰太狼（本地导入） / Doro（本地导入） / 原神·可莉（本地导入） / 莱亚Q（本地导入） / 原神·派蒙（本地导入） / 原神·纳西妲（本地导入））→ 应用。
+- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入） / 咕嘎香企鹅（本地导入） / Q版灰太狼（本地导入） / Doro（本地导入） / 原神·可莉（本地导入） / 莱亚Q（本地导入） / 原神·派蒙（本地导入） / 原神·纳西妲（本地导入） / 桑多涅猫猫（修改版））→ 应用。
 - Kipfel / Q版gimine：按住 **Alt + 鼠标滚轮** 切换表情。Q版菲比无表情驱动。
 - 请勿在涂装界面保存这些模型。
 
@@ -89,6 +91,7 @@ models/
   HFFChar_Laiya_v01/                   # 同上（游戏内标题 莱亚Q（本地导入））
   HFFChar_Paimon_v01/                  # 同上（游戏内标题 原神·派蒙（本地导入））
   HFFChar_Naxidan_v01/                 # 同上（游戏内标题 原神·纳西妲（本地导入））
+  HFFChar_SandroneCat_v01/              # 同上（游戏内标题 桑多涅猫猫（修改版））
 ```
 
 ## 当前版本
@@ -97,7 +100,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前 `2.0.7`（已推送 commit `6f2f1a7`，未实机）**，`hffmomo-runtime-2.0.7.zip` 506,624 B，SHA-256 `a41ebe4965d2d8cedb42bb48dc589aca284a78276c5b81cdab6a49f1214201e7`（新增涂色卡死防护）；上一版 `2.0.6`（已实机验证），`hffmomo-runtime-2.0.6.zip` 503,659 B，SHA-256 `b026afbdb5b761b14384f1d27c09b886dee18db2c7b1c14495dcb2e5ddbf8316`；`2.0.5` 包 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c` |
-| 模型清单 | revision 28（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
+| 模型清单 | revision 31（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -116,6 +119,7 @@ models/
 | 莱亚Q（本地导入） | 9.90 MB | `93e9538d56fa15fadb460ea74ab7271389f88e75002c3d61b3596e7c25862ba9` |
 | 原神·派蒙（本地导入） | 16.82 MB | `0b4bfa0b3ee319acc738691c3de755f7ba31a1b2869199ef35936ecf52d1f105` |
 | 原神·纳西妲（本地导入） | 14.14 MB | `a8953fe4c1b5473d89557cdc461e82a59c9cb992525dfbc202835e88daf901a5` |
+| 桑多涅猫猫（修改版） | 1.95 MB | `b5ed45c242a20e9d78a9f22c9e4c298a365b5d3cd15a1f5eb294bc702a1a0bb2` |
 
 > 模型大小按 `1 MB = 1024 × 1024 字节` 换算，保留两位小数；清单中的原始字节数不变。
 
@@ -129,6 +133,8 @@ models/
 - **头发物理**：独立分件的驱动与模型一起交付；先离线渲染/构建验证，再实机冷启动看 `worker=True` 与异常日志。
 
 ## 历史版本说明
+
+- 2026-12-28：**新增模型 桑多涅猫猫（修改版）**（模型制作 **突破次元的震震**（模之屋）；角色与设计来源 **miHoYo**《原神》桑多涅（非官方同人模型）；`HFFChar_SandroneCat_v01`，optional）。模型清单 revision 30 → 31；扩展 runtime 未改动。data 1.95 MB（2,046,956 B），SHA-256 `b5ed45c242a20e9d78a9f22c9e4c298a365b5d3cd15a1f5eb294bc702a1a0bb2`。源文件《Sandrone-Cat.fbx》（《桑多涅猫猫》V24 · FBX 低模版），10,632 顶点 / 13,648 三角形 / 2 个不透明材质子网格 / 38 骨骼映射 HFF 16 段布娃娃驱动（`JinmeiBody`）；主发顶（不含猫耳）约 1.555 m、含猫耳约 1.662 m（整体等比缩放不拉长）；按用户要求手臂在 0.728 m 拉伸适配基础上缩短三分之一（肩→腕 0.7280 → 0.4853 m，肘 x 0.4859 → 0.3751 m，肩关节 x 0.1534 m 不变）；内嵌 2 张 1024×1024 RGBA32 贴图（面部贴图与肤色底合成避免透明黑块）；Prefab 资产路径 `assets/hairmod/sandroncat/prefabs/hffchar_sandronecat_v01.prefab`（与 `metadata.model` 一致），内部 CAB 名独立。源《配布规则 V1.0》允许非商业修改与二次配布，已保留完整规则、原作者署名与借物表（`docs/SandroneCat_source_license.txt`、`docs/SandroneCat_credits.txt`），标注「修改版」。**已验证**：UnityPy 回读、游戏内实机加载与绑定（38 骨、16 段、`matricesFinite=True nonFiniteBones=0`）、实机外观截图、缩短后手腕坐标与清单大小/SHA-256 复核。
 
 - 2026-12-27：**修复 Doro（本地导入）选择后无法加载并崩溃**（`HFFChar_Doro_v01`，仅更新模型数据，metadata.json 与缩略图不变）。原因：AssetBundle 内 Prefab 资产名为 `hffchar_doro`，与 `metadata.json` 的 `model` 字段 `HFFChar_Doro_v01` 不一致，游戏 `BindToSkin` 按 `model` 字段 `LoadAsset` 得到 null 后 `Instantiate(null)` 抛出 `ArgumentException` 并引发后续空引用崩溃。修复：将包内资产路径改为 `assets/hairmod/doro/prefabs/hffchar_doro_v01.prefab`。模型清单 revision 27 → 28；data 9,429,973 B（大小不变），SHA-256 由 `71432223...` 更新为 `7801f7e60e396a01f1d718e62146f1ec57e46bbf1bfefd2daf357d952544bef0`。
 - 2026-12-27：**莱亚Q（本地导入）新增 Kipfel 式表情切换与表情特效**（`HFFChar_Laiya_v01`，optional，仅更新模型数据）。模型清单 revision 26 → 27；扩展 runtime 未改动（沿用 `HFFHairPatch.KipfelFaceDriver` 的 10 模式，形态键按固定名读取）。data 9.90 MB（10,382,789 B，上一版 9,182,917 B），SHA-256 `93e9538d56fa15fadb460ea74ab7271389f88e75002c3d61b3596e7c25862ba9`；metadata.json 5,031 B，SHA-256 `506d08980aa072c8927cf90ed4374b1bb93b73b52ff1b10d898a61c666ee5eec`（`hash` 8797212696783350163）；thumbnail.png 不变（276,791 B）。网格新增 10 个单帧形态键（Blink / Smile / Happy / Surprised / Angry / Sad / Wry / Star / Dizzy / Playful，权重 0–100，单帧 frameCount=1、fullWeight=100），权重由源 PMX 面部形态（まばたき / え / あ / お / う / 笑い / びっくり / じと目 / ウィンク 等）加权合成；新增 1 个表情特效子网格（材质 `HFFChar_Laiya_Mat_15_face_fx`、128×128 色板贴图 `laiya_fx_atlas`，613 顶点 / 578 三角，绑头骨索引 5，静止时藏在头部内部），随表情键移出：怒气符号（Angry）、睁眼含泪的泪膜 + 眼角泪珠与小泪滴 + 腮红（Sad）、半睁眼含泪（Wry）、星星闪光（Star）、螺旋白眼球（Dizzy）、吐舌（Playful）；合成后 10,148 顶点 / 13,904 三角 / 16 个材质子网格（15 个不透明 + 1 个 fx），索引 83,424 B；贴图、材质参数、骨骼与 BindPose、UV 对齐（偏移 228,848）、绕序、Cull、法线方向、缩放 0.14719488 均与上一版一致。眨眼叠加策略：允许自动眨眼的模式只使用可与 `まばたき` 叠加的形态（微笑 / 惊讶 / 生气 / 难过 / 星星眼 / 晕），开心 / 委屈 / 俏皮吐舌不眨眼；Sad 的含泪特效不写入 Blink 隐藏位移，闭眼时泪膜与泪珠仍留在睑下，全程不穿帮；未使用会让虹膜发白的 `瞳小 / 恐ろしい子！` 与被刘海遮挡的眉毛形态。使用模型后请勿点击「涂色」，否则可能卡死。**已验证**：`work\expr\verify_laiya_expr2.py` ALL_OK（形态键通道与权重数组、顶点 / 索引增量、fx 子网格几何与色板贴图、AssetBundle 回读）。
