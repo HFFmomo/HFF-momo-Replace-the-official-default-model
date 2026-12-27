@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 28,
+  "revision": 29,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -109,8 +109,8 @@
       "files": [
         {
           "path": "models/HFFChar_Dafeiyu_v01/data",
-          "size": 9530205,
-          "sha256": "7d4ea663df847e93a7e6111f5a8d8394120f473e0e74f4ac19fd73c0c95bd992"
+          "size": 48467061,
+          "sha256": "345cdd5d8d2e4be3724a379b3bc539e629caca44cde8bd06e3e2554fab73423c"
         },
         {
           "path": "models/HFFChar_Dafeiyu_v01/metadata.json",
@@ -133,8 +133,8 @@
       "files": [
         {
           "path": "models/HFFChar_dajingyu_v01/data",
-          "size": 19531285,
-          "sha256": "2a008469b7a70e417764351aac0f88ed5ceb762966c37b3af362bc5f94ce154a"
+          "size": 58467765,
+          "sha256": "34c5a2a4c208ea1fdd5d6cd02d9fabb2372fc41a58e01fa1b0a3d7342ce640e3"
         },
         {
           "path": "models/HFFChar_dajingyu_v01/metadata.json",
@@ -157,8 +157,8 @@
       "files": [
         {
           "path": "models/HFFChar_Yaya_v01/data",
-          "size": 23269485,
-          "sha256": "dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c"
+          "size": 62205613,
+          "sha256": "611d22eb73aca8ccfbd4159a2c3f744c2b8e81a80f7296b08c7ea0cda43f5103"
         },
         {
           "path": "models/HFFChar_Yaya_v01/metadata.json",
@@ -181,8 +181,8 @@
       "files": [
         {
           "path": "models/HFFChar_Nuonuo_v01/data",
-          "size": 18245101,
-          "sha256": "f63b88f57db3126c14c4e1419edc57b930ff5d6e9ebf74eeaece4182fc2e4934"
+          "size": 57181469,
+          "sha256": "d21c1a714121b5323a57b924c5ac7f85a93210bec7b1574ba0e510e9685b6bbb"
         },
         {
           "path": "models/HFFChar_Nuonuo_v01/metadata.json",
@@ -205,8 +205,8 @@
       "files": [
         {
           "path": "models/HFFChar_Gugaxiangqie_v01/data",
-          "size": 14413045,
-          "sha256": "679fe59590a4ac2b9b986ef032ae7a9d2389edeb8da782a1124bd5a8e9f65657"
+          "size": 53349421,
+          "sha256": "7166420118c321f2956916a14ca590aa2a1e6e224c62ad68bff3797fa36dcc02"
         },
         {
           "path": "models/HFFChar_Gugaxiangqie_v01/metadata.json",
@@ -229,8 +229,8 @@
       "files": [
         {
           "path": "models/HFFChar_Huitailang_v01/data",
-          "size": 10483589,
-          "sha256": "407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015"
+          "size": 49420685,
+          "sha256": "468d6c370eed1c218795dd9ff93698c2c960df5d58f1510ed96af82289b84956"
         },
         {
           "path": "models/HFFChar_Huitailang_v01/metadata.json",
@@ -253,8 +253,8 @@
       "files": [
         {
           "path": "models/HFFChar_Doro_v01/data",
-          "size": 9429973,
-          "sha256": "7801f7e60e396a01f1d718e62146f1ec57e46bbf1bfefd2daf357d952544bef0"
+          "size": 48365837,
+          "sha256": "1427fe41d0fea59605c53933a002f63ab9d5d049ee7e6fb0a7f64e3d40f62e2e"
         },
         {
           "path": "models/HFFChar_Doro_v01/metadata.json",
@@ -277,8 +277,8 @@
       "files": [
         {
           "path": "models/HFFChar_Klee_v01/data",
-          "size": 13804837,
-          "sha256": "f5064876bf3848114f1ef1956469c66cb8127c02d24eb73100bbee9a25f382d5"
+          "size": 52741853,
+          "sha256": "9723baa4a2970fb4c6feac7526e8b717f3e4908f7ccd7ee643ff18e174e748d6"
         },
         {
           "path": "models/HFFChar_Klee_v01/metadata.json",
@@ -301,8 +301,8 @@
       "files": [
         {
           "path": "models/HFFChar_Laiya_v01/data",
-          "size": 10382789,
-          "sha256": "93e9538d56fa15fadb460ea74ab7271389f88e75002c3d61b3596e7c25862ba9"
+          "size": 49320421,
+          "sha256": "551c02eb492ae97d4635524ca52a257f59e1e73ffee687e832a6d115bc49a4c0"
         },
         {
           "path": "models/HFFChar_Laiya_v01/metadata.json",
@@ -325,8 +325,8 @@
       "files": [
         {
           "path": "models/HFFChar_Paimon_v01/data",
-          "size": 17634261,
-          "sha256": "0b4bfa0b3ee319acc738691c3de755f7ba31a1b2869199ef35936ecf52d1f105"
+          "size": 56570781,
+          "sha256": "ff98d8c729f4c6f3698f3f81718b0405e29ee528f0961c6cabdc53c410eef2f9"
         },
         {
           "path": "models/HFFChar_Paimon_v01/metadata.json",
@@ -349,8 +349,8 @@
       "files": [
         {
           "path": "models/HFFChar_Naxidan_v01/data",
-          "size": 14828861,
-          "sha256": "a8953fe4c1b5473d89557cdc461e82a59c9cb992525dfbc202835e88daf901a5"
+          "size": 53766845,
+          "sha256": "bfafd9b24357ddce5ef4f5005e67cd6940d0c6609d97f28086d0e593cc0b4468"
         },
         {
           "path": "models/HFFChar_Naxidan_v01/metadata.json",
