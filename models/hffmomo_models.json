@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 31,
+  "revision": 32,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -388,6 +388,318 @@
         }
       ],
       "author": "突破次元的震震（模型制作，模之屋）；HFFMomo 及贡献者（HFF 转换适配）"
+    },
+    {
+      "id": "HFFChar_Ameru_v01",
+      "title": "星降あめる (Ameru)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Ameru_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Ameru_v01/data",
+          "size": 49801229,
+          "sha256": "5bb61ad5e39db0a0e91046d66453dfcabf96b7f065d59bdc9a992249b2962bfa"
+        },
+        {
+          "path": "models/HFFChar_Ameru_v01/metadata.json",
+          "size": 882,
+          "sha256": "7e9c050911019659b23d0155f78a0da8045914cc9f2204885ebba5a1e632114a"
+        },
+        {
+          "path": "models/HFFChar_Ameru_v01/thumbnail.png",
+          "size": 75495,
+          "sha256": "ccdcfe4cce775f4c65f8a922aa24f964072e18a6a075dac7bccb9df643589e52"
+        }
+      ],
+      "author": "星降あめる / Rぷりん"
+    },
+    {
+      "id": "HFFChar_Anomea_v01",
+      "title": "Anomea",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Anomea_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Anomea_v01/data",
+          "size": 26089381,
+          "sha256": "894290c119d6a3783f12430b562ce3442d705e95514052783673de12a500f701"
+        },
+        {
+          "path": "models/HFFChar_Anomea_v01/metadata.json",
+          "size": 864,
+          "sha256": "d7568004ec93b8484851ea4da5b4b17e4bc2ca4b5c837de85e4d8b3b83ee0baa"
+        },
+        {
+          "path": "models/HFFChar_Anomea_v01/thumbnail.png",
+          "size": 67353,
+          "sha256": "f599e4f3a289608db2c7fbd27d6c254ef0786002f2265817a135f5c0697f703d"
+        }
+      ],
+      "author": "なるかでぃあ県（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Chiyu_v01",
+      "title": "Chiyu (千侑)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Chiyu_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Chiyu_v01/data",
+          "size": 46868957,
+          "sha256": "f5c8da930b548fc20710c85457ab3d0ebd48b3d974bc682205b8f7f54919b5e1"
+        },
+        {
+          "path": "models/HFFChar_Chiyu_v01/metadata.json",
+          "size": 795,
+          "sha256": "de14546fd733a2cfcbe7fbcd2585d371da1a0b00456a1810a315663168a37a2f"
+        },
+        {
+          "path": "models/HFFChar_Chiyu_v01/thumbnail.png",
+          "size": 65138,
+          "sha256": "a38ebde0d08a017d6a89f62bcbe714faab6e2e9b6ccf4aebb7c2addfba92e78c"
+        }
+      ],
+      "author": "AMXCDA105"
+    },
+    {
+      "id": "HFFChar_Flare_v01",
+      "title": "フレア (Flare)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Flare_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Flare_v01/data",
+          "size": 21326533,
+          "sha256": "7d3e31c3e5884f8aa4e48a0c9480a8ab46f4b54db4aa1ae14da50ada8597ad0a"
+        },
+        {
+          "path": "models/HFFChar_Flare_v01/metadata.json",
+          "size": 876,
+          "sha256": "172ddb30071c9dbee9e75410b722ad2f857baf69a49ca8b5faf63a386e4b3df3"
+        },
+        {
+          "path": "models/HFFChar_Flare_v01/thumbnail.png",
+          "size": 61611,
+          "sha256": "6d21508b8eddc0e9773bb8cf1e219d31a375b66868e512907704ad0f713edad0"
+        }
+      ],
+      "author": "Elychiffon（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Hikarun_v01",
+      "title": "Hikarun",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Hikarun_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Hikarun_v01/data",
+          "size": 30082221,
+          "sha256": "2c8682e83af8c6081bd34571afd4e14becd63147f5d0c51670830c8c183ec11d"
+        },
+        {
+          "path": "models/HFFChar_Hikarun_v01/metadata.json",
+          "size": 858,
+          "sha256": "e1dbdc8dbdb85d579d9475108b68e5e950ca0f8d04b07ca5ff9fce60e0e2598a"
+        },
+        {
+          "path": "models/HFFChar_Hikarun_v01/thumbnail.png",
+          "size": 81523,
+          "sha256": "3e3f8f28d44e21f484422fadc8f6543b98ec628051e2fc261a41afb8b30fdb05"
+        }
+      ],
+      "author": "くるるしっぽ（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Kogomi_v01",
+      "title": "Kogomi",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Kogomi_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Kogomi_v01/data",
+          "size": 26915229,
+          "sha256": "dacb1ca2b3c89c9edc860a9100f8e5196504d45ff476eb33585e846636c67a7f"
+        },
+        {
+          "path": "models/HFFChar_Kogomi_v01/metadata.json",
+          "size": 767,
+          "sha256": "7dc16949bfb2b2756abc8adc37e2715ae5d2f7c294761e6e2fa94e353d90c1e3"
+        },
+        {
+          "path": "models/HFFChar_Kogomi_v01/thumbnail.png",
+          "size": 95920,
+          "sha256": "f12ad39c921fc92a5790d693c253f6bf8f36c5f7739d753e189a5663afd06843"
+        }
+      ],
+      "author": "AMXCDA105"
+    },
+    {
+      "id": "HFFChar_Lingmiao_v01",
+      "title": "凌猫OC (Lingmiao)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Lingmiao_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Lingmiao_v01/data",
+          "size": 51953205,
+          "sha256": "02d05b51f3a6e65c650d92740d77da5f459bc05e5c1b56c17a257b59a4fc6ca3"
+        },
+        {
+          "path": "models/HFFChar_Lingmiao_v01/metadata.json",
+          "size": 870,
+          "sha256": "31351cd5b2208ee5b1f385ed892049dd0b2f03eb581d7de31bbfa64a38cb7843"
+        },
+        {
+          "path": "models/HFFChar_Lingmiao_v01/thumbnail.png",
+          "size": 75313,
+          "sha256": "9a2193775c711ad710cea1fa64cd16269904202d6ff03841892ab4b02c71f778"
+        }
+      ],
+      "author": "凌猫 LingGMiao / 鹿铃"
+    },
+    {
+      "id": "HFFChar_Mamehinata_v01",
+      "title": "まめひなた (豆日向)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Mamehinata_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Mamehinata_v01/data",
+          "size": 20252333,
+          "sha256": "0db19d185278c08980db8e850dabe9fc42ec01eead5cc22e85a6818f3a9691ed"
+        },
+        {
+          "path": "models/HFFChar_Mamehinata_v01/metadata.json",
+          "size": 922,
+          "sha256": "0fc9a8848fd70a5ad4988738d30e5d722782f89f9f1684c941efb470ffd617ec"
+        },
+        {
+          "path": "models/HFFChar_Mamehinata_v01/thumbnail.png",
+          "size": 76969,
+          "sha256": "36df4bb0d3c9b96b0eb6c9f100b45082f6803a065454afa646697cde703bd334"
+        }
+      ],
+      "author": "もち山金魚（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Maomao_v01",
+      "title": "猫娘2 (Maomao)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Maomao_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Maomao_v01/data",
+          "size": 46905861,
+          "sha256": "fb5937d1f80b5d781f38a9719b87df00efa818d410ec8b314d6f81739d3675a3"
+        },
+        {
+          "path": "models/HFFChar_Maomao_v01/metadata.json",
+          "size": 819,
+          "sha256": "9b9841784eaa386f31e10dad544c424ea1d344d48b8c9cf9284ddc07f61e02df"
+        },
+        {
+          "path": "models/HFFChar_Maomao_v01/thumbnail.png",
+          "size": 128263,
+          "sha256": "3828caeaea5f83f12af4fe9b3335480d8be39ef2f57a23b97ae5ae56ba67355c"
+        }
+      ],
+      "author": "壁咚1234"
+    },
+    {
+      "id": "HFFChar_Mashu_v01",
+      "title": "ましゅ (Mashu)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Mashu_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Mashu_v01/data",
+          "size": 14756125,
+          "sha256": "4f3f27bde7735b6ffae6d8993b9d6686015a03871c65e20ad5167eba239853c2"
+        },
+        {
+          "path": "models/HFFChar_Mashu_v01/metadata.json",
+          "size": 929,
+          "sha256": "5844fd91d16522e8d9ac977b0f7d3c61702d04d84e929c44f0e0be24939388a7"
+        },
+        {
+          "path": "models/HFFChar_Mashu_v01/thumbnail.png",
+          "size": 67669,
+          "sha256": "15cf687cbdccb124ece10eaf6e5a226fd7994f06240f1be020ac3963572baa58"
+        }
+      ],
+      "author": "Sisters! / Hamuketsu（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Nemesis_v01",
+      "title": "Nemesis",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Nemesis_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Nemesis_v01/data",
+          "size": 25906661,
+          "sha256": "c3ba4343ec7a83bb5cceeb17e50b8bf11a6f1de58b1e9f2baf2d68b508d7c013"
+        },
+        {
+          "path": "models/HFFChar_Nemesis_v01/metadata.json",
+          "size": 873,
+          "sha256": "1340a1d9df54507ecd05a594d9a7d5ee1f019abf349a827db89657e8509ebe60"
+        },
+        {
+          "path": "models/HFFChar_Nemesis_v01/thumbnail.png",
+          "size": 69181,
+          "sha256": "a867379681462feccc1c1ffd905d71229072a8670c031a63e50d2b8ef3259709"
+        }
+      ],
+      "author": "Komainu Street（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Nochica_v01",
+      "title": "Nochica",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Nochica_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Nochica_v01/data",
+          "size": 24931789,
+          "sha256": "6af72710acee49b9a8928b17c763bb4a453e2f58e7809488e1c6edc5ff269971"
+        },
+        {
+          "path": "models/HFFChar_Nochica_v01/metadata.json",
+          "size": 898,
+          "sha256": "deb0ebb217b3226c86e50766b084cf9320e7203ca226b56db5b1ee11751e608d"
+        },
+        {
+          "path": "models/HFFChar_Nochica_v01/thumbnail.png",
+          "size": 54089,
+          "sha256": "0baa6c009118bfe6a7b17e63f7d2265d8442237fed37d413b118bd4d878bedc9"
+        }
+      ],
+      "author": "Sisters! / Hamuketsu（银河9612 转 PMX）"
+    },
+    {
+      "id": "HFFChar_Sucre_v01",
+      "title": "Sucre",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Sucre_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Sucre_v01/data",
+          "size": 29125229,
+          "sha256": "d8cea644bb117fbfdd5f449241b0f26c658dd98b92637bf592e5c52a59d33302"
+        },
+        {
+          "path": "models/HFFChar_Sucre_v01/metadata.json",
+          "size": 777,
+          "sha256": "abdb13494e742eb2d5f0bf6e9d29ebf5a540fb6bb4fefa05569f0e87a276620f"
+        },
+        {
+          "path": "models/HFFChar_Sucre_v01/thumbnail.png",
+          "size": 68986,
+          "sha256": "8ddac25bb0a5ea3efacfea790d420e1ea69665a34a44ed91f0544c44bbd97460"
+        }
+      ],
+      "author": "AMXCDA105"
     }
   ]
 }

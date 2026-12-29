@@ -9,7 +9,7 @@
 - ✅ **允许**：任何人查看、学习、下载、修改源码，用于非商业目的；
 - ❌ **禁止**：任何形式的商业使用、出售、私下/公开转售、付费下载、付费安装、付费整合包或其他变相售卖；
 - ✍️ **二次修改请署名**：分发修改版必须保留原作者与原项目链接，明确标注修改者、修改内容和日期，说明非官方版本，并继续采用同一许可证；
-- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯、咕嘎香企鹅、Q版灰太狼、Doro、原神·可莉（本地导入）、莱亚Q（本地导入）、原神·派蒙（本地导入）、原神·纳西妲（本地导入）、桑多涅猫猫（修改版））版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
+- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯、咕嘎香企鹅、Q版灰太狼、Doro、原神·可莉（本地导入）、莱亚Q（本地导入）、原神·派蒙（本地导入）、原神·纳西妲（本地导入）、桑多涅猫猫（修改版），以及新增：星降あめる、Anomea、Chiyu (千侑)、フレア (Flare)、Hikarun、Kogomi、凌猫OC (Lingmiao)、まめひなた (豆日向)、猫娘2 (Maomao)、ましゅ (Mashu)、Nemesis、Nochica、Sucre）版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
 
 原项目作者与贡献者：**HFFmomo 及贡献者**，名单见 [Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)。
 
@@ -35,7 +35,45 @@
 | **原神·派蒙（本地导入）** | `HFFChar_Paimon_v01` | **miHoYo**（模型版权，原神）；**神帝宇**（模型编辑，源文件《派蒙》/ 派蒙.pmx，上传包《派蒙_by_原神》）；转换适配：HFFMomo 及贡献者 | 10,379 顶点 / 13,356 三角 / 7 个不透明材质子网格（眼白 / 眼睛 / 脸 / 皮肤 / 衣服 / 头发 / 披风，16-bit 索引）/ 125 骨（124 蒙皮骨 + 腰）映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部）；整体等比缩放 0.16929669 倍（主发顶 1.555 m，不含悬浮王冠；王冠/头饰顶高约 1.745 m），保留源 Q 版比例、不拉伸（髋 0.8805 / 大腿 0.8110 / 膝 0.4130 / 踝 0.0859 / 足尖 0.0180 m；肩→腕约 0.400 m 短臂）；站姿：按用户 2026-12-26 要求参考可莉对齐，双腿从髋到踝 smoothstep 外移每侧 +0.066 m（v2/v3 为 +0.035），踝中心 ±0.1430 m、脚中心 ±0.1437 m、双足内侧净间距 0.2227 m、鞋外沿 \|x\|≈0.1777 m（可莉 0.1408 / 0.1445 / 0.2256 / 0.1847）；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，亮度对齐 Kipfel：眼白/眼睛/脸 0.010、皮肤 0.008、衣服/头发 0.006、披风 0.005），7 个保留材质统一 Cull Back；修正 3 个反向三角形（眼白 2、衣服 1）；按用户要求整体翻转法线（全部 10,379 顶点 nx/ny/nz 取反，位置/UV/绕序/Cull 不变）；UV 顶点流 16 字节对齐（stream0 249,096 B 后补 8 字节，UV 偏移 249,104）；4 张 1024×1024 RGBA32 贴图；省略透明表情叠层「表情」；被动 FK 腿，无表情切换、IK、布料或发丝物理 |
 | **原神·纳西妲（本地导入）** | `HFFChar_Naxidan_v01` | **miHoYo**（模型版权，原神）；模型编辑作者未标注（源包未附带作者信息，源文件《纳西妲.pmx》）；转换适配：HFFMomo 及贡献者 | 29,511 顶点 / 30,747 三角 / 19 个不透明材质子网格（16-bit 索引）/ 344 根蒙皮骨映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂/腿部，被动 FK 腿）；髋 / 大腿 / 膝 / 踝 / 趾拟合到 HFF 原生关节高度（0.9305→0.7340、0.8163→0.6500、0.4232→0.3896、0.0906→0.0982 m），头部绕頭骨枢轴整体等比放大（髮/前髮最高点 1.4177→1.5550 m，系数 1.43167，不单独拉长），双臂沿上臂→手腕轴拉伸（0.3751→0.7280 m，系数 1.94089，截面不放大），总高 1.678 m；腿脚分开：受腿驱动/权重的 6,321 个顶点与 10 根腿骨（足D/ひざD/足首D/足先EX/脚环）沿 X 轴外移 0.038 m（0.66–0.76 m 高度平滑衰减），鞋内缘净距 0.085→0.161 m、小腿 0.002→0.078 m、大腿上部 −0.026→+0.049 m，脚掌中心 ±0.125 m（0.0745×身高）、踝骨中心 ±0.1095 m；不透明 Geometry（`_Mode=3`、`_Fill=0.028`、`_Tint=0.88`，亮度对齐 Kipfel：脸 0.008、眼 0.010、眉/睫/髮/前髮 0.006、头饰/体饰/披风 0.005）；闭合件 Cull Back、仅二重/眉/睫薄面 Cull Off；修正裙2 反向三角绕序；按用户要求整体翻转法线（全部 29,511 顶点 nx/ny/nz 取反，位置/UV/绕序/Cull 不变）；UV 顶点流按 Unity 16 字节对齐（stream0 后补 8 字节，UV 偏移 708,272，修复原包错位导致的贴图错乱）；3 张 1024×1024 RGBA32 贴图；省略表情叠加（颜2/星目/加色发层髪+）与透明皮肤叠层槽 16；被动 FK 腿，无表情切换、IK、布料或发丝物理 |
 | **桑多涅猫猫（修改版）** | `HFFChar_SandroneCat_v01` | **突破次元的震震**（模型制作，模之屋，B站 [突破次元的震震](https://space.bilibili.com/1220436433)）；角色来源 **miHoYo**《原神》桑多涅（非官方同人） | 10,632 顶点 / 13,648 三角形 / 2 个不透明材质子网格 / 38 骨骼映射 HFF 16 段布娃娃驱动（`JinmeiBody` FK 躯干/手臂 + 被动 FK 腿）；主发顶（不含猫耳）约 1.555 m、含猫耳总高约 1.662 m，整体等比缩放不拉长；手臂在原 0.728 m 臂展适配基础上**缩短三分之一**（肩→腕约 0.485 m，肩关节位置不变）；不透明 WholeBody 材质、2 张 1024×1024 内嵌贴图（面部贴图已与肤色底合成）；省略源 72 个形态键表情与发丝物理，无表情切换/IK/布料物理 |
+| **星降あめる (Ameru)** | `HFFChar_Ameru_v01` | **星降あめる**（角色与官方模型名义，X [@ameru_hoshifuru](https://twitter.com/ameru_hoshifuru)）；**Rぷりん**（模型制作，X [@purin_mmd39](https://twitter.com/purin_mmd39)）；转换适配：HFFMomo 及贡献者 | 82,867 顶点 / 126,419 三角 / 31 个材质子网格 / 396 骨骼映射 `JinmeiBody` HFF 驱动；10 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），32-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Anomea** | `HFFChar_Anomea_v01` | **なるかでぃあ県**（原模型建模，Booth [5020157](https://booth.pm/ja/items/5020157)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 58,112 顶点 / 79,310 三角 / 24 个材质子网格 / 238 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情（自带眼罩配件）；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Chiyu (千侑)** | `HFFChar_Chiyu_v01` | **AMXCDA105**（模型配布提供，源包未附独立署名规则文件）；转换适配：HFFMomo 及贡献者 | 74,405 顶点 / 114,292 三角 / 16 个材质子网格 / 344 骨骼映射 `JinmeiBody` HFF 驱动；7 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），32-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **フレア (Flare)** | `HFFChar_Flare_v01` | **Elychiffon**（原模型制作，Booth [4768506](https://elychiffon.booth.pm/items/4768506)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 50,382 顶点 / 68,245 三角 / 13 个材质子网格 / 185 骨骼映射 `JinmeiBody` HFF 驱动；4 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Hikarun** | `HFFChar_Hikarun_v01` | **くるるしっぽ**（原模型制作，Booth [7827639](https://kululu3d.booth.pm/items/7827639)，店铺 kululu3d）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 54,012 顶点 / 80,144 三角 / 26 个材质子网格 / 226 骨骼映射 `JinmeiBody` HFF 驱动；6 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Kogomi** | `HFFChar_Kogomi_v01` | **AMXCDA105**（模型配布提供，源包未附独立署名规则文件）；转换适配：HFFMomo 及贡献者 | 50,032 顶点 / 78,560 三角 / 18 个材质子网格 / 128 骨骼映射 `JinmeiBody` HFF 驱动；4 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **凌猫OC (Lingmiao)** | `HFFChar_Lingmiao_v01` | **凌猫（LingGMiao）**（模型原作者/建模，bilibili：LingGMiao）；**鹿铃**（骨骼绑定）；转换适配：HFFMomo 及贡献者 | 65,757 顶点 / 88,012 三角 / 13 个材质子网格 / 76 骨骼映射 `JinmeiBody` HFF 驱动；11 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），32-bit 索引；静态睁眼脸（源无形态键）；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **まめひなた (豆日向)** | `HFFChar_Mamehinata_v01` | **もち山金魚**（原模型制作，Booth [4340548](https://mukumi.booth.pm/items/4340548)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 36,507 顶点 / 57,775 三角 / 15 个材质子网格 / 86 骨骼映射 `JinmeiBody` HFF 驱动；4 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **猫娘2 (Maomao)** | `HFFChar_Maomao_v01` | **壁咚1234**（模型配布与骨骼绑定，源包《猫猫_绑定_v1_by_壁咚1234》）；转换适配：HFFMomo 及贡献者 | 286,611 顶点 / 472,606 三角 / 1 个材质子网格 / 22 骨骼映射 `JinmeiBody` HFF 驱动；1 张内嵌贴图（2048x2048 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），32-bit 索引；静态睁眼脸（源无形态键）；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **ましゅ (Mashu)** | `HFFChar_Mashu_v01` | **Sisters!（Hamuketsu / はむけつ）**（原模型制作，Booth [3878174](https://booth.pm/ja/items/3878174)，X [@hamuketsu_vrc](https://x.com/hamuketsu_vrc)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 18,541 顶点 / 28,502 三角 / 8 个材质子网格 / 74 骨骼映射 `JinmeiBody` HFF 驱动；3 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Nemesis** | `HFFChar_Nemesis_v01` | **Komainu Street（こまいぬ通り）**（原模型制作，Booth [5986971](https://komainu-street.booth.pm/items/5986971)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 54,883 顶点 / 80,410 三角 / 14 个材质子网格 / 177 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Nochica** | `HFFChar_Nochica_v01` | **Sisters!（Hamuketsu / はむけつ）**（原模型制作，Booth [7363489](https://sisters.booth.pm/items/7363489)，X [@hamuketsu_vrc](https://x.com/hamuketsu_vrc)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 41,842 顶点 / 67,094 三角 / 14 个材质子网格 / 139 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **Sucre** | `HFFChar_Sucre_v01` | **AMXCDA105**（模型配布提供，源包未附独立署名规则文件）；转换适配：HFFMomo 及贡献者 | 76,408 顶点 / 124,516 三角 / 25 个材质子网格 / 283 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），32-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
 
+> **星降あめる**：源文件 「星降あめる_v1.22」官方 MMD 模型（源压缩包内 readme.txt）；作者署名 星降あめる（角色与官方模型）；Rぷりん（模型制作，X @purin_mmd39）；HFFMomo 及贡献者（HFF 转换适配）。官方 MMD 模型规约（2025/04/07 改定）明确写有**禁止再配布、禁止模型转换与 avatar 使用、禁止模型改変及商用**。本条目依据维护者上传指示收录并完整保留原作者与制作者署名；如权利人或制作者（Rぷりん）对配布有异议，请联系维护者立即下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Ameru_credits.txt`](./docs/Ameru_credits.txt)。
+>
+> **Anomea**：源文件 「Anomea-PMX格式」压缩包（含全部形态键版与素体版 PMX）；作者署名 なるかでぃあ県（原模型建模，Booth 5020157）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 Booth 商品（なるかでぃあ県，[Booth 5020157](https://booth.pm/ja/items/5020157)），本条目使用银河9612 的 PMX 转换配布包进行 HFF 转换；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖，如引发侵权争议将停配布。仅限个人非商业娱乐使用，禁止商用，如原作者或权利人有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Anomea_credits.txt`](./docs/Anomea_credits.txt)。
+>
+> **Chiyu (千侑)**：源文件 「chiyu_by_AMXCDA105」Unity 模型资产包（源压缩包未附独立 Readme / 规则文本）；作者署名 AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Chiyu_credits.txt`](./docs/Chiyu_credits.txt)。
+>
+> **フレア (Flare)**：源文件 「フレア-PMX格式」压缩包（PMX 格式，含删减版与完整版形态键说明）；作者署名 Elychiffon（原模型制作，Booth 4768506）；银河9612（PMX 转换与物理调整）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 **Elychiffon** 的 VRChat 模型「フレア (Flare)」（[Booth 4768506](https://elychiffon.booth.pm/items/4768506)），本条目使用银河9612 的 PMX 转换配布包（含其手动添加的发/裙横向 Joint 与刚体/形态键调整）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Flare_credits.txt`](./docs/Flare_credits.txt)。
+>
+> **Hikarun**：源文件 「Hikarun-PMX格式」压缩包（PMX 格式，含删减版与完整版形态键）；作者署名 くるるしっぽ / kululu3d（原模型制作，Booth 7827639）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 **くるるしっぽ** 的 VRChat 模型「ひかるん - Hikarun」（[Booth 7827639](https://kululu3d.booth.pm/items/7827639)），本条目使用银河9612 的 PMX 转换配布包；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Hikarun_credits.txt`](./docs/Hikarun_credits.txt)。
+>
+> **Kogomi**：源文件 「kogomi_by_AMXCDA105」Unity 模型资产包（源压缩包未附独立 Readme / 规则文本）；作者署名 AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Kogomi_credits.txt`](./docs/Kogomi_credits.txt)。
+>
+> **凌猫OC (Lingmiao)**：源文件 「凌猫OC（LingGMiao）绑定by：鹿铃」压缩包（内含 FBX 与 PMX）；作者署名 凌猫 LingGMiao（建模，bilibili LingGMiao）；鹿铃（骨骼绑定）；HFFMomo 及贡献者（HFF 转换适配）。源模型《凌猫OC》建模 **凌猫（LingGMiao）**、绑定 **鹿铃**。源《注意事项.txt》**明确允许二次修改优化与规范转载使用**，条件是发布/转载时**注明原作者**（并注明版权方）。本条目按要求在 `metadata.json`、README、NOTICE 与借物表中完整标注建模与绑定作者；源模型未做布料物理与表情，本转换版同样为静态表情、装饰骨骼刚性跟随。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Lingmiao_credits.txt`](./docs/Lingmiao_credits.txt)。
+>
+> **まめひなた (豆日向)**：源文件 「まめひなた-PMX格式」压缩包（PMX 格式）；作者署名 もち山金魚（原模型制作，Booth 4340548）；银河9612（PMX 转换与项圈权重修改）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 **もち山金魚** 的 VRChat 模型「まめひなた」（[Booth 4340548](https://mukumi.booth.pm/items/4340548)），本条目使用银河9612 的 PMX 转换配布包（含其项圈权重与刚体修改）；源 Readme 声明模型版权归原所有、仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Mamehinata_credits.txt`](./docs/Mamehinata_credits.txt)。
+>
+> **猫娘2 (Maomao)**：源文件 「猫猫_绑定_v1_by_壁咚1234」压缩包内《猫娘2_动作修正_v3.glb》（Mixamo 命名绑定骨架）；作者署名 壁咚1234（模型配布与骨骼绑定）；HFFMomo 及贡献者（HFF 转换适配）。源模型《猫娘2（猫猫_绑定）》由 **壁咚1234** 配布并完成骨骼绑定，源包未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换、蒙皮接缝修复与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Maomao_credits.txt`](./docs/Maomao_credits.txt)。
+>
+> **ましゅ (Mashu)**：源文件 「ましゅ-PMX格式」压缩包（PMX 格式，含大规模更新版刚体与形态键）；作者署名 Sisters! / Hamuketsu はむけつ（原模型制作，Booth 3878174，X @hamuketsu_vrc）；银河9612（PMX 转换与物理调整）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 **Sisters!（Hamuketsu / はむけつ）** 的 VRChat 模型「ましゅ - mashu -」（[Booth 3878174](https://booth.pm/ja/items/3878174)），本条目使用银河9612 的 PMX 转换配布包（含其刚体物理与形态键调整）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Mashu_credits.txt`](./docs/Mashu_credits.txt)。
+>
+> **Nemesis**：源文件 「Nemesis-PMX格式」压缩包（PMX 格式）；作者署名 Komainu Street こまいぬ通り（原模型制作，Booth 5986971）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 **Komainu Street（こまいぬ通り）** 的 VRChat 模型「ﾈﾒｼｽ / Nemesis」（[Booth 5986971](https://komainu-street.booth.pm/items/5986971)），本条目使用银河9612 的 PMX 转换配布包；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Nemesis_credits.txt`](./docs/Nemesis_credits.txt)。
+>
+> **Nochica**：源文件 「オリジナル-PMX格式_by_银河9612」压缩包内「Nochica-PMX格式」（PMX 格式）；作者署名 Sisters! / Hamuketsu はむけつ（原模型制作，Booth 7363489，X @hamuketsu_vrc）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 **Sisters!（Hamuketsu / はむけつ）** 的 VRChat 模型「Nochica -ﾉｰﾁｶ-」（[Booth 7363489](https://sisters.booth.pm/items/7363489)），本条目使用银河9612 的 PMX 转换配布包（压缩包文件名「オリジナル-PMX格式」，内部目录为「Nochica-PMX格式」）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Nochica_credits.txt`](./docs/Nochica_credits.txt)。
+>
+> **Sucre**：源文件 「sucre_by_AMXCDA105」Unity 模型资产包（源压缩包未附独立 Readme / 规则文本）；作者署名 AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Sucre_credits.txt`](./docs/Sucre_credits.txt)。
 > 模型版权归各位原作者所有：本仓库仅提供面向《Human Fall Flat》的本地外观转换与驱动适配，仅供个人娱乐，请勿商用或二次分发模型资产；模型资产不适用本仓库代码许可证，详见 [`NOTICE.md`](./NOTICE.md)。
 > **蓝色大肥鱼**：源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作。源模型声明允许个人非商业使用，但**禁止将模型文件以任何形式二次配布**；本条目仅应在取得原作者明确许可后公开分发。
 > **大鲸鱼 · 低模全身版**：基于《哦鲸鲸》V0.18 · FBX 低模版（模型制作：**突破次元的震震**，模之屋；角色原型：DeepSeek 鲸鱼娘，非官方同人创作；形象风格参考：@Y悠嗖O、@这个刀子真甜）。原模型规则允许非商业修改与二次配布，但须保留完整规则、原作者署名、原始配布页面信息和借物表；本条目为本地格式转换与适配修改版，非官方作品。完整规则与借物表见 [`docs/Dajingyu_source_license.txt`](./docs/Dajingyu_source_license.txt) 与 [`docs/Dajingyu_credits.txt`](./docs/Dajingyu_credits.txt)。
@@ -60,7 +98,7 @@
 
 ## 游戏内使用
 
-- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入） / 咕嘎香企鹅（本地导入） / Q版灰太狼（本地导入） / Doro（本地导入） / 原神·可莉（本地导入） / 莱亚Q（本地导入） / 原神·派蒙（本地导入） / 原神·纳西妲（本地导入） / 桑多涅猫猫（修改版））→ 应用。
+- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入） / 咕嘎香企鹅（本地导入） / Q版灰太狼（本地导入） / Doro（本地导入） / 原神·可莉（本地导入） / 莱亚Q（本地导入） / 原神·派蒙（本地导入） / 原神·纳西妲（本地导入） / 桑多涅猫猫（修改版） / 星降あめる (Ameru) / Anomea / Chiyu (千侑) / フレア (Flare) / Hikarun / Kogomi / 凌猫OC (Lingmiao) / まめひなた (豆日向) / 猫娘2 (Maomao) / ましゅ (Mashu) / Nemesis / Nochica / Sucre）→ 应用。
 - Kipfel / Q版gimine：按住 **Alt + 鼠标滚轮** 切换表情。Q版菲比无表情驱动。
 - 请勿在涂装界面保存这些模型。
 
@@ -75,7 +113,7 @@ extensions/hffmomo/
   runtime/packages/hffmomo-runtime-2.0.7.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.6 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 28）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 32）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -92,6 +130,19 @@ models/
   HFFChar_Paimon_v01/                  # 同上（游戏内标题 原神·派蒙（本地导入））
   HFFChar_Naxidan_v01/                 # 同上（游戏内标题 原神·纳西妲（本地导入））
   HFFChar_SandroneCat_v01/              # 同上（游戏内标题 桑多涅猫猫（修改版））
+  HFFChar_Ameru_v01/  # 同上（游戏内标题 星降あめる (Ameru)）
+  HFFChar_Anomea_v01/  # 同上（游戏内标题 Anomea）
+  HFFChar_Chiyu_v01/  # 同上（游戏内标题 Chiyu (千侑)）
+  HFFChar_Flare_v01/  # 同上（游戏内标题 フレア (Flare)）
+  HFFChar_Hikarun_v01/  # 同上（游戏内标题 Hikarun）
+  HFFChar_Kogomi_v01/  # 同上（游戏内标题 Kogomi）
+  HFFChar_Lingmiao_v01/  # 同上（游戏内标题 凌猫OC (Lingmiao)）
+  HFFChar_Mamehinata_v01/  # 同上（游戏内标题 まめひなた (豆日向)）
+  HFFChar_Maomao_v01/  # 同上（游戏内标题 猫娘2 (Maomao)）
+  HFFChar_Mashu_v01/  # 同上（游戏内标题 ましゅ (Mashu)）
+  HFFChar_Nemesis_v01/  # 同上（游戏内标题 Nemesis）
+  HFFChar_Nochica_v01/  # 同上（游戏内标题 Nochica）
+  HFFChar_Sucre_v01/  # 同上（游戏内标题 Sucre）
 ```
 
 ## 当前版本
@@ -100,7 +151,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前 `2.0.7`（已推送 commit `6f2f1a7`，未实机）**，`hffmomo-runtime-2.0.7.zip` 506,624 B，SHA-256 `a41ebe4965d2d8cedb42bb48dc589aca284a78276c5b81cdab6a49f1214201e7`（新增涂色卡死防护）；上一版 `2.0.6`（已实机验证），`hffmomo-runtime-2.0.6.zip` 503,659 B，SHA-256 `b026afbdb5b761b14384f1d27c09b886dee18db2c7b1c14495dcb2e5ddbf8316`；`2.0.5` 包 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c` |
-| 模型清单 | revision 31（更新后请重跑 `verify_repo.py` 校验清单与文件一致） |
+| 模型清单 | revision 32（新增 13 个角色模型，维护者已复核清单 size / SHA-256 与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -120,6 +171,19 @@ models/
 | 原神·派蒙（本地导入） | 16.82 MB | `0b4bfa0b3ee319acc738691c3de755f7ba31a1b2869199ef35936ecf52d1f105` |
 | 原神·纳西妲（本地导入） | 14.14 MB | `a8953fe4c1b5473d89557cdc461e82a59c9cb992525dfbc202835e88daf901a5` |
 | 桑多涅猫猫（修改版） | 1.95 MB | `b5ed45c242a20e9d78a9f22c9e4c298a365b5d3cd15a1f5eb294bc702a1a0bb2` |
+| 星降あめる | 47.49 MB | `5bb61ad5e39db0a0e91046d66453dfcabf96b7f065d59bdc9a992249b2962bfa` |
+| Anomea | 24.88 MB | `894290c119d6a3783f12430b562ce3442d705e95514052783673de12a500f701` |
+| Chiyu (千侑) | 44.70 MB | `f5c8da930b548fc20710c85457ab3d0ebd48b3d974bc682205b8f7f54919b5e1` |
+| フレア (Flare) | 20.34 MB | `7d3e31c3e5884f8aa4e48a0c9480a8ab46f4b54db4aa1ae14da50ada8597ad0a` |
+| Hikarun | 28.69 MB | `2c8682e83af8c6081bd34571afd4e14becd63147f5d0c51670830c8c183ec11d` |
+| Kogomi | 20.34 MB | `90d9db5001004283ee6bb8cfba2420889eead98c3499913d9e1ceeda341c255f` |
+| 凌猫OC (Lingmiao) | 49.55 MB | `02d05b51f3a6e65c650d92740d77da5f459bc05e5c1b56c17a257b59a4fc6ca3` |
+| まめひなた (豆日向) | 19.31 MB | `0db19d185278c08980db8e850dabe9fc42ec01eead5cc22e85a6818f3a9691ed` |
+| 猫娘2 (Maomao) | 44.73 MB | `fb5937d1f80b5d781f38a9719b87df00efa818d410ec8b314d6f81739d3675a3` |
+| ましゅ (Mashu) | 14.07 MB | `4f3f27bde7735b6ffae6d8993b9d6686015a03871c65e20ad5167eba239853c2` |
+| Nemesis | 24.71 MB | `c3ba4343ec7a83bb5cceeb17e50b8bf11a6f1de58b1e9f2baf2d68b508d7c013` |
+| Nochica | 23.78 MB | `6af72710acee49b9a8928b17c763bb4a453e2f58e7809488e1c6edc5ff269971` |
+| Sucre | 27.78 MB | `d8cea644bb117fbfdd5f449241b0f26c658dd98b92637bf592e5c52a59d33302` |
 
 > 模型大小按 `1 MB = 1024 × 1024 字节` 换算，保留两位小数；清单中的原始字节数不变。
 
@@ -133,6 +197,8 @@ models/
 - **头发物理**：独立分件的驱动与模型一起交付；先离线渲染/构建验证，再实机冷启动看 `worker=True` 与异常日志。
 
 ## 历史版本说明
+
+- 2026-12-30：**新增 13 个角色模型**（依据维护者上传指示收录并完整注明原作者与来源规则，全部 `optional`，`required=false`；清单 revision 31 → 32；扩展 runtime 未改动）：星降あめる / Rぷりん（`HFFChar_Ameru_v01`）、なるかでぃあ県（银河9612 转 PMX，`HFFChar_Anomea_v01`）、AMXCDA105（`HFFChar_Chiyu_v01`、`HFFChar_Kogomi_v01`、`HFFChar_Sucre_v01`）、Elychiffon（银河9612 转 PMX，`HFFChar_Flare_v01`）、くるるしっぽ（银河9612 转 PMX，`HFFChar_Hikarun_v01`）、凌猫 LingGMiao 建模 / 鹿铃绑定（`HFFChar_Lingmiao_v01`，源规则允许标明原作者的二次修改与转载）、もち山金魚（银河9612 转 PMX，`HFFChar_Mamehinata_v01`）、壁咚1234（`HFFChar_Maomao_v01`）、Sisters! / Hamuketsu（银河9612 转 PMX，`HFFChar_Mashu_v01`、`HFFChar_Nochica_v01`）、Komainu Street（银河9612 转 PMX，`HFFChar_Nemesis_v01`）。全部模型材质统一为内置 `Standard` 着色器、应用站姿脚距外扩与蒙皮权重修复（Maomao 额外采用 47.26 万细三角形高精度网格与接缝顶点拆分修复袖部拉伤，贴图 2048 含 12 级 mipmap）；原项目署名 **HFFmomo 及贡献者**（<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>）。各模型借物表与源规则见 `docs/<Name>_credits.txt` 与 `docs/<Name>_source_license.txt`；其中星降あめる源官方规约含禁止再配布/禁止模型转换条款、银河9612 PMX 源包声明仅限练习与娱乐交流禁止商用，均已在 `NOTICE.md` 与各借物表显著标注，如原作者或权利人有异议请联系维护者下架。**已验证**：UnityPy 回读、metadata `hash` 与 `data` 一致性复核、manifest 全部 29 个模型 `files[].size` 与 `sha256` 与仓库文件逐项一致。
 
 - 2026-12-28：**新增模型 桑多涅猫猫（修改版）**（模型制作 **突破次元的震震**（模之屋）；角色与设计来源 **miHoYo**《原神》桑多涅（非官方同人模型）；`HFFChar_SandroneCat_v01`，optional）。模型清单 revision 30 → 31；扩展 runtime 未改动。data 1.95 MB（2,046,956 B），SHA-256 `b5ed45c242a20e9d78a9f22c9e4c298a365b5d3cd15a1f5eb294bc702a1a0bb2`。源文件《Sandrone-Cat.fbx》（《桑多涅猫猫》V24 · FBX 低模版），10,632 顶点 / 13,648 三角形 / 2 个不透明材质子网格 / 38 骨骼映射 HFF 16 段布娃娃驱动（`JinmeiBody`）；主发顶（不含猫耳）约 1.555 m、含猫耳约 1.662 m（整体等比缩放不拉长）；按用户要求手臂在 0.728 m 拉伸适配基础上缩短三分之一（肩→腕 0.7280 → 0.4853 m，肘 x 0.4859 → 0.3751 m，肩关节 x 0.1534 m 不变）；内嵌 2 张 1024×1024 RGBA32 贴图（面部贴图与肤色底合成避免透明黑块）；Prefab 资产路径 `assets/hairmod/sandroncat/prefabs/hffchar_sandronecat_v01.prefab`（与 `metadata.model` 一致），内部 CAB 名独立。源《配布规则 V1.0》允许非商业修改与二次配布，已保留完整规则、原作者署名与借物表（`docs/SandroneCat_source_license.txt`、`docs/SandroneCat_credits.txt`），标注「修改版」。**已验证**：UnityPy 回读、游戏内实机加载与绑定（38 骨、16 段、`matricesFinite=True nonFiniteBones=0`）、实机外观截图、缩短后手腕坐标与清单大小/SHA-256 复核。
 

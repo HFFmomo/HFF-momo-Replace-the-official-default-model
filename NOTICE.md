@@ -41,6 +41,19 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | 原神·派蒙（本地导入） | `models/HFFChar_Paimon_v01/` | miHoYo（原神，模型版权）；神帝宇（模型编辑） |
 | 原神·纳西妲（本地导入） | `models/HFFChar_Naxidan_v01/` | miHoYo（原神，模型版权）；模型编辑作者未标注 |
 | 桑多涅猫猫（修改版） | `models/HFFChar_SandroneCat_v01/` | 突破次元的震震（模型制作，模之屋）；miHoYo（《原神》角色与设计来源，非官方同人） |
+| 星降あめる (Ameru) | `models/HFFChar_Ameru_v01/` | 星降あめる / Rぷりん |
+| Anomea | `models/HFFChar_Anomea_v01/` | なるかでぃあ県（银河9612 转 PMX） |
+| Chiyu (千侑) | `models/HFFChar_Chiyu_v01/` | AMXCDA105 |
+| フレア (Flare) | `models/HFFChar_Flare_v01/` | Elychiffon（银河9612 转 PMX） |
+| Hikarun | `models/HFFChar_Hikarun_v01/` | くるるしっぽ（银河9612 转 PMX） |
+| Kogomi | `models/HFFChar_Kogomi_v01/` | AMXCDA105 |
+| 凌猫OC (Lingmiao) | `models/HFFChar_Lingmiao_v01/` | 凌猫 LingGMiao / 鹿铃 |
+| まめひなた (豆日向) | `models/HFFChar_Mamehinata_v01/` | もち山金魚（银河9612 转 PMX） |
+| 猫娘2 (Maomao) | `models/HFFChar_Maomao_v01/` | 壁咚1234 |
+| ましゅ (Mashu) | `models/HFFChar_Mashu_v01/` | Sisters! / Hamuketsu（银河9612 转 PMX） |
+| Nemesis | `models/HFFChar_Nemesis_v01/` | Komainu Street（银河9612 转 PMX） |
+| Nochica | `models/HFFChar_Nochica_v01/` | Sisters! / Hamuketsu（银河9612 转 PMX） |
+| Sucre | `models/HFFChar_Sucre_v01/` | AMXCDA105 |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
@@ -65,6 +78,33 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **桑多涅猫猫（修改版）**源模型《桑多涅猫猫》V24 · FBX 低模版（`Sandrone-Cat.fbx`）由 **突破次元的震震**（模之屋；B站 UID 1220436433）制作；角色与设计来源为 **miHoYo**《原神》桑多涅（「木偶」，非官方同人模型）。源《配布规则 V1.0》允许非商业修改、格式转换与转换版/修改版的免费二次配布，条件为保留完整规则、原作者署名、原始配布页面信息和借物表并明确标注「修改版」，禁止商业用途。本条目为面向 Human Fall Flat 的转换适配修改版（含手臂缩短三分之一的改动），非官方作品。完整源规则与借物表见 [`docs/SandroneCat_source_license.txt`](./docs/SandroneCat_source_license.txt) 与 [`docs/SandroneCat_credits.txt`](./docs/SandroneCat_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者）。
 
 **原神·纳西妲（本地导入）**源模型《纳西妲》（源文件「纳西妲.pmx」），角色与模型版权属 **miHoYo**（原神）；源包未附带作者信息与授权条款，模型编辑作者未标注。本条目为依据用户提供的源文件与上传指示进行的面向 Human Fall Flat 的本地格式转换与驱动适配，非官方作品，保留并注明模型与角色版权归属；**如原作者（模型编辑者）对配布有异议，可联系维护者下架或调整署名**。署名、转换记录与源文件说明见 [`docs/Naxidan_credits.txt`](./docs/Naxidan_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者）。
+
+**星降あめる（仓库 id `HFFChar_Ameru_v01`）**：源模型/配布包《星降あめる_Ver1.22_規約改定_by_河晨星月耀_72d883ab3a3bf0711065173debe1de7a.zip》，模型作者与借物表署名 **星降あめる（角色与官方模型）；Rぷりん（模型制作，X @purin_mmd39）；HFFMomo 及贡献者（HFF 转换适配）**。官方 MMD 模型规约（2025/04/07 改定）明确写有**禁止再配布、禁止模型转换与 avatar 使用、禁止模型改変及商用**。本条目依据维护者上传指示收录并完整保留原作者与制作者署名；如权利人或制作者（Rぷりん）对配布有异议，请联系维护者立即下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Ameru_credits.txt`](./docs/Ameru_credits.txt) 与 [`docs/Ameru_source_license.txt`](./docs/Ameru_source_license.txt)。
+
+**Anomea（仓库 id `HFFChar_Anomea_v01`）**：源模型/配布包《Anomea-PMX格式_by_银河9612_347d1d48167a9b1c17f647ccd70b1cd6.zip》，模型作者与借物表署名 **なるかでぃあ県（原模型建模，Booth 5020157）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 Booth 商品（なるかでぃあ県，[Booth 5020157](https://booth.pm/ja/items/5020157)），本条目使用银河9612 的 PMX 转换配布包进行 HFF 转换；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖，如引发侵权争议将停配布。仅限个人非商业娱乐使用，禁止商用，如原作者或权利人有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Anomea_credits.txt`](./docs/Anomea_credits.txt) 与 [`docs/Anomea_source_license.txt`](./docs/Anomea_source_license.txt)。
+
+**Chiyu (千侑)（仓库 id `HFFChar_Chiyu_v01`）**：源模型/配布包《chiyu_by_AMXCDA105_ae3f1282088e805dfbca176ef596bd47.zip》，模型作者与借物表署名 **AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）**。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Chiyu_credits.txt`](./docs/Chiyu_credits.txt)。
+
+**フレア (Flare)（仓库 id `HFFChar_Flare_v01`）**：源模型/配布包《フレア-PMX格式_by_银河9612_a8469a4221c0de9a43cfb3a7e9979a0d.zip》，模型作者与借物表署名 **Elychiffon（原模型制作，Booth 4768506）；银河9612（PMX 转换与物理调整）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **Elychiffon** 的 VRChat 模型「フレア (Flare)」（[Booth 4768506](https://elychiffon.booth.pm/items/4768506)），本条目使用银河9612 的 PMX 转换配布包（含其手动添加的发/裙横向 Joint 与刚体/形态键调整）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Flare_credits.txt`](./docs/Flare_credits.txt) 与 [`docs/Flare_source_license.txt`](./docs/Flare_source_license.txt)。
+
+**Hikarun（仓库 id `HFFChar_Hikarun_v01`）**：源模型/配布包《Hikarun-PMX格式_by_银河9612_544767e624f6f26b76c37cbdac02946f.zip》，模型作者与借物表署名 **くるるしっぽ / kululu3d（原模型制作，Booth 7827639）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **くるるしっぽ** 的 VRChat 模型「ひかるん - Hikarun」（[Booth 7827639](https://kululu3d.booth.pm/items/7827639)），本条目使用银河9612 的 PMX 转换配布包；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Hikarun_credits.txt`](./docs/Hikarun_credits.txt) 与 [`docs/Hikarun_source_license.txt`](./docs/Hikarun_source_license.txt)。
+
+**Kogomi（仓库 id `HFFChar_Kogomi_v01`）**：源模型/配布包《kogomi_by_AMXCDA105_16e8f782e78e41f28f207c2a4cdca6e4.zip》，模型作者与借物表署名 **AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）**。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Kogomi_credits.txt`](./docs/Kogomi_credits.txt)。
+
+**凌猫OC (Lingmiao)（仓库 id `HFFChar_Lingmiao_v01`）**：源模型/配布包《凌猫OC（LingGMiao）绑定by：鹿铃_by_鹿铃_12df7192ca080a8717d9dd8bec745b87.zip》，模型作者与借物表署名 **凌猫 LingGMiao（建模，bilibili LingGMiao）；鹿铃（骨骼绑定）；HFFMomo 及贡献者（HFF 转换适配）**。源模型《凌猫OC》建模 **凌猫（LingGMiao）**、绑定 **鹿铃**。源《注意事项.txt》**明确允许二次修改优化与规范转载使用**，条件是发布/转载时**注明原作者**（并注明版权方）。本条目按要求在 `metadata.json`、README、NOTICE 与借物表中完整标注建模与绑定作者；源模型未做布料物理与表情，本转换版同样为静态表情、装饰骨骼刚性跟随。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Lingmiao_credits.txt`](./docs/Lingmiao_credits.txt) 与 [`docs/Lingmiao_source_license.txt`](./docs/Lingmiao_source_license.txt)。
+
+**まめひなた (豆日向)（仓库 id `HFFChar_Mamehinata_v01`）**：源模型/配布包《まめひなた-PMX格式_by_银河9612_556255e7cd7c2030e709b0d33569a2e3.zip》，模型作者与借物表署名 **もち山金魚（原模型制作，Booth 4340548）；银河9612（PMX 转换与项圈权重修改）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **もち山金魚** 的 VRChat 模型「まめひなた」（[Booth 4340548](https://mukumi.booth.pm/items/4340548)），本条目使用银河9612 的 PMX 转换配布包（含其项圈权重与刚体修改）；源 Readme 声明模型版权归原所有、仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Mamehinata_credits.txt`](./docs/Mamehinata_credits.txt) 与 [`docs/Mamehinata_source_license.txt`](./docs/Mamehinata_source_license.txt)。
+
+**猫娘2 (Maomao)（仓库 id `HFFChar_Maomao_v01`）**：源模型/配布包《猫猫_绑定_v1_by_壁咚1234_692a3731bf9a976f872d2b6feab5cc64.rar》，模型作者与借物表署名 **壁咚1234（模型配布与骨骼绑定）；HFFMomo 及贡献者（HFF 转换适配）**。源模型《猫娘2（猫猫_绑定）》由 **壁咚1234** 配布并完成骨骼绑定，源包未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换、蒙皮接缝修复与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Maomao_credits.txt`](./docs/Maomao_credits.txt)。
+
+**ましゅ (Mashu)（仓库 id `HFFChar_Mashu_v01`）**：源模型/配布包《ましゅ-PMX格式_by_银河9612_e493152bd5ac2b7b52052d8c19eab167.zip》，模型作者与借物表署名 **Sisters! / Hamuketsu はむけつ（原模型制作，Booth 3878174，X @hamuketsu_vrc）；银河9612（PMX 转换与物理调整）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **Sisters!（Hamuketsu / はむけつ）** 的 VRChat 模型「ましゅ - mashu -」（[Booth 3878174](https://booth.pm/ja/items/3878174)），本条目使用银河9612 的 PMX 转换配布包（含其刚体物理与形态键调整）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Mashu_credits.txt`](./docs/Mashu_credits.txt) 与 [`docs/Mashu_source_license.txt`](./docs/Mashu_source_license.txt)。
+
+**Nemesis（仓库 id `HFFChar_Nemesis_v01`）**：源模型/配布包《Nemesis-PMX格式_by_银河9612_7e5f4bb0dfe784d768b3b69e2b841239.rar》，模型作者与借物表署名 **Komainu Street こまいぬ通り（原模型制作，Booth 5986971）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **Komainu Street（こまいぬ通り）** 的 VRChat 模型「ﾈﾒｼｽ / Nemesis」（[Booth 5986971](https://komainu-street.booth.pm/items/5986971)），本条目使用银河9612 的 PMX 转换配布包；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Nemesis_credits.txt`](./docs/Nemesis_credits.txt) 与 [`docs/Nemesis_source_license.txt`](./docs/Nemesis_source_license.txt)。
+
+**Nochica（仓库 id `HFFChar_Nochica_v01`）**：源模型/配布包《オリジナル-PMX格式_by_银河9612_6f48683aa3e7c581736f84bf1de1ec6e.zip》，模型作者与借物表署名 **Sisters! / Hamuketsu はむけつ（原模型制作，Booth 7363489，X @hamuketsu_vrc）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **Sisters!（Hamuketsu / はむけつ）** 的 VRChat 模型「Nochica -ﾉｰﾁｶ-」（[Booth 7363489](https://sisters.booth.pm/items/7363489)），本条目使用银河9612 的 PMX 转换配布包（压缩包文件名「オリジナル-PMX格式」，内部目录为「Nochica-PMX格式」）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Nochica_credits.txt`](./docs/Nochica_credits.txt) 与 [`docs/Nochica_source_license.txt`](./docs/Nochica_source_license.txt)。
+
+**Sucre（仓库 id `HFFChar_Sucre_v01`）**：源模型/配布包《sucre_by_AMXCDA105_1377b6a31e7e0c30c6586d9a944bab48.zip》，模型作者与借物表署名 **AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）**。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Sucre_credits.txt`](./docs/Sucre_credits.txt)。
+
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
 

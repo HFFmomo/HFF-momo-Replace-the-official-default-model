@@ -1,0 +1,32 @@
+Hikarun · 借物表 / Credits
+
+模型名称　Hikarun（HFFMomo 模型 id：HFFChar_Hikarun_v01）
+源模型文件　「Hikarun-PMX格式」压缩包（PMX 格式，含删减版与完整版形态键）
+上传源压缩包　Hikarun-PMX格式_by_银河9612_544767e624f6f26b76c37cbdac02946f.zip
+模型作者 / 借物表署名　くるるしっぽ / kululu3d（原模型制作，Booth 7827639）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）
+模型与角色版权　归各原作者及权利方所有（不随本仓库代码许可证转移）
+源文件格式 / 来源　原模型 Booth: https://kululu3d.booth.pm/items/7827639 ；PMX 转换配布者: 银河9612
+
+源包授权与使用规则
+　源包内附《Readme.txt》（银河9612 编写），原文收录于 `docs/Hikarun_source_license.txt`：仅限练习与娱乐交流使用，请勿用于商业贩卖；侵权争议过多时将停用配布；因原模型形态键过多会导致 MMD 闪退，银河9612 添加了删减版形态键供 MMD 使用并保留完整版 Blender 版；原模型 Booth 地址 7827639。
+
+原项目　HFFMomo — Human Fall Flat 角色模型与表情扩展
+原项目原作者　HFFmomo 及贡献者
+　项目主页　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model
+　贡献者名单　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors
+　（GitHub 贡献者：HFFmomo、huiawa 等；以贡献者页面实时名单为准）
+
+修改及转换　HFFMomo 及贡献者（转换适配）：将源模型转换为 Human Fall Flat 的 HFFMomo 模型（Unity 2017.4 AssetBundle，仓库目录与模型 id `HFFChar_Hikarun_v01`，游戏内标题「Hikarun」，metadata model 字段 `HFFChar_Hikarun`，metadata hash 632465729584793132）。
+　【实测几何与骨骼】转换后 54,012 顶点 / 80,144 三角形（16-bit 索引）/ 26 个材质子网格（26 个材质）/ SMR 蒙皮骨骼 226 根；身体部件为 `JinmeiBody`，由 HFFMomo 扩展 `RamuneDriver` 按骨骼名称后缀驱动躯干/手臂并做被动 FK 腿驱动。
+　【材质与贴图】按用户要求统一使用 Unity 内置 `Standard` 着色器（内嵌自 Unity 2017.4 兼容包），主贴图属性 `_MainTex`、`_Color`（白色或原色），`_Metallic=0`、`_Glossiness=0.2`、`_Mode=0` 不透明；内嵌 6 张 1024x1024 RGBA32 贴图（RGBA32 格式，MipCount=1）。
+　【蒙皮与站姿修复】已应用全模型统一的站姿双腿平滑外移（避免双脚贴合）与蒙皮权重平滑修复，改善移动时的身体拉扯变形。
+　【使用注意】使用模型后请勿在涂装界面点击「涂色」（有卡死/涂装异常风险）。表情规格：10 表情 + 自动眨眼；支持普通视角按住 Alt+鼠标滚轮切换表情（自然眨眼自动运行）。装饰骨骼（头发/耳朵/尾巴/裙摆等）按骨骼刚性或被动方式跟随身体，无独立布料物理模拟。
+动作与镜头　无（本仓库仅分发模型资产与适配数据）
+场景与道具　无
+音乐与音效　无
+特效及其他素材　无
+
+重要声明
+　本条目仅做了面向《Human Fall Flat》的本地格式转换、蒙皮/材质修复与驱动适配，不改变源模型及角色形象的权利归属，非官方作品。
+　模型资产不适用 HFFMomo 代码许可证（《HFFMomo 非商业源码公开许可证 1.0》），仅按源授权范围用于个人非商业娱乐，严禁商用、转售、付费下载或付费整合。
+　如原作者、配布者或权利人对本仓库配布有异议，请联系维护者（GitHub: huiawa / HFFmomo）立即下架或调整署名。
