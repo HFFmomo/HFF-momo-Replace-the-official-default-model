@@ -41,7 +41,6 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | 原神·派蒙（本地导入） | `models/HFFChar_Paimon_v01/` | miHoYo（原神，模型版权）；神帝宇（模型编辑） |
 | 原神·纳西妲（本地导入） | `models/HFFChar_Naxidan_v01/` | miHoYo（原神，模型版权）；模型编辑作者未标注 |
 | 桑多涅猫猫（修改版） | `models/HFFChar_SandroneCat_v01/` | 突破次元的震震（模型制作，模之屋）；miHoYo（《原神》角色与设计来源，非官方同人） |
-| 星降あめる (Ameru) | `models/HFFChar_Ameru_v01/` | 星降あめる / Rぷりん |
 | Anomea | `models/HFFChar_Anomea_v01/` | なるかでぃあ県（银河9612 转 PMX） |
 | Chiyu (千侑) | `models/HFFChar_Chiyu_v01/` | AMXCDA105 |
 | フレア (Flare) | `models/HFFChar_Flare_v01/` | Elychiffon（银河9612 转 PMX） |
@@ -78,8 +77,6 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **桑多涅猫猫（修改版）**源模型《桑多涅猫猫》V24 · FBX 低模版（`Sandrone-Cat.fbx`）由 **突破次元的震震**（模之屋；B站 UID 1220436433）制作；角色与设计来源为 **miHoYo**《原神》桑多涅（「木偶」，非官方同人模型）。源《配布规则 V1.0》允许非商业修改、格式转换与转换版/修改版的免费二次配布，条件为保留完整规则、原作者署名、原始配布页面信息和借物表并明确标注「修改版」，禁止商业用途。本条目为面向 Human Fall Flat 的转换适配修改版（含手臂缩短三分之一的改动），非官方作品。完整源规则与借物表见 [`docs/SandroneCat_source_license.txt`](./docs/SandroneCat_source_license.txt) 与 [`docs/SandroneCat_credits.txt`](./docs/SandroneCat_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者）。
 
 **原神·纳西妲（本地导入）**源模型《纳西妲》（源文件「纳西妲.pmx」），角色与模型版权属 **miHoYo**（原神）；源包未附带作者信息与授权条款，模型编辑作者未标注。本条目为依据用户提供的源文件与上传指示进行的面向 Human Fall Flat 的本地格式转换与驱动适配，非官方作品，保留并注明模型与角色版权归属；**如原作者（模型编辑者）对配布有异议，可联系维护者下架或调整署名**。署名、转换记录与源文件说明见 [`docs/Naxidan_credits.txt`](./docs/Naxidan_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者）。
-
-**星降あめる（仓库 id `HFFChar_Ameru_v01`）**：源模型/配布包《星降あめる_Ver1.22_規約改定_by_河晨星月耀_72d883ab3a3bf0711065173debe1de7a.zip》，模型作者与借物表署名 **星降あめる（角色与官方模型）；Rぷりん（模型制作，X @purin_mmd39）；HFFMomo 及贡献者（HFF 转换适配）**。官方 MMD 模型规约（2025/04/07 改定）明确写有**禁止再配布、禁止模型转换与 avatar 使用、禁止模型改変及商用**。本条目依据维护者上传指示收录并完整保留原作者与制作者署名；如权利人或制作者（Rぷりん）对配布有异议，请联系维护者立即下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Ameru_credits.txt`](./docs/Ameru_credits.txt) 与 [`docs/Ameru_source_license.txt`](./docs/Ameru_source_license.txt)。
 
 **Anomea（仓库 id `HFFChar_Anomea_v01`）**：源模型/配布包《Anomea-PMX格式_by_银河9612_347d1d48167a9b1c17f647ccd70b1cd6.zip》，模型作者与借物表署名 **なるかでぃあ県（原模型建模，Booth 5020157）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 Booth 商品（なるかでぃあ県，[Booth 5020157](https://booth.pm/ja/items/5020157)），本条目使用银河9612 的 PMX 转换配布包进行 HFF 转换；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖，如引发侵权争议将停配布。仅限个人非商业娱乐使用，禁止商用，如原作者或权利人有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Anomea_credits.txt`](./docs/Anomea_credits.txt) 与 [`docs/Anomea_source_license.txt`](./docs/Anomea_source_license.txt)。
 

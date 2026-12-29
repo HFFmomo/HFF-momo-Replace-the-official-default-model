@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 32,
+  "revision": 33,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -388,30 +388,6 @@
         }
       ],
       "author": "突破次元的震震（模型制作，模之屋）；HFFMomo 及贡献者（HFF 转换适配）"
-    },
-    {
-      "id": "HFFChar_Ameru_v01",
-      "title": "星降あめる (Ameru)",
-      "required": false,
-      "installDir": "Human_Data/Workshop/Models/HFFChar_Ameru_v01",
-      "files": [
-        {
-          "path": "models/HFFChar_Ameru_v01/data",
-          "size": 49801229,
-          "sha256": "5bb61ad5e39db0a0e91046d66453dfcabf96b7f065d59bdc9a992249b2962bfa"
-        },
-        {
-          "path": "models/HFFChar_Ameru_v01/metadata.json",
-          "size": 882,
-          "sha256": "7e9c050911019659b23d0155f78a0da8045914cc9f2204885ebba5a1e632114a"
-        },
-        {
-          "path": "models/HFFChar_Ameru_v01/thumbnail.png",
-          "size": 75495,
-          "sha256": "ccdcfe4cce775f4c65f8a922aa24f964072e18a6a075dac7bccb9df643589e52"
-        }
-      ],
-      "author": "星降あめる / Rぷりん"
     },
     {
       "id": "HFFChar_Anomea_v01",
