@@ -101,7 +101,7 @@ extensions/hffmomo/
   runtime/packages/hffmomo-runtime-2.0.7.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.6 旧包保留）
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 32）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 36）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -135,7 +135,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前 `2.0.7`（已推送 commit `6f2f1a7`，未实机）**，`hffmomo-runtime-2.0.7.zip` 506,624 B，SHA-256 `a41ebe4965d2d8cedb42bb48dc589aca284a78276c5b81cdab6a49f1214201e7`（新增涂色卡死防护）；上一版 `2.0.6`（已实机验证），`hffmomo-runtime-2.0.6.zip` 503,659 B，SHA-256 `b026afbdb5b761b14384f1d27c09b886dee18db2c7b1c14495dcb2e5ddbf8316`；`2.0.5` 包 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c` |
-| 模型清单 | revision 35（娅娅 `data` 回退至 12-25 原始 Geometry shader 版并同步清单 SHA-256；维护者已复核清单 size / SHA-256 与文件一致） |
+| 模型清单 | revision 36（娅娅 `data` 恢复为 Standard 着色器版（62,205,613 B）并同步清单 SHA-256；维护者已复核清单 size / SHA-256 与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -145,7 +145,7 @@ models/
 | Q版菲比 | 1.26 MB | `2fa5364b6deca510327bd72ecca725f8d870b82815a612b8fa1757615dd62233` |
 | 蓝色大肥鱼 | 42.42 MB | `68f53b4644deb221583254fac7d2e98f7b6bca84e581a2f44bc2d803750a1003` |
 | 大鲸鱼 · 低模全身版 | 18.63 MB | `2a008469b7a70e417764351aac0f88ed5ceb762966c37b3af362bc5f94ce154a` |
-| 娅娅（本地导入） | 22.19 MB | `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c` |
+| 娅娅（本地导入） | 59.32 MB | `611d22eb73aca8ccfbd4159a2c3f744c2b8e81a80f7296b08c7ea0cda43f5103` |
 | 糯糯（本地导入） | 17.40 MB | `f63b88f57db3126c14c4e1419edc57b930ff5d6e9ebf74eeaece4182fc2e4934` |
 | 咕嘎香企鹅（本地导入） | 13.75 MB | `679fe59590a4ac2b9b986ef032ae7a9d2389edeb8da782a1124bd5a8e9f65657` |
 | Q版灰太狼（本地导入） | 10.00 MB | `407f9c383e4448c1eaa37f096c1d0eec5e3b742206559789eba30fb71b0a9015` |
@@ -177,6 +177,8 @@ models/
 - **头发物理**：独立分件的驱动与模型一起交付；先离线渲染/构建验证，再实机冷启动看 `worker=True` 与异常日志。
 
 ## 历史版本说明
+
+- 2026-12-30：**娅娅（本地导入）恢复 Standard 着色器版 `data` 并更新清单 SHA-256**（`HFFChar_Yaya_v01`，optional）。按用户指示，将 Standard 着色器 + 原生脸部贴图版 `data`（即 09:10 回退前本地版本，贴图 `ShenTi` / `yaya_TT` 与原版逐像素一致，4 个材质均为 `Standard` 且 `_MainTex`/`_BaseTex` 已绑定）覆盖仓库 `models/HFFChar_Yaya_v01/data` 及本地 Workshop `data`；`metadata.json` 与 `thumbnail.png` 不变。模型清单 `hffmomo_models.json` `revision` 35 → 36；该 SHA-256 与 Gitee 镜像 revision 34 的娅娅 `data` 条目一致，可避免镜像版本差导致的误重下。`data` 62,205,613 B（59.32 MB），SHA-256 由 `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c` 更新为 `611d22eb73aca8ccfbd4159a2c3f744c2b8e81a80f7296b08c7ea0cda43f5103`；扩展 runtime 与模型清单规则未改动。**已验证**：仓库全部 25 个模型的 `files[].size` 与 `sha256` 与仓库文件逐项一致，UnityPy 回读材质与贴图正常。
 
 - 2026-12-30：**娅娅（本地导入）回退至 12-25 原始 `data` 版本并更新清单 SHA-256**（`HFFChar_Yaya_v01`，optional）。按用户指示，用本地发布包 `HFFChar_Yaya_v01_HFFmomo_pkg.zip` 内的 `data` 覆盖仓库 `models/HFFChar_Yaya_v01/data`（回退提交 `28f5ff6` 对该模型的 Standard shader 替换），`metadata.json` 与 `thumbnail.png` 不变（哈希本就一致）。模型清单 revision 34 → 35；扩展 runtime 未改动。`data` 23,269,485 B（22.19 MB，原 Standard shader 版为 62,205,613 B），SHA-256 由 `611d22eb73aca8ccfbd4159a2c3f744c2b8e81a80f7296b08c7ea0cda43f5103` 改回 `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c`（与 README 模型哈希表原记录一致）。**已验证**：仓库全部 25 个模型的 `files[].size` 与 `sha256` 与仓库文件逐项一致。
 
