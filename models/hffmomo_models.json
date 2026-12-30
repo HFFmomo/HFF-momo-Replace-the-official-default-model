@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 33,
+  "revision": 34,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -414,30 +414,6 @@
       "author": "なるかでぃあ県（银河9612 转 PMX）"
     },
     {
-      "id": "HFFChar_Chiyu_v01",
-      "title": "Chiyu (千侑)",
-      "required": false,
-      "installDir": "Human_Data/Workshop/Models/HFFChar_Chiyu_v01",
-      "files": [
-        {
-          "path": "models/HFFChar_Chiyu_v01/data",
-          "size": 46868957,
-          "sha256": "f5c8da930b548fc20710c85457ab3d0ebd48b3d974bc682205b8f7f54919b5e1"
-        },
-        {
-          "path": "models/HFFChar_Chiyu_v01/metadata.json",
-          "size": 795,
-          "sha256": "de14546fd733a2cfcbe7fbcd2585d371da1a0b00456a1810a315663168a37a2f"
-        },
-        {
-          "path": "models/HFFChar_Chiyu_v01/thumbnail.png",
-          "size": 65138,
-          "sha256": "a38ebde0d08a017d6a89f62bcbe714faab6e2e9b6ccf4aebb7c2addfba92e78c"
-        }
-      ],
-      "author": "AMXCDA105"
-    },
-    {
       "id": "HFFChar_Flare_v01",
       "title": "フレア (Flare)",
       "required": false,
@@ -486,30 +462,6 @@
       "author": "くるるしっぽ（银河9612 转 PMX）"
     },
     {
-      "id": "HFFChar_Kogomi_v01",
-      "title": "Kogomi",
-      "required": false,
-      "installDir": "Human_Data/Workshop/Models/HFFChar_Kogomi_v01",
-      "files": [
-        {
-          "path": "models/HFFChar_Kogomi_v01/data",
-          "size": 26915229,
-          "sha256": "dacb1ca2b3c89c9edc860a9100f8e5196504d45ff476eb33585e846636c67a7f"
-        },
-        {
-          "path": "models/HFFChar_Kogomi_v01/metadata.json",
-          "size": 767,
-          "sha256": "7dc16949bfb2b2756abc8adc37e2715ae5d2f7c294761e6e2fa94e353d90c1e3"
-        },
-        {
-          "path": "models/HFFChar_Kogomi_v01/thumbnail.png",
-          "size": 95920,
-          "sha256": "f12ad39c921fc92a5790d693c253f6bf8f36c5f7739d753e189a5663afd06843"
-        }
-      ],
-      "author": "AMXCDA105"
-    },
-    {
       "id": "HFFChar_Lingmiao_v01",
       "title": "凌猫OC (Lingmiao)",
       "required": false,
@@ -556,30 +508,6 @@
         }
       ],
       "author": "もち山金魚（银河9612 转 PMX）"
-    },
-    {
-      "id": "HFFChar_Maomao_v01",
-      "title": "猫娘2 (Maomao)",
-      "required": false,
-      "installDir": "Human_Data/Workshop/Models/HFFChar_Maomao_v01",
-      "files": [
-        {
-          "path": "models/HFFChar_Maomao_v01/data",
-          "size": 46905861,
-          "sha256": "fb5937d1f80b5d781f38a9719b87df00efa818d410ec8b314d6f81739d3675a3"
-        },
-        {
-          "path": "models/HFFChar_Maomao_v01/metadata.json",
-          "size": 819,
-          "sha256": "9b9841784eaa386f31e10dad544c424ea1d344d48b8c9cf9284ddc07f61e02df"
-        },
-        {
-          "path": "models/HFFChar_Maomao_v01/thumbnail.png",
-          "size": 128263,
-          "sha256": "3828caeaea5f83f12af4fe9b3335480d8be39ef2f57a23b97ae5ae56ba67355c"
-        }
-      ],
-      "author": "壁咚1234"
     },
     {
       "id": "HFFChar_Mashu_v01",
