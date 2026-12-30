@@ -54,7 +54,7 @@ namespace HFFMomo.Updater
             bool headless = opts.ContainsKey("headless");
             logPath = Path.Combine(Path.Combine(gameDir, "HFFMomo"), Path.Combine("Runtime", "bootstrap.log"));
             try { Directory.CreateDirectory(Path.GetDirectoryName(logPath)); } catch { }
-            Log("updater start version=2.0.0 bootstrap=" + bootstrapVersion + " game=" + gameDir + " headless=" + headless + (baseOverride != null ? " base=" + baseOverride : ""));
+            Log("updater start version=2.0.1 bootstrap=" + bootstrapVersion + " game=" + gameDir + " headless=" + headless + (baseOverride != null ? " base=" + baseOverride : ""));
             UpdateStatus status = new UpdateStatus();
             int exitCode = 1;
             Thread worker = new Thread(delegate()
@@ -245,6 +245,17 @@ namespace HFFMomo.Updater
             string root = Path.Combine(Path.Combine(gameDir, "HFFMomo"), "Runtime");
             string versions = Path.Combine(root, "versions"); string statePath = Path.Combine(root, "state.json"); string downloads = Path.Combine(root, "downloads");
             Directory.CreateDirectory(root); Directory.CreateDirectory(versions); Directory.CreateDirectory(downloads);
+            // Do not race a second game instance on the shared temporary ZIP and state.
+            using (FileStream updateLock = new FileStream(Path.Combine(root, "update.lock"),
+                FileMode.OpenOrCreate, FileAccess.Write, FileShare.None))
+            {
+                return Install(root, versions, statePath, downloads, bootstrapVersion, baseOverride, status);
+            }
+        }
+
+        private static int Install(string root, string versions, string statePath, string downloads,
+            string bootstrapVersion, string baseOverride, UpdateStatus status)
+        {
             LocalState local = ReadState(statePath, root);
             if (local != null) Program.Log("local runtime: version=" + local.ActiveVersion + " sha=" + local.PackageSha256 + " dir=" + local.Dir);
             else Program.Log("local runtime: none");
@@ -443,7 +454,8 @@ namespace HFFMomo.Updater
         {
             string json = "{\n  \"activeVersion\": \"" + JsonLite.Escape(s.ActiveVersion) + "\",\n  \"packageSha256\": \"" + JsonLite.Escape(s.PackageSha256) + "\",\n  \"dir\": \"" + JsonLite.Escape(s.Dir) + "\",\n  \"updatedUtc\": \"" + DateTime.UtcNow.ToString("o") + "\"\n}\n";
             string tmp = path + ".tmp"; File.WriteAllText(tmp, json, new UTF8Encoding(false));
-            if (File.Exists(path)) File.Delete(path); File.Move(tmp, path);
+            if (File.Exists(path)) File.Replace(tmp, path, null);
+            else File.Move(tmp, path);
         }
 
         private static void PruneVersions(string versionsDir, string keep, string previous)

@@ -108,6 +108,15 @@ namespace HFFMomo.Extension
             }
         }
 
+        public static void Shutdown()
+        {
+            if (instance == null) return;
+            instance.enabled = false;
+            if (instance.sessionActive) instance.EndSession("shutdown");
+            UnityEngine.Object.Destroy(instance.gameObject);
+            instance = null;
+        }
+
         private void OnDestroy()
         {
             if (instance == this) instance = null;

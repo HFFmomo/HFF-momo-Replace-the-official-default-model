@@ -2,11 +2,11 @@
   "schema": 1,
   "id": "hffmomo",
   "name": "HFFMomo 模型与表情扩展",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minHost": 1,
   "entryAssembly": "HFFMomo.Extension.dll",
   "entryType": "HFFMomo.Bootstrap.HFFMomoBootstrap",
-  "packagePath": "extensions/hffmomo/packages/hffmomo-extension-2.0.0.zip",
-  "packageSize": 23909,
-  "packageSha256": "0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51"
+  "packagePath": "extensions/hffmomo/packages/hffmomo-extension-2.0.1.zip",
+  "packageSize": 523802,
+  "packageSha256": "0c21d73b2ec5dc8484a957d0bd31861501286d5950fc8f4374313e56bec399d4"
 }

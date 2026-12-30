@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using System.Text;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
 using System.Threading;
 
 namespace HFFMomo.Extension
@@ -15,6 +17,18 @@ namespace HFFMomo.Extension
     internal static class ExtensionModelInstaller
     {
         private static int started;
+        private static volatile bool stopping;
+        private static Thread worker;
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern SafeFileHandle CreateJobObject(IntPtr attributes, string name);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool AssignProcessToJobObject(SafeFileHandle job, IntPtr process);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool TerminateJobObject(SafeFileHandle job, uint exitCode);
+
         private static readonly object logLock = new object();
         private static readonly Queue<LogEntry> pendingLogs = new Queue<LogEntry>();
         private static Action<string> logInfo;
@@ -139,9 +153,9 @@ namespace HFFMomo.Extension
                     warn("[HFFMomo.ModelBootstrap] Windows PowerShell not found: " + powershell);
                     return;
                 }
-                string finalGameRoot = gameRoot; string finalScript = script;
+                string finalGameRoot = gameRoot;
                 info("[HFFMomo.ModelBootstrap] local staged models applied; starting background check/download (does not block game loading); new models activate on next launch");
-                Thread worker = new Thread(delegate() { RunOnWorker(finalGameRoot, finalScript); });
+                worker = new Thread(delegate() { RunOnWorker(powershell, finalGameRoot, script); });
                 worker.Name = "HFFMomo-ModelStaging";
                 worker.IsBackground = true;
                 worker.Priority = System.Threading.ThreadPriority.BelowNormal;
@@ -153,59 +167,82 @@ namespace HFFMomo.Extension
             }
         }
 
-        private static void RunOnWorker(string gameRoot, string script)
+        public static void Shutdown()
         {
+            stopping = true;
+            if (worker != null && worker.IsAlive && !worker.Join(750))
+                logWarn("[HFFMomo.ModelBootstrap] staging worker still stopping");
+            PumpLogs();
+        }
+
+        private static void RunOnWorker(string powershell, string gameRoot, string script)
+        {
+            const int timeoutMs = 600000;
+            const string prefix = "[HFFMomo.ModelBootstrap] ";
+            string staging = Path.Combine(gameRoot, "HFFMomo", "ModelStaging");
+            string log = Path.Combine(staging, "download.log");
             try
             {
-                string sysDir = Environment.GetFolderPath(Environment.SpecialFolder.System);
-                string powershell = Path.Combine(sysDir, Path.Combine("WindowsPowerShell", Path.Combine("v1.0", "powershell.exe")));
-                string stagingRoot = Path.Combine(Path.Combine(gameRoot, "HFFMomo"), "ModelStaging");
-                string arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"" + script + "\" -GameDir \"" + gameRoot + "\" -Models all -StageDir \"" + stagingRoot + "\"";
-                ProcessStartInfo psi = new ProcessStartInfo();
-                psi.FileName = powershell;
-                psi.Arguments = arguments;
+                if (stopping) return;
+                Directory.CreateDirectory(staging);
+                // Gate the script on stdin until PowerShell belongs to our Job. Its curl
+                // children inherit the Job, but never inherit Mono stdout/stderr pipes.
+                ProcessStartInfo psi = new ProcessStartInfo(powershell);
+                psi.Arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \""
+                    + "if ([Console]::ReadLine() -ne 'start') { exit 1 }; "
+                    + "& $env:HFFMOMO_SCRIPT -GameDir $env:HFFMOMO_ROOT -Models all "
+                    + "-StageDir $env:HFFMOMO_STAGE *> $env:HFFMOMO_LOG; exit $LASTEXITCODE\"";
                 psi.WorkingDirectory = gameRoot;
                 psi.UseShellExecute = false;
                 psi.CreateNoWindow = true;
-                psi.WindowStyle = ProcessWindowStyle.Hidden;
-                psi.RedirectStandardOutput = true;
-                psi.RedirectStandardError = true;
-                StringBuilder stdOut = new StringBuilder();
-                StringBuilder stdErr = new StringBuilder();
+                psi.RedirectStandardInput = true;
+                psi.EnvironmentVariables["HFFMOMO_SCRIPT"] = script;
+                psi.EnvironmentVariables["HFFMOMO_ROOT"] = gameRoot;
+                psi.EnvironmentVariables["HFFMOMO_STAGE"] = staging;
+                psi.EnvironmentVariables["HFFMOMO_LOG"] = log;
+
                 Stopwatch watch = Stopwatch.StartNew();
+                using (SafeFileHandle job = CreateJobObject(IntPtr.Zero, null))
                 using (Process process = new Process())
                 {
+                    if (job.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error());
                     process.StartInfo = psi;
-                    process.OutputDataReceived += delegate(object sender, DataReceivedEventArgs e)
-                    { if (e.Data != null) { lock (stdOut) { stdOut.AppendLine(e.Data); } } };
-                    process.ErrorDataReceived += delegate(object sender, DataReceivedEventArgs e)
-                    { if (e.Data != null) { lock (stdErr) { stdErr.AppendLine(e.Data); } } };
-                    if (!process.Start()) { EnqueueLog(true, "[HFFMomo.ModelBootstrap] could not start background PowerShell"); return; }
-                    process.BeginOutputReadLine();
-                    process.BeginErrorReadLine();
-                    const int timeoutMs = 600000;
-                    if (!process.WaitForExit(timeoutMs))
+                    if (stopping) return;
+                    if (!process.Start()) throw new InvalidOperationException("PowerShell did not start");
+                    if (!AssignProcessToJobObject(job, process.Handle))
                     {
-                        try { process.Kill(); } catch { }
-                        EnqueueLog(true, "[HFFMomo.ModelBootstrap] background bootstrap timed out after " + timeoutMs + " ms; killed");
-                        return;
+                        int error = Marshal.GetLastWin32Error();
+                        process.StandardInput.Close();
+                        throw new Win32Exception(error);
                     }
-                    process.WaitForExit();
-                    watch.Stop();
-                    string outText; lock (stdOut) { outText = stdOut.ToString(); }
-                    string errText; lock (stdErr) { errText = stdErr.ToString(); }
-                    string[] splitter = new string[] { "\r\n", "\n" };
-                    foreach (string line in outText.Split(splitter, StringSplitOptions.RemoveEmptyEntries))
-                    { string trimmed = line.TrimEnd(); if (trimmed.Length > 0) EnqueueLog(false, "[HFFMomo.ModelBootstrap] " + trimmed); }
-                    foreach (string line in errText.Split(splitter, StringSplitOptions.RemoveEmptyEntries))
-                    { string trimmed = line.TrimEnd(); if (trimmed.Length > 0) EnqueueLog(true, "[HFFMomo.ModelBootstrap.stderr] " + trimmed); }
-                    if (process.ExitCode == 0) EnqueueLog(false, "[HFFMomo.ModelBootstrap] background check finished ok exit=0 elapsedMs=" + watch.ElapsedMilliseconds + " (staged models, if any, activate next launch)");
-                    else EnqueueLog(true, "[HFFMomo.ModelBootstrap] background check finished with exit=" + process.ExitCode + " elapsedMs=" + watch.ElapsedMilliseconds);
+                    try
+                    {
+                        if (stopping) return;
+                        using (StreamWriter input = process.StandardInput) input.WriteLine("start");
+                        while (!process.WaitForExit(100))
+                        {
+                            if (stopping) return;
+                            if (watch.ElapsedMilliseconds >= timeoutMs)
+                            {
+                                EnqueueLog(true, prefix + "background bootstrap timed out after " + timeoutMs + " ms");
+                                return;
+                            }
+                        }
+                        int code = process.ExitCode;
+                        EnqueueLog(code != 0, prefix + "background check finished exit=" + code
+                            + " elapsedMs=" + watch.ElapsedMilliseconds + " log=" + log);
+                    }
+                    finally
+                    {
+                        // Also reap descendants left behind after an early PowerShell exit.
+                        if (!TerminateJobObject(job, 1))
+                            EnqueueLog(true, prefix + new Win32Exception(Marshal.GetLastWin32Error()).Message);
+                    }
                 }
             }
             catch (Exception ex)
             {
-                EnqueueLog(true, "[HFFMomo.ModelBootstrap] background exception: " + ex.Message);
+                EnqueueLog(true, prefix + "background exception: " + ex.Message);
             }
         }
     }

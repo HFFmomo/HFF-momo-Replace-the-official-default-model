@@ -7,12 +7,11 @@ using YxModDll.Extensions;
 
 namespace HFFMomo.Bootstrap
 {
-    // Fixed outer entry shipped to YxMod. It never changes after 2.0.0;
-    // all functional code lives in the versioned inner runtime loaded below.
     public sealed class HFFMomoBootstrap : IYxExtension
     {
-        public const string BootstrapVersion = "2.0.0";
-        private const int UpdaterTimeoutMs = 900000;
+        public const string BootstrapVersion = "2.0.1";
+        private static readonly Version BundledVersion = new Version(2, 0, 8);
+        private Process updater;
         private IYxExtension runtime;
         private Action<string> info;
         private Action<string> warn;
@@ -23,8 +22,8 @@ namespace HFFMomo.Bootstrap
             info = delegate(string m) { ctx.Info("[HFFMomo.Bootstrap] " + m); };
             warn = delegate(string m) { ctx.Warn("[HFFMomo.Bootstrap] " + m); };
             info("starting version=" + BootstrapVersion + " gameRoot=" + ctx.GameRoot + " dir=" + ctx.ExtensionDirectory);
-            RunUpdater(ctx);
             LoadAndStartRuntime(ctx);
+            RunUpdater(ctx);
         }
 
         private void RunUpdater(YxExtensionContext ctx)
@@ -32,32 +31,24 @@ namespace HFFMomo.Bootstrap
             string helper = Path.Combine(ctx.ExtensionDirectory, "HFFMomo.Updater.exe");
             if (!File.Exists(helper))
             {
-                warn("updater helper not found: " + helper + "; trying local runtime");
+                warn("updater helper not found: " + helper + "; keeping current runtime");
                 return;
             }
             try
             {
                 ProcessStartInfo psi = new ProcessStartInfo();
                 psi.FileName = helper;
-                psi.Arguments = "--game \"" + ctx.GameRoot.Replace("\"", "") + "\" --bootstrap-version " + BootstrapVersion;
+                psi.Arguments = "--headless --game \"" + ctx.GameRoot.Replace("\"", "") + "\" --bootstrap-version " + BootstrapVersion;
                 psi.UseShellExecute = false;
                 psi.CreateNoWindow = true;
                 psi.WorkingDirectory = ctx.GameRoot;
-                using (Process p = Process.Start(psi))
-                {
-                    if (p == null) { warn("updater helper failed to start; trying local runtime"); return; }
-                    if (!p.WaitForExit(UpdaterTimeoutMs))
-                    {
-                        warn("updater helper timed out after " + UpdaterTimeoutMs + " ms; killing it");
-                        try { p.Kill(); } catch { }
-                        return;
-                    }
-                    info("updater helper exited code=" + p.ExitCode + " (log: " + Path.Combine(ctx.GameRoot, "HFFMomo", "Runtime", "bootstrap.log") + ")");
-                }
+                // The current assembly stays loaded. The updater only stages the next start.
+                updater = Process.Start(psi);
+                if (updater == null) warn("updater helper failed to start");
             }
             catch (Exception ex)
             {
-                warn("updater helper launch failed: " + ex.Message + "; trying local runtime");
+                warn("updater helper launch failed: " + ex.Message + "; keeping current runtime");
             }
         }
 
@@ -77,12 +68,23 @@ namespace HFFMomo.Bootstrap
                 }
                 catch (Exception ex) { warn("cannot read runtime state: " + ex.Message); }
             }
-            if (string.IsNullOrEmpty(activeVersion) || string.IsNullOrEmpty(relDir))
-                throw new InvalidOperationException("No active HFFMomo runtime is installed (HFFMomo/Runtime/state.json missing or invalid). See HFFMomo/Runtime/bootstrap.log");
-            string rootFull = Path.GetFullPath(runtimeRoot) + Path.DirectorySeparatorChar;
-            string runtimeDir = Path.GetFullPath(Path.Combine(runtimeRoot, relDir));
-            if (!runtimeDir.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Invalid runtime directory in state.json: " + relDir);
+            string runtimeDir = null;
+            Version installed;
+            if (!string.IsNullOrEmpty(relDir) && Version.TryParse(activeVersion, out installed)
+                && installed >= BundledVersion)
+            {
+                string rootFull = Path.GetFullPath(runtimeRoot) + Path.DirectorySeparatorChar;
+                string candidate = Path.GetFullPath(Path.Combine(runtimeRoot, relDir));
+                if (candidate.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase)
+                    && File.Exists(Path.Combine(candidate, "HFFMomo.Runtime.dll")))
+                    runtimeDir = candidate;
+            }
+            if (runtimeDir == null)
+            {
+                runtimeDir = Path.Combine(ctx.ExtensionDirectory, "runtime");
+                activeVersion = BundledVersion.ToString();
+                packageSha = "bundled";
+            }
             string entryAssembly = "HFFMomo.Runtime.dll";
             string entryType = "HFFMomo.Extension.HFFMomoExtension";
             string runtimeInfoPath = Path.Combine(runtimeDir, "runtime.json");
@@ -130,7 +132,16 @@ namespace HFFMomo.Bootstrap
                 }
             }
             catch (Exception ex) { if (warn != null) warn("runtime shutdown failed: " + ex.Message); }
-            finally { runtime = null; }
+            finally
+            {
+                runtime = null;
+                if (updater != null)
+                {
+                    try { if (!updater.HasExited) updater.Kill(); }
+                    catch (InvalidOperationException) { } // It exited between the check and Kill.
+                    finally { updater.Dispose(); updater = null; }
+                }
+            }
         }
 
         private static string ExtractJsonString(string text, string key)

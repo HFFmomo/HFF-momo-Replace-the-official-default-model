@@ -1,27 +1,14 @@
-HFFMomo Runtime 2.0.7 (inner runtime for the fixed 2.0.0 bootstrap)
-==========================================================================
-This directory is an immutable runtime version installed by HFFMomo.Updater.exe
-under <game>/HFFMomo/Runtime/versions/<version>_<sha8>/.
-It is loaded directly by the fixed bootstrap extension after the pre-launch
-update check; the outer bootstrap package never needs to be replaced again.
+HFFMomo Runtime 2.0.8
+=====================
+Supports the original 2.0.0 bootstrap and the asynchronous 2.0.1 bootstrap.
+The latter includes this runtime for offline use and stages future updates
+in HFFMomo/Runtime/versions/ for the next launch.
 
-Startup flow
- * Every game start YxMod calls the fixed HFFMomo bootstrap (v2.0.0).
- * The bootstrap runs HFFMomo.Updater.exe synchronously. The updater checks
-   Gitee -> GitHub raw -> jsDelivr for extensions/hffmomo/runtime/manifest.json,
-   selects the highest valid version, shows a progress window if an update is
-   needed, verifies package size and SHA-256, extracts safely, and atomically
-   switches HFFMomo/Runtime/state.json. If the network fails, the active local
-   runtime is kept and the game still starts.
- * The bootstrap then loads this runtime DLL and initializes it with the
-   runtime version and this version directory as ExtensionDirectory.
- * The runtime applies the HFFMomo patches, starts expression/gesture sync,
-   and runs the local half of model staging synchronously (very fast disk
-   move only), then launches Deploy-HFFMomoModels.ps1 -Models all -StageDir
-   "<game>/HFFMomo/ModelStaging" on a BelowNormal background thread. Catalog
-   requests, SHA-256 checks and downloads stage complete model packages for
-   the NEXT launch; the Unity main thread never waits for PowerShell or the
-   network and live Models/<id>/data is never overwritten while in use.
+Version 2.0.8
+ * Stop expression sync and cancel model staging on shutdown. The staging
+   worker owns the PowerShell and curl process tree in a Windows Job.
+ * Model checks and downloads write to HFFMomo/ModelStaging/download.log.
+   Complete, verified models are applied on the next launch.
 
 Version 2.0.7
  * Paint-freeze protection for HFFMomo custom models (PaintSafety.cs, new Harmony guards).

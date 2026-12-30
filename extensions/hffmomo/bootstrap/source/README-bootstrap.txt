@@ -1,16 +1,7 @@
-HFFMomo Fixed Bootstrap 2.0.0
-==============================
-This is the fixed outer extension loaded by the YxMod x64 extension host.
-It intentionally contains no gameplay logic and does not need to be updated.
-
-On every start it launches HFFMomo.Updater.exe, which checks the HFFMomo
-repository (Gitee first, then GitHub raw / jsDelivr) for a newer inner runtime,
-shows a progress window if needed, verifies and installs it under
-<game>/HFFMomo/Runtime/versions/, and switches HFFMomo/Runtime/state.json.
-The bootstrap then loads HFFMomo.Runtime.dll from the active runtime directory
-and forwards Initialize/Shutdown to it. If the network is unavailable, the
-locally active runtime is used. The game does not need to be restarted after
-an update.
-
-Included: HFFMomo.Extension.dll (bootstrap), HFFMomo.Updater.exe,
-Deploy-HFFMomoModels.ps1 (fallback) and this README.
+HFFMomo Bootstrap 2.0.1
+=======================
+The YxMod x64 host loads HFFMomo.Extension.dll. The bootstrap selects the
+installed runtime if it is 2.0.8 or newer, otherwise it uses the bundled
+runtime/ directory. HFFMomo.Updater.exe checks for newer packages in the
+background. The next launch uses the staged version. Check
+<game>/HFFMomo/Runtime/bootstrap.log for details.

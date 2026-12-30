@@ -13,7 +13,6 @@ namespace HFFMomo.Extension
         private YxExtensionContext context;
         private Harmony harmony;
         private GameObject hostObject;
-        private bool initialized;
 
         public void Initialize(YxExtensionContext ctx)
         {
@@ -44,12 +43,13 @@ namespace HFFMomo.Extension
                 guide.Initialize();
             }
             catch (Exception ex) { Warn("Player guide hint startup failed: " + ex.Message); }
-            initialized = true;
             Info("HFFMomo extension ready (models, hair/tail physics, gestures, network sync).");
         }
 
         public void Shutdown()
         {
+            ExtensionModelInstaller.Shutdown();
+            ExpressionSync.Shutdown();
             try
             {
                 if (hostObject != null) UnityEngine.Object.Destroy(hostObject);
@@ -57,7 +57,6 @@ namespace HFFMomo.Extension
                 Info("HFFMomo extension shutdown.");
             }
             catch { }
-            initialized = false;
         }
 
         private void Info(string message)

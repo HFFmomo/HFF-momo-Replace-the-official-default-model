@@ -78,9 +78,9 @@
 
 ## 工作原理
 
-1. 玩家的官方 x64 YxMod 启动时读取本仓库 `extensions/hffmomo/manifest.json`，把 **固定外层引导器（bootstrap 2.0.0）** 安装到 `<游戏>\HFFMomo\Extensions\hffmomo\versions\<版本>_<sha8>\`。从旧 1.0.5 升级需要最后一次退出重进。
-2. 之后每次启动，外层引导器都会同步运行 `HFFMomo.Updater.exe` 检查 `extensions/hffmomo/runtime/manifest.json`（**内层可更新运行时**）：有新版本就弹窗下载、校验 SHA-256、解压到 `<游戏>\HFFMomo\Runtime\versions\<版本>_<sha8>\`，完成后**直接在本局加载新 runtime**，无需退出重进；无更新时不闪窗。
-3. runtime 启动时读取 `models/hffmomo_models.json`，用 `Deploy-HFFMomoModels.ps1` 把模型下载到 `<游戏>\Human_Data\Workshop\Models\<id>\`；逐文件校验 **大小 + SHA-256**，已一致则跳过。
+1. x64 YxMod 根据 `extensions/hffmomo/manifest.json` 安装外层引导器 2.0.1。已装旧版的玩家在后台下载完成后重启游戏即可切换。
+2. 启动时优先加载已安装的 2.0.8 或更高版本，首次安装和旧版本使用随包运行时。HFFMomo.Updater.exe 在后台检查更新，校验完成后下次启动生效。
+3. 运行时先应用上次校验完成的模型，再后台下载至 HFFMomo/ModelStaging。退出或超时时停止整个下载进程树，详情见该目录的 download.log。
 4. 下载镜像顺序：**Gitee 优先 → GitHub raw → fastly/cdn jsDelivr**；Gitee 同步延迟或哈希不符时自动回退，`[Mirror]` 日志可查。
 5. 联机时双方都需要安装扩展且本地有对应模型；表情数据走 Steam P2P 私有频道 3 的小包同步。
 
@@ -94,11 +94,11 @@
 
 ```text
 extensions/hffmomo/
-  manifest.json                        # 外层引导器清单（固定 2.0.0）
-  packages/hffmomo-extension-2.0.0.zip # 固定外层包（bootstrap + 启动更新器 + 模型脚本；1.0.x 旧包保留）
+  manifest.json                        # 外层引导器清单
+  packages/hffmomo-extension-2.0.1.zip # 引导器、后台更新器与随包运行时
   bootstrap/source/                    # 固定外层源码（bootstrap / updater / zip）
-  runtime/manifest.json                # 可更新内层运行时清单（当前 2.0.7，已推送、未实机）
-  runtime/packages/hffmomo-runtime-2.0.7.zip # 内层运行时包（DLL + 依赖 + 模型脚本；2.0.0–2.0.6 旧包保留）
+  runtime/manifest.json                # 内层运行时清单
+  runtime/packages/hffmomo-runtime-2.0.8.zip # 运行时、依赖与模型脚本
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
   hffmomo_models.json                  # 模型清单（schema 1，revision 36）
@@ -133,8 +133,8 @@ models/
 
 | 项 | 值 |
 |---|---|
-| 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
-| 内层 runtime（可更新） | **当前 `2.0.7`（已推送 commit `6f2f1a7`，未实机）**，`hffmomo-runtime-2.0.7.zip` 506,624 B，SHA-256 `a41ebe4965d2d8cedb42bb48dc589aca284a78276c5b81cdab6a49f1214201e7`（新增涂色卡死防护）；上一版 `2.0.6`（已实机验证），`hffmomo-runtime-2.0.6.zip` 503,659 B，SHA-256 `b026afbdb5b761b14384f1d27c09b886dee18db2c7b1c14495dcb2e5ddbf8316`；`2.0.5` 包 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c` |
+| 外层引导器 | `hffmomo-extension-2.0.1.zip`，523,802 B，SHA-256 `0c21d73b2ec5dc8484a957d0bd31861501286d5950fc8f4374313e56bec399d4` |
+| 内层 runtime | `hffmomo-runtime-2.0.8.zip`，504,788 B，SHA-256 `8d5feef7844277e4a013a3a0787acf56cd674fa38b25909d602d44427e9b17ff` |
 | 模型清单 | revision 36（娅娅 `data` 恢复为 Standard 着色器版（62,205,613 B）并同步清单 SHA-256；维护者已复核清单 size / SHA-256 与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
@@ -170,7 +170,7 @@ models/
 ## 更新规则（维护者）
 
 - **常规功能/性能更新只发内层 runtime**：改 `extensions/hffmomo/source/`，升 runtime 版本，新增 `runtime/packages/hffmomo-runtime-<新版本>.zip` 并更新 `runtime/manifest.json`；不覆盖旧版本 zip，**不要再改外层 `manifest.json`**（否则又会变成下次启动生效）。
-- **外层引导器 2.0.0 固定**：只承担启动时检查并加载新 runtime；仅破坏性更新机制变更时才考虑新外层版本。改完跑 `verify_repo.py`。
+- **外层引导器 2.0.1** 随包提供 2.0.8 运行时。仅在更新机制变更时升级外层。
 - **模型**：覆盖对应 `models/<id>/` 文件后，更新 `hffmomo_models.json` 中 `files[].size` 与 `sha256`，并递增 `revision`。`installDir` 固定 `Human_Data/Workshop/Models/<id>`。
 - **禁止热覆盖运行中的模型 data**：先退出游戏，等下次启动自动更新，否则会 `archive:/CAB-... is corrupted!`。
 - **模型规范**：头部（不含帽子/头饰）整体等比放大到官方头顶高约 1.555 m 或略高，不拉长；手臂长度接近官方 0.728 m（可略短）；材质使用不透明 Geometry、ZWrite On、Blend Off，闭合部件 Cull Back，参考 Kipfel 亮度参数。
