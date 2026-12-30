@@ -135,7 +135,7 @@ models/
 |---|---|
 | 外层引导器（固定） | `2.0.0`，`hffmomo-extension-2.0.0.zip` 23,909 B，SHA-256 `0ab0e803eba30625e995aab530f0f7a4b890eea750628351419d0a880df77a51` |
 | 内层 runtime（可更新） | **当前 `2.0.7`（已推送 commit `6f2f1a7`，未实机）**，`hffmomo-runtime-2.0.7.zip` 506,624 B，SHA-256 `a41ebe4965d2d8cedb42bb48dc589aca284a78276c5b81cdab6a49f1214201e7`（新增涂色卡死防护）；上一版 `2.0.6`（已实机验证），`hffmomo-runtime-2.0.6.zip` 503,659 B，SHA-256 `b026afbdb5b761b14384f1d27c09b886dee18db2c7b1c14495dcb2e5ddbf8316`；`2.0.5` 包 503,042 B，SHA-256 `30a73d9c46d1aa4cfbcf4de5e37c913f03f4d106dcf34b5fb65f3c5a2e63037c` |
-| 模型清单 | revision 34（撤下 3 个模型后，本批新增模型剩余 9 个；维护者已复核清单 size / SHA-256 与文件一致） |
+| 模型清单 | revision 35（娅娅 `data` 回退至 12-25 原始 Geometry shader 版并同步清单 SHA-256；维护者已复核清单 size / SHA-256 与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -177,6 +177,8 @@ models/
 - **头发物理**：独立分件的驱动与模型一起交付；先离线渲染/构建验证，再实机冷启动看 `worker=True` 与异常日志。
 
 ## 历史版本说明
+
+- 2026-12-30：**娅娅（本地导入）回退至 12-25 原始 `data` 版本并更新清单 SHA-256**（`HFFChar_Yaya_v01`，optional）。按用户指示，用本地发布包 `HFFChar_Yaya_v01_HFFmomo_pkg.zip` 内的 `data` 覆盖仓库 `models/HFFChar_Yaya_v01/data`（回退提交 `28f5ff6` 对该模型的 Standard shader 替换），`metadata.json` 与 `thumbnail.png` 不变（哈希本就一致）。模型清单 revision 34 → 35；扩展 runtime 未改动。`data` 23,269,485 B（22.19 MB，原 Standard shader 版为 62,205,613 B），SHA-256 由 `611d22eb73aca8ccfbd4159a2c3f744c2b8e81a80f7296b08c7ea0cda43f5103` 改回 `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c`（与 README 模型哈希表原记录一致）。**已验证**：仓库全部 25 个模型的 `files[].size` 与 `sha256` 与仓库文件逐项一致。
 
 - 2026-12-30：**撤下模型 Chiyu、Kogomi、猫娘2 Maomao**（`HFFChar_Chiyu_v01`、`HFFChar_Kogomi_v01`、`HFFChar_Maomao_v01`）：应维护者要求从仓库当前版本与清单中移除。已删除上述 3 个模型目录及各自的 `docs/Chiyu_credits.txt`、`docs/Kogomi_credits.txt`、`docs/Maomao_credits.txt`，并同步清理 README / NOTICE 表格与署名条目；模型清单 `hffmomo_models.json` 移除这 3 个条目，`revision` 33 → 34（其余 25 个模型不受影响，在线更新将不再分发这 3 个模型）。
 
