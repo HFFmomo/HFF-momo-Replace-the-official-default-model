@@ -9,7 +9,7 @@
 - ✅ **允许**：任何人查看、学习、下载、修改源码，用于非商业目的；
 - ❌ **禁止**：任何形式的商业使用、出售、私下/公开转售、付费下载、付费安装、付费整合包或其他变相售卖；
 - ✍️ **二次修改请署名**：分发修改版必须保留原作者与原项目链接，明确标注修改者、修改内容和日期，说明非官方版本，并继续采用同一许可证；
-- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯、咕嘎香企鹅、Q版灰太狼、Doro、原神·可莉（本地导入）、莱亚Q（本地导入）、原神·派蒙（本地导入）、原神·纳西妲（本地导入）、桑多涅猫猫（修改版），以及新增：Anomea、フレア (Flare)、Hikarun、凌猫OC (Lingmiao)、まめひなた (豆日向)、ましゅ (Mashu)、Nemesis、Nochica、Sucre）版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
+- 第三方模型资产（Kipfel、Q版gimine、奶龙、Q版菲比、蓝色大肥鱼、大鲸鱼·低模全身版、娅娅、糯糯、咕嘎香企鹅、Q版灰太狼、Doro、原神·可莉（本地导入）、莱亚Q（本地导入）、原神·派蒙（本地导入）、原神·纳西妲（本地导入）、桑多涅猫猫（修改版），以及新增：Anomea、フレア (Flare)、Hikarun、凌猫OC (Lingmiao)、まめひなた (豆日向)、ましゅ (Mashu)、Nemesis、Nochica、Sucre、佐助·经典灰白装（本地导入）、佐助·黑衣（本地导入））版权归各原作者，**不适用本代码许可证**；第三方依赖按其原许可证。详见 [`NOTICE.md`](./NOTICE.md)。
 
 原项目作者与贡献者：**HFFmomo 及贡献者**，名单见 [Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)。
 
@@ -44,6 +44,8 @@
 | **Nemesis** | `HFFChar_Nemesis_v01` | **Komainu Street（こまいぬ通り）**（原模型制作，Booth [5986971](https://komainu-street.booth.pm/items/5986971)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 54,883 顶点 / 80,410 三角 / 14 个材质子网格 / 177 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
 | **Nochica** | `HFFChar_Nochica_v01` | **Sisters!（Hamuketsu / はむけつ）**（原模型制作，Booth [7363489](https://sisters.booth.pm/items/7363489)，X [@hamuketsu_vrc](https://x.com/hamuketsu_vrc)）；PMX 转换：**银河9612**；转换适配：HFFMomo 及贡献者 | 41,842 顶点 / 67,094 三角 / 14 个材质子网格 / 139 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），16-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
 | **Sucre** | `HFFChar_Sucre_v01` | **AMXCDA105**（模型配布提供，源包未附独立署名规则文件）；转换适配：HFFMomo 及贡献者 | 76,408 顶点 / 124,516 三角 / 25 个材质子网格 / 283 骨骼映射 `JinmeiBody` HFF 驱动；5 张内嵌贴图（1024x1024 RGBA32）；内置 `Standard` 着色器（`_MainTex`/`_Color`），32-bit 索引；10 表情 + 自动眨眼；装饰骨骼刚性跟随；授权与署名说明见下方说明块及借物表 |
+| **佐助·经典灰白装（本地导入）** | `HFFChar_Sasuke_v01` | **岸本齐史 / 集英社**（角色原作《火影忍者》）；**Namco Bandai**（游戏模型版权）；**NaraShadows**（骨骼绑定 / 物理模型 / 拆模，PMX 署名）；**RosalinaFuji**（表情模型，PMX 署名）；**土影最强**（压缩包配布）；转换适配：HFFMomo 及贡献者 | 68,838 顶点 / 19,039 三角 / 21 个不透明材质子网格（16-bit 索引）/ 324 骨骼映射 HFF 16 段布娃娃驱动（FK 重定向 + 被动骨跟随）；总高 1.52 m（T-pose 预烘焙）；4 张内嵌 RGBA32 贴图（脸部纯净贴图 + 完整 mipmap）；内置 8 形态键（Blink/Smile/Happy/Surprised/Angry/Sad/Wry/Dizzy），支持自动眨眼与 Alt+滚轮切换（无 Star/Playful 键）；已做肩口/敞领髋-腰-胸权重平滑桥接与手腕刚性随前臂修复（消除跑动断臂与肩口撕裂）；装饰骨刚性跟随；授权与署名见下方说明块及借物表 |
+| **佐助·黑衣（本地导入）** | `HFFChar_Sasuke_Black_v01` | **岸本齐史 / 集英社**（角色原作《火影忍者》）；**Namco Bandai**（游戏模型版权）；**NaraShadows**（骨骼绑定 / 物理模型）、**AsideOfChidori / MVegeta**（拆模署名，PMX 原文）；**RosalinaFuji**（表情模型）；**土影最强**（压缩包配布）；转换适配：HFFMomo 及贡献者 | 278,903 顶点 / 18,375 三角 / 21 个不透明材质子网格（16-bit 索引）/ 323 骨骼映射 HFF 16 段布娃娃驱动（FK 重定向 + 被动骨跟随）；总高 1.52 m（T-pose 预烘焙）；4 张内嵌 RGBA32 贴图（脸部纯净贴图 + 完整 mipmap）；内置 8 形态键（同经典款）；同步关闭手腕 useHandFrames 扭转并做肩/髋部平滑权重保护；装饰骨刚性跟随；授权与署名见下方说明块及借物表 |
 
 > **Anomea**：源文件 「Anomea-PMX格式」压缩包（含全部形态键版与素体版 PMX）；作者署名 なるかでぃあ県（原模型建模，Booth 5020157）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）。原模型为 Booth 商品（なるかでぃあ県，[Booth 5020157](https://booth.pm/ja/items/5020157)），本条目使用银河9612 的 PMX 转换配布包进行 HFF 转换；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖，如引发侵权争议将停配布。仅限个人非商业娱乐使用，禁止商用，如原作者或权利人有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），借物表见 [`docs/Anomea_credits.txt`](./docs/Anomea_credits.txt)。
 >
@@ -75,6 +77,8 @@
 > **原神·派蒙（本地导入）**：源模型《派蒙》（派蒙.pmx，上传包《派蒙_by_原神》）模型编辑 **神帝宇**，模型版权 **miHoYo**（原神）。源包《使用规则.txt》与 PMX 注释写明：允许改造、优化骨骼和刚体、重制 UV；**请勿二次配布、请勿用于商业用途**；请勿用于 18 禁、极端宗教宣传、血腥恐怖猎奇、人身攻击等作品；他人使用本模型造成的不良后果不由模型改造者与 miHoYo 承担（原文见 [`docs/Paimon_source_license.txt`](./docs/Paimon_source_license.txt)）。本条目仅做了面向 Human Fall Flat 的格式转换与驱动适配，**必须在取得模型编辑者与权利人明确许可后才可公开分发**；如原作者对配布有异议可联系维护者下架。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Paimon_credits.txt`](./docs/Paimon_credits.txt)。
 > **桑多涅猫猫（修改版）**：源模型《桑多涅猫猫》V24 · FBX 低模版由 **突破次元的震震**（模之屋）制作，角色与设计来源为 **miHoYo**《原神》桑多涅（「木偶」，非官方同人模型）。源《配布规则 V1.0》明确允许非商业修改与转换版的免费二次配布，但须保留完整规则、原作者署名、原始配布页面信息与借物表，并标注「修改版」及改动说明，禁止商业用途。本条目为 HFFMomo 转换适配修改版（手臂较标准 0.728 m 臂展缩短三分之一，肩→腕约 0.485 m），非官方作品；作者模型展示页 <https://www.bilibili.com/video/BV1tAmUzHEsY/>（随包未附模之屋精确首发页 URL，已在借物表注明）。完整规则与借物表见 [`docs/SandroneCat_source_license.txt`](./docs/SandroneCat_source_license.txt) 与 [`docs/SandroneCat_credits.txt`](./docs/SandroneCat_credits.txt)。
 > **原神·纳西妲（本地导入）**：源模型《纳西妲》（纳西妲.pmx）的角色与模型版权属 **miHoYo**（原神）；源包未附带作者信息与授权条款（模型编辑作者未标注）。本条目为依据用户提供的源文件与上传指示进行的面向 Human Fall Flat 的本地格式转换与驱动适配，非官方作品，保留并注明模型与角色版权归属；**如原作者（模型编辑者）对配布有异议，可联系维护者下架或调整署名**。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)），署名与说明见 [`docs/Naxidan_credits.txt`](./docs/Naxidan_credits.txt)。
+> **佐助·经典灰白装（本地导入）**：源模型 `Sasuke.pmx`（包内路径 `Sasuke\Sasuke\Sasuke.pmx`，配布压缩包 `Sasuke_by_土影最强_a869f28007c06fa4ace5fffc3d94ee4a.rar`）角色原作 **岸本齐史 / 集英社《火影忍者》**，游戏模型版权 **Namco Bandai**；PMX 内嵌借物表署名：骨骼绑定与物理模型 **NaraShadows**、表情模型 **RosalinaFuji**、游戏模型提取 NaraShadows / Namco Bandai；压缩包配布 **土影最强**。源包未附独立 Readme / 授权条款，本条目为依据用户上传指示进行的 HFF 格式转换与驱动适配，非官方作品；仅限个人非商业娱乐，禁止商用/转售，**如原作者或权利人对配布有异议可联系维护者下架或调整署名**。完整 PMX 注释原文、转换与断臂修复记录见 [`docs/Sasuke_credits.txt`](./docs/Sasuke_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
+> **佐助·黑衣（本地导入）**：源模型 `Sasuke (Black Robe)/Sasuke.pmx`（同一配布压缩包 `Sasuke_by_土影最强_a869f28007c06fa4ace5fffc3d94ee4a.rar`）角色原作 **岸本齐史 / 集英社《火影忍者》**，游戏模型版权 **Namco Bandai**；PMX 内嵌借物表署名：骨骼绑定与物理模型 **NaraShadows**、表情模型 **RosalinaFuji**，拆模署名 **AsideOfChidori, MVegeta** / NaraShadows / Namco Bandai；压缩包配布 **土影最强**。源包未附独立授权文本，权利归属与下架声明同经典款（仅限个人非商业娱乐，禁止商用/转售）。完整借物表与转换记录见 [`docs/SasukeBlack_credits.txt`](./docs/SasukeBlack_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
 
 ## 工作原理
 
@@ -86,8 +90,8 @@
 
 ## 游戏内使用
 
-- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入） / 咕嘎香企鹅（本地导入） / Q版灰太狼（本地导入） / Doro（本地导入） / 原神·可莉（本地导入） / 莱亚Q（本地导入） / 原神·派蒙（本地导入） / 原神·纳西妲（本地导入） / 桑多涅猫猫（修改版） / Anomea / フレア (Flare) / Hikarun / 凌猫OC (Lingmiao) / まめひなた (豆日向) / ましゅ (Mashu) / Nemesis / Nochica / Sucre）→ 应用。
-- Kipfel / Q版gimine：按住 **Alt + 鼠标滚轮** 切换表情。Q版菲比无表情驱动。
+- 编辑角色 → 模型 → 选择模型名（Kipfel · 全身初版 / Q版gimine / 奶龙 · 全身模型 / Q版菲比 / 蓝色大肥鱼·中转站上班版 / 大鲸鱼 · 低模全身版（规格整改 v01） / 娅娅（本地导入） / 糯糯（本地导入） / 咕嘎香企鹅（本地导入） / Q版灰太狼（本地导入） / Doro（本地导入） / 原神·可莉（本地导入） / 莱亚Q（本地导入） / 原神·派蒙（本地导入） / 原神·纳西妲（本地导入） / 桑多涅猫猫（修改版） / Anomea / フレア (Flare) / Hikarun / 凌猫OC (Lingmiao) / まめひなた (豆日向) / ましゅ (Mashu) / Nemesis / Nochica / Sucre / 佐助 (Sasuke 经典灰白装) / 佐助 (Sasuke 黑衣 Black Robe)）→ 应用。
+- Kipfel / Q版gimine：按住 **Alt + 鼠标滚轮** 切换表情。佐助经典灰白装 / 佐助黑衣：同样支持 Alt+滚轮切换与自动眨眼（内置 Blink/Smile/Happy/Surprised/Angry/Sad/Wry/Dizzy 共 8 个形态键，源模型无 Star / Playful 键）。Q版菲比无表情驱动。
 - 请勿在涂装界面保存这些模型。
 
 ## 仓库结构
@@ -101,7 +105,7 @@ extensions/hffmomo/
   runtime/packages/hffmomo-runtime-2.0.8.zip # 运行时、依赖与模型脚本
   source/                              # 内层运行时 C# 源码 + README-runtime.txt
 models/
-  hffmomo_models.json                  # 模型清单（schema 1，revision 36）
+  hffmomo_models.json                  # 模型清单（schema 1，revision 37）
   HFFChar_Kipfel_v01/                  # data / metadata.json / thumbnail.png
   HFFChar_Jinmei_v01/                  # 同上（游戏内标题 Q版gimine）
   HFFChar_Nailong_v01/                 # 同上
@@ -127,6 +131,8 @@ models/
   HFFChar_Nemesis_v01/  # 同上（游戏内标题 Nemesis）
   HFFChar_Nochica_v01/  # 同上（游戏内标题 Nochica）
   HFFChar_Sucre_v01/  # 同上（游戏内标题 Sucre）
+  HFFChar_Sasuke_v01/  # 同上（游戏内标题 佐助 (Sasuke 经典灰白装)）
+  HFFChar_Sasuke_Black_v01/  # 同上（游戏内标题 佐助 (Sasuke 黑衣 Black Robe)）
 ```
 
 ## 当前版本
@@ -135,7 +141,7 @@ models/
 |---|---|
 | 外层引导器 | `hffmomo-extension-2.0.1.zip`，523,802 B，SHA-256 `0c21d73b2ec5dc8484a957d0bd31861501286d5950fc8f4374313e56bec399d4` |
 | 内层 runtime | `hffmomo-runtime-2.0.8.zip`，504,788 B，SHA-256 `8d5feef7844277e4a013a3a0787acf56cd674fa38b25909d602d44427e9b17ff` |
-| 模型清单 | revision 36（娅娅 `data` 恢复为 Standard 着色器版（62,205,613 B）并同步清单 SHA-256；维护者已复核清单 size / SHA-256 与文件一致） |
+| 模型清单 | revision 37（新增佐助·经典灰白装与佐助·黑衣两款 optional 模型，补全 PMX 借物表原作者署名与断臂/手腕修复；维护者已复核清单 size / SHA-256 与文件一致） |
 
 | 模型 | data 大小（MB） | data SHA-256 |
 |---|---:|---|
@@ -164,6 +170,8 @@ models/
 | Nemesis | 24.71 MB | `c3ba4343ec7a83bb5cceeb17e50b8bf11a6f1de58b1e9f2baf2d68b508d7c013` |
 | Nochica | 23.78 MB | `6af72710acee49b9a8928b17c763bb4a453e2f58e7809488e1c6edc5ff269971` |
 | Sucre | 27.78 MB | `d8cea644bb117fbfdd5f449241b0f26c658dd98b92637bf592e5c52a59d33302` |
+| 佐助·经典灰白装 | 9.22 MB | `041ae2e4b2755a8125f3384a2cbbe0081845400c2a5d788307bcf06bf6ad725e` |
+| 佐助·黑衣 | 22.03 MB | `7017377e76cbe1b9301b477e11122ca9bf85bd018cdcc5858c63b57fbcf501cd` |
 
 > 模型大小按 `1 MB = 1024 × 1024 字节` 换算，保留两位小数；清单中的原始字节数不变。
 
@@ -177,6 +185,8 @@ models/
 - **头发物理**：独立分件的驱动与模型一起交付；先离线渲染/构建验证，再实机冷启动看 `worker=True` 与异常日志。
 
 ## 历史版本说明
+
+- 2026-12-31：**新增模型 佐助·经典灰白装（本地导入）与 佐助·黑衣（本地导入）**（角色原作 **岸本齐史 / 集英社《火影忍者》**；游戏模型版权 **Namco Bandai**；PMX 借物表署名：骨骼绑定/物理 **NaraShadows**、表情 **RosalinaFuji**，黑衣拆模署名 **AsideOfChidori / MVegeta**；压缩包配布 **土影最强**（`Sasuke_by_土影最强_a869f28007c06fa4ace5fffc3d94ee4a.rar`）；转换适配：**HFFMomo 及贡献者**，基于 HFFMomo 扩展，原项目作者 HFFmomo 及贡献者：<https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors>；`HFFChar_Sasuke_v01` 与 `HFFChar_Sasuke_Black_v01`，均 optional、`required=false`）。模型清单 revision 36 → 37；扩展 runtime 未改动。经典款 data 9,667,437 B（9.22 MB），SHA-256 `041ae2e4b2755a8125f3384a2cbbe0081845400c2a5d788307bcf06bf6ad725e`，`metadata.hash` `97519753146538500`；黑衣款 data 23,103,581 B（22.03 MB），SHA-256 `7017377e76cbe1b9301b477e11122ca9bf85bd018cdcc5858c63b57fbcf501cd`，`metadata.hash` `4170838439705909104`。两款源 PMX 内嵌 `comment_en` 借物表原文与逐字署名已完整收录于 `docs/Sasuke_credits.txt` 与 `docs/SasukeBlack_credits.txt`，并同步写入 `metadata.json` 的 `author`/`description`、README、NOTICE 与清单 `author` 字段；源包（含内层嵌套 rar）经核查无独立 Readme / 授权文件，已注明权利归属、非商业使用与异议下架规则。经典款收录的是已完成跑动断臂修复并经游戏内实机连拍验证的版本（肩口 `センター`(d00) 与胸骨 `上半身2`(d02) 权重平滑桥接 + 关闭 `useHandFrames` 腕部扭转；离线肩部 >5cm 撕裂边 206→4）；黑衣款同步应用手腕关闭扭转与平滑权重保护。Prefab 根对象名与 `metadata.json` 的 `model` 字段均已核对一致（`HFFChar_Sasuke` / `HFFChar_Sasuke_Black`），缩略图 512×512。
 
 - 2026-12-30：**娅娅（本地导入）恢复 Standard 着色器版 `data` 并更新清单 SHA-256**（`HFFChar_Yaya_v01`，optional）。按用户指示，将 Standard 着色器 + 原生脸部贴图版 `data`（即 09:10 回退前本地版本，贴图 `ShenTi` / `yaya_TT` 与原版逐像素一致，4 个材质均为 `Standard` 且 `_MainTex`/`_BaseTex` 已绑定）覆盖仓库 `models/HFFChar_Yaya_v01/data` 及本地 Workshop `data`；`metadata.json` 与 `thumbnail.png` 不变。模型清单 `hffmomo_models.json` `revision` 35 → 36；该 SHA-256 与 Gitee 镜像 revision 34 的娅娅 `data` 条目一致，可避免镜像版本差导致的误重下。`data` 62,205,613 B（59.32 MB），SHA-256 由 `dc515c6fbcdfb9185473fc70aa9c53ff51e9cca1d0da0d6fdd3b0359f0c8d81c` 更新为 `611d22eb73aca8ccfbd4159a2c3f744c2b8e81a80f7296b08c7ea0cda43f5103`；扩展 runtime 与模型清单规则未改动。**已验证**：仓库全部 25 个模型的 `files[].size` 与 `sha256` 与仓库文件逐项一致，UnityPy 回读材质与贴图正常。
 

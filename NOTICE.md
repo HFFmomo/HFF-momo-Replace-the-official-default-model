@@ -50,6 +50,8 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 | Nemesis | `models/HFFChar_Nemesis_v01/` | Komainu Street（银河9612 转 PMX） |
 | Nochica | `models/HFFChar_Nochica_v01/` | Sisters! / Hamuketsu（银河9612 转 PMX） |
 | Sucre | `models/HFFChar_Sucre_v01/` | AMXCDA105 |
+| 佐助·经典灰白装（本地导入） | `models/HFFChar_Sasuke_v01/` | 岸本齐史 / 集英社（角色原作《火影忍者》）；Namco Bandai（游戏模型版权）；NaraShadows（绑定/物理/拆模）、RosalinaFuji（表情模型）；土影最强（压缩包配布） |
+| 佐助·黑衣（本地导入） | `models/HFFChar_Sasuke_Black_v01/` | 岸本齐史 / 集英社（角色原作《火影忍者》）；Namco Bandai（游戏模型版权）；NaraShadows（绑定/物理）、AsideOfChidori / MVegeta（拆模署名）、RosalinaFuji（表情模型）；土影最强（压缩包配布） |
 
 **蓝色大肥鱼**源模型《蓝色大肥鱼 中转站上班版》（肥鱼克.vrm）由 **木子恶魔/MZEM** 制作，其原始声明明确禁止将模型文件以任何形式二次配布；取得原作者明确书面许可前，不得公开合并或分发本模型条目。
 
@@ -92,6 +94,10 @@ Gitee 镜像：<https://gitee.com/hffmomo/HFF-momo-Replace-the-official-default-
 **Nochica（仓库 id `HFFChar_Nochica_v01`）**：源模型/配布包《オリジナル-PMX格式_by_银河9612_6f48683aa3e7c581736f84bf1de1ec6e.zip》，模型作者与借物表署名 **Sisters! / Hamuketsu はむけつ（原模型制作，Booth 7363489，X @hamuketsu_vrc）；银河9612（PMX 转换）；HFFMomo 及贡献者（HFF 转换适配）**。原模型为 **Sisters!（Hamuketsu / はむけつ）** 的 VRChat 模型「Nochica -ﾉｰﾁｶ-」（[Booth 7363489](https://sisters.booth.pm/items/7363489)），本条目使用银河9612 的 PMX 转换配布包（压缩包文件名「オリジナル-PMX格式」，内部目录为「Nochica-PMX格式」）；源 Readme 声明仅限练习与娱乐交流、禁止商业贩卖。如原作者对配布有异议请联系维护者下架。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Nochica_credits.txt`](./docs/Nochica_credits.txt) 与 [`docs/Nochica_source_license.txt`](./docs/Nochica_source_license.txt)。
 
 **Sucre（仓库 id `HFFChar_Sucre_v01`）**：源模型/配布包《sucre_by_AMXCDA105_1377b6a31e7e0c30c6586d9a944bab48.zip》，模型作者与借物表署名 **AMXCDA105（模型配布提供）；HFFMomo 及贡献者（HFF 转换适配）**。源压缩包由 **AMXCDA105** 配布提供，未附独立使用规则文本；本条目仅做了面向 HFF 的格式转换与驱动适配，仅供个人非商业娱乐，禁止商用或转售，如原作者对配布有异议可联系维护者下架或调整署名。转换适配基于 HFFMomo（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。署名与转换说明见 [`docs/Sucre_credits.txt`](./docs/Sucre_credits.txt)。
+
+**佐助·经典灰白装（本地导入）（仓库 id `HFFChar_Sasuke_v01`）**：源模型 `Sasuke.pmx` 出自配布压缩包《Sasuke_by_土影最强_a869f28007c06fa4ace5fffc3d94ee4a.rar》，借物表与署名：**岸本齐史（角色原作，集英社《火影忍者》）/ Namco Bandai（游戏模型原版权）/ NaraShadows（骨骼绑定、物理模型、游戏模型拆模）/ RosalinaFuji（表情模型）/ 土影最强（压缩包配布）/ HFFMomo 及贡献者（HFF 转换适配）**。上述制作人员均来自源 PMX 文件内嵌英文注释（comment_en）原文署名，非仅凭压缩包文件名推定。经核查外层 rar 与内层嵌套 rar，源包未附独立 Readme 或使用规则文本，PMX 注释仅含借物表署名；本条目按用户上传指示进行 HFF 格式转换与驱动适配并收录完整署名，仅限个人非商业娱乐，禁止商用或转售；如原作者或权利人对配布有异议，请联系维护者下架或调整署名。完整 PMX 注释原文、借物表与断臂修复记录见 [`docs/Sasuke_credits.txt`](./docs/Sasuke_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
+
+**佐助·黑衣（本地导入）（仓库 id `HFFChar_Sasuke_Black_v01`）**：源模型 `Sasuke (Black Robe)/Sasuke.pmx` 出自同一配布压缩包《Sasuke_by_土影最强_a869f28007c06fa4ace5fffc3d94ee4a.rar》，借物表与署名：**岸本齐史（角色原作，集英社《火影忍者》）/ Namco Bandai（游戏模型原版权）/ NaraShadows（骨骼绑定、物理模型）/ AsideOfChidori、MVegeta（PMX 原文拆模署名）/ RosalinaFuji（表情模型）/ 土影最强（压缩包配布）/ HFFMomo 及贡献者（HFF 转换适配）**。源包未附独立授权文本，仅限个人非商业娱乐，禁止商用或转售，如有权利人异议请联系维护者下架或调整署名。完整借物表与转换记录见 [`docs/SasukeBlack_credits.txt`](./docs/SasukeBlack_credits.txt)。转换适配基于 **HFFMomo**（原作者：HFFmomo 及贡献者；[Contributors](https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors)）。
 
 
 **模型资产仅按各原作者授权/说明用于个人非商业娱乐；未经原作者及必要权利人许可，不得商用、转售、付费分发或二次分发模型资产。** 下载或使用本仓库代码，不代表获得模型版权的转授权。模型使用还应遵守模型来源页面的原始许可。
