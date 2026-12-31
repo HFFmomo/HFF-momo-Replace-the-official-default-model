@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 36,
+  "revision": 37,
   "repo": "HFFmomo/HFF-momo-Replace-the-official-default-model",
   "branch": "main",
   "repoRoot": "https://raw.githubusercontent.com/HFFmomo/HFF-momo-Replace-the-official-default-model/main/",
@@ -604,6 +604,54 @@
         }
       ],
       "author": "AMXCDA105"
+    },
+    {
+      "id": "HFFChar_Sasuke_v01",
+      "title": "佐助 (Sasuke 经典灰白装)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Sasuke_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Sasuke_v01/data",
+          "size": 9667437,
+          "sha256": "041ae2e4b2755a8125f3384a2cbbe0081845400c2a5d788307bcf06bf6ad725e"
+        },
+        {
+          "path": "models/HFFChar_Sasuke_v01/metadata.json",
+          "size": 2088,
+          "sha256": "4fbc348eddd11964b7cc764e2bc199fbbd9016f78c3fb89daec67571de0fb77d"
+        },
+        {
+          "path": "models/HFFChar_Sasuke_v01/thumbnail.png",
+          "size": 33550,
+          "sha256": "287c79b90ebaa16c74cbe3a247794059a8edc30c04cfec92a34be0248c497912"
+        }
+      ],
+      "author": "岸本齐史（角色原作，《火影忍者》/ 集英社）；Namco Bandai（游戏模型版权）；NaraShadows（骨骼绑定 / 物理模型 / 游戏模型提取，PMX 署名）；RosalinaFuji（表情模型，PMX 署名）；土影最强（压缩包配布）；HFFMomo 及贡献者（HFF 转换适配）"
+    },
+    {
+      "id": "HFFChar_Sasuke_Black_v01",
+      "title": "佐助 (Sasuke 黑衣 Black Robe)",
+      "required": false,
+      "installDir": "Human_Data/Workshop/Models/HFFChar_Sasuke_Black_v01",
+      "files": [
+        {
+          "path": "models/HFFChar_Sasuke_Black_v01/data",
+          "size": 23103581,
+          "sha256": "7017377e76cbe1b9301b477e11122ca9bf85bd018cdcc5858c63b57fbcf501cd"
+        },
+        {
+          "path": "models/HFFChar_Sasuke_Black_v01/metadata.json",
+          "size": 1955,
+          "sha256": "2b2d91d0787d302447e02afbb9434305d8b42344c401d8ee8f7592c0bd831a05"
+        },
+        {
+          "path": "models/HFFChar_Sasuke_Black_v01/thumbnail.png",
+          "size": 32193,
+          "sha256": "fe646633ffc747b2f68116f20da2ebf3f6ed4f67865cbb21cf150c3664e8a456"
+        }
+      ],
+      "author": "岸本齐史（角色原作，《火影忍者》/ 集英社）；Namco Bandai（游戏模型版权）；NaraShadows（骨骼绑定 / 物理模型，PMX 署名）、AsideOfChidori / MVegeta（游戏模型拆模署名，PMX 原文）；RosalinaFuji（表情模型，PMX 署名）；土影最强（压缩包配布）；HFFMomo 及贡献者（HFF 转换适配）"
     }
   ]
 }

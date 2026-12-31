@@ -1,0 +1,14 @@
+{
+  "type": "ModelFull",
+  "workshopId": 0,
+  "title": "佐助 (Sasuke 黑衣 Black Robe)",
+  "author": "岸本齐史（角色原作，《火影忍者》/ 集英社）；Namco Bandai（游戏模型版权）；NaraShadows（骨骼绑定 / 物理模型，PMX 署名）、AsideOfChidori / MVegeta（游戏模型拆模署名，PMX 原文）；RosalinaFuji（表情模型，PMX 署名）；土影最强（压缩包配布）；HFFMomo 及贡献者（HFF 转换适配）",
+  "description": "《火影忍者》宇智波佐助·黑衣款 Black Robe（非官方同人转换）。角色原作：岸本齐史 / 集英社《火影忍者》；游戏模型原版权：Namco Bandai；PMX 借物表署名：Rigged & Physical Models by NaraShadows、Facial Models by RosalinaFuji、Ripped Game Model (c) Namco Bandai（AsideOfChidori, MVegeta）；配布压缩包由土影最强提供。转换与适配：HFFMomo 及贡献者。总高 1.52 m，按 HFF 16 段布娃娃驱动（躯干/手臂 FK 重定向 + 被动骨跟随）；与经典款同步应用肩/髋部平滑权重保护与手腕 useHandFrames 关闭修复，手腕与前臂同一刚体、无腕部扭转错位。21 个不透明材质子网格，内嵌 4 张贴图（脸部纯净贴图独立槽位 + 全套 mipmap，贴图黑底已填充清理）；内置 8 个表情形态键（Blink / Smile / Happy / Surprised / Angry / Sad / Wry / Dizzy），支持自然眨眼与 Alt+滚轮切换（源模型无 Star / Playful 形态键，对应档位无叠加变化）；头发/服饰装饰骨为刚性跟随，无布料物理。仅限个人非商业娱乐，不得商用、转售或付费分发；源压缩包未附独立使用规则文本，如有原作者或权利人异议请联系维护者下架或调整署名。使用模型时请勿点击「涂色」。",
+  "specialDescription": "",
+  "typeTags": 1,
+  "playerTags": 7,
+  "themeTags": "",
+  "flags": 0,
+  "hash": 4170838439705909104,
+  "model": "HFFChar_Sasuke_Black"
+}

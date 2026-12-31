@@ -1,0 +1,45 @@
+佐助·经典灰白装（本地导入）· 借物表 / Credits
+
+模型名称　佐助·经典灰白开领装（源文件「Sasuke.pmx」，包内路径 Sasuke\Sasuke\Sasuke.pmx）
+仓库模型 ID　HFFChar_Sasuke_v01（游戏内标题：佐助 (Sasuke 经典灰白装)）
+借物表　模型：岸本齐史 / 集英社《火影忍者》（角色原作）；Namco Bandai（游戏模型版权）；NaraShadows（绑定/物理/拆模）、RosalinaFuji（表情模型）；土影最强（配布包）；HFFMomo 及贡献者（HFF 转换适配）
+角色原作与版权　岸本齐史（Masashi Kishimoto） / 集英社《火影忍者》（NARUTO）
+游戏模型原版权　Namco Bandai（拆模来源游戏版权方）
+骨骼绑定（Rigged Models）　NaraShadows
+物理模型（Physical Models）　NaraShadows
+表情模型（Facial Models）　RosalinaFuji
+游戏模型拆模署名（Ripped Game Model）　(c) Namco Bandai / NaraShadows
+压缩包配布 / 整理　土影最强（压缩包文件名标注 "Sasuke_by_土影最强"）
+源文件格式　PMX（MMD）/ 配套贴图 ntxr000.png、ntxr003.png、ntxr004.png、ntxr005.png
+源 PMX SHA-256　35a9b1c2e859067ca5ff0d4f1d38feb045d9a91f14f9f10463644dd6cd785633
+源 PMX 内嵌英文注释（comment_en）原文逐字引用（仅将段落间空行折叠为换行，文字未改）：
+  Original Copyright: Sasuke  (c) Masashi Kishimoto
+  Ripped Game Mode: Sasuke  (c) Namco Bandai NaraShadows
+  * Rigged Models by NaraShadows
+  * Facial Models by RosalinaFuji
+  * Physical Models by NaraShadows
+
+源包附带规则　无独立授权文本。外层压缩包（Sasuke_by_土影最强_a869f28007c06fa4ace5fffc3d94ee4a.rar，8,550,658 B，SHA-256 acee3cb36b6c4db951eb933a7049c200696daff36ec2e9a4c059e68ef68aaf4d）与内层嵌套压缩包 Sasuke\Sasuke.rar 经完整文件清单核查，均只包含 .pmx 模型与 .png/.dds 贴图，未附带 Readme / 使用规则 / 授权声明等文本；PMX 注释仅写入上述借物表署名，未写入许可条款。
+　因此本条目按仓库通行规则处理：角色与游戏模型权利归属岸本齐史 / 集英社及 Namco Bandai 等原权利人，模型制作署名归属上述 PMX 内嵌借物表作者；本条目为依据用户提供的源文件与上传指示进行的面向 Human Fall Flat 的格式转换与驱动适配，非官方作品；仅在保留署名与来源说明的前提下用于个人非商业娱乐，不得商用、转售或付费分发；如原作者（NaraShadows、RosalinaFuji 等）或权利人对本仓库配布有异议，请联系维护者下架或调整署名。
+
+原项目　HFFMomo — Human Fall Flat 角色模型与表情扩展
+原项目原作者　HFFmomo 及贡献者
+　项目主页　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model
+　贡献者名单　https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors
+　（GitHub 贡献者：huiawa、HFFmomo、kang-png 等；以贡献者页面实时名单为准）
+
+修改及转换　HFFMomo 及贡献者（HFF 转换适配，贡献者名单：https://github.com/HFFmomo/HFF-momo-Replace-the-official-default-model/graphs/contributors）
+　1. 将源「Sasuke.pmx」转换为 HFFMomo ModelFull（Unity 2017.4 AssetBundle，模型 ID `HFFChar_Sasuke_v01`，Prefab 根对象名 `HFFChar_Sasuke` 与 `metadata.json` 的 `model` 字段一致，`metadata.hash` = 97519753146538500）；总高 1.52 m，T-pose 预烘焙 + HFF 16 段布娃娃驱动映射（324 根骨骼），68,838 顶点 / 19,039 三角（16-bit 索引）/ 21 个不透明材质子网格 / 4 张内嵌贴图（RGBA32）。
+　2. 表情与贴图：写入 8 个表情形态键（Blink / Smile / Happy / Surprised / Angry / Sad / Wry / Dizzy），匹配运行时 KipfelFaceDriver（支持自动眨眼与 Alt+滚轮切换；源模型无 Star / Playful 形态键）；后处理填充贴图大黑底、生成完整 mipmap 链，并将脸部材质切换至纯净 `ntxr000` 贴图槽以保留眉眼细节。
+　3. 装饰骨：头发、衣摆、腰带结等装饰骨以被动骨刚性跟随对应身体驱动骨，不含独立布料/发丝物理模拟。
+　4. 【跑动断臂修复】根因：源 `センター` 骨绑约 1.1 万顶点，转换后作为挂在髋部 `下半身`（d00）下的被动骨 `attach_センター`，使敞领/胸口/腋下相邻顶点权重在胸骨 `上半身2`（d02）与髋部组之间跳变，胸髋相对扭转时肩口至胸口被拉开 7–12 cm（肘部本身 0 撕裂）；叠加 `useHandFrames=True` 的手腕 60°–100° 扭转。修复：手指骨改用普通 ASCII 数字描述（不以 `_左人指１` 等全角后缀结尾）关闭 `useHandFrames`，手腕到手首与前臂同一刚体；`センター` 与过高 `下半身` 权重按高度平滑桥接至 `腰`/`上半身`，配合 8 次邻域平滑与重合顶点权重焊接（不做袖筒硬切）。离线精确 ApplyFk 肩部（y>1.0）>5cm 撕裂边 206→4；游戏内实机普通跑、跳跑、左右抬臂跑、横移摆臂 380+ 帧连拍肩袖/袖口连续闭合。
+　5. 尺寸与哈希：data 9,667,437 B（SHA-256 `041ae2e4b2755a8125f3384a2cbbe0081845400c2a5d788307bcf06bf6ad725e`）；thumbnail.png 512×512。日期：2026-12-31。本修改版非官方作品。使用模型后请勿点击「涂色」。
+
+动作与镜头　无（本仓库仅分发模型资产与适配数据）
+场景与道具　无
+音乐与音效　无
+特效及其他素材　无
+
+重要声明
+　本模型资产不适用 HFFMomo 代码许可证（《HFFMomo 非商业源码公开许可证 1.0》），仅按上述权利归属与声明使用。
+　本修改版为非官方同人转换，与岸本齐史、集英社、Namco Bandai、Bandai Namco Entertainment 或源模型作者均无官方隶属关系。
