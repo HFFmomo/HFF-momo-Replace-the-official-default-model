@@ -9,16 +9,72 @@ using System.Threading;
 
 namespace HFFMomo.Extension
 {
-    // Startup model bootstrap. Heavy work (catalog HTTP requests, SHA-256 checks and model downloads)
-    // runs on a background thread and writes a complete, hash-verified model into HFFMomo\ModelStaging.
-    // The next launch applies a staged model with a local directory swap BEFORE the game loads its
-    // workshops, so loading never waits for the network and live Models\<id>\data is never hot-overwritten.
-    // Never throws into the host startup path.
+    // Model bootstrap / on-demand downloads. Startup syncs ONLY the required Kipfel model. All other
+    // catalog models are listed by ModelDownloadCard and are staged only after the player clicks Download.
+    // Heavy work (catalog HTTP requests, SHA-256 checks and model downloads) runs on one serialized
+    // background thread and writes hash-verified models into HFFMomo\ModelStaging. The next launch
+    // applies staged models with a local directory swap BEFORE the game loads its workshops; live
+    // Models\<id>\data is never hot-overwritten. Never throws into the host startup path.
     internal static class ExtensionModelInstaller
     {
+        private const string StartupModelId = "HFFChar_Kipfel_v01";
         private static int started;
         private static volatile bool stopping;
         private static Thread worker;
+        private static string modelStatusFile;
+        private static string workerPowershell;
+        private static string workerGameRoot;
+        private static string workerScript;
+        private static AutoResetEvent jobSignal;
+        private static readonly object queueLock = new object();
+        private static readonly Queue<ModelJob> pendingJobs = new Queue<ModelJob>();
+        private static readonly Dictionary<string, string> jobStates = new Dictionary<string, string>();
+
+        private sealed class ModelJob
+        {
+            public string Models;
+            public string[] Ids;
+            public string Source;
+            public bool Strict;
+            public bool IsStartup;
+        }
+
+        // Path of the TSV snapshot written by Deploy-HFFMomoModels.ps1 after each background job.
+        public static string ModelStatusFile { get { return modelStatusFile; } }
+
+        // null / "queued" / "downloading" / "ok" / "failed". Thread-safe; UI only reads this.
+        public static string GetModelJobState(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            lock (queueLock)
+            {
+                string state;
+                if (jobStates.TryGetValue(id.ToLowerInvariant(), out state)) return state;
+                return null;
+            }
+        }
+
+        // Called on the Unity main thread by ModelDownloadCard. Only queues; the worker performs the download.
+        public static bool RequestModelDownload(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !IsSafeId(id)) return false;
+            int waiting = 0;
+            lock (queueLock)
+            {
+                if (stopping || jobSignal == null || worker == null || !worker.IsAlive) return false;
+                if (string.Equals(id, StartupModelId, StringComparison.OrdinalIgnoreCase)) return false;
+                string key = id.ToLowerInvariant();
+                string existing;
+                if (jobStates.TryGetValue(key, out existing) && (existing == "queued" || existing == "downloading")) return false;
+                jobStates[key] = "queued";
+                pendingJobs.Enqueue(new ModelJob { Models = id, Ids = new string[] { id }, Source = "menu-card", Strict = true, IsStartup = false });
+                waiting = pendingJobs.Count;
+            }
+            AutoResetEvent signal = jobSignal;
+            if (signal != null) signal.Set();
+            EnqueueLog(false, "[HFFMomo.ModelBootstrap] on-demand download queued model=" + id + " (queue=" + waiting + "; staged only, active next launch)");
+            return true;
+        }
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern SafeFileHandle CreateJobObject(IntPtr attributes, string name);
@@ -136,6 +192,10 @@ namespace HFFMomo.Extension
                 }
                 if (string.IsNullOrEmpty(gameRoot)) { warn("[HFFMomo.ModelBootstrap] gameRoot is empty"); return; }
                 gameRoot = Path.GetFullPath(gameRoot);
+                modelStatusFile = Path.Combine(Path.Combine(Path.Combine(gameRoot, "HFFMomo"), "ModelStaging"), "model-status.tsv");
+                // The previous session's snapshot is stale as soon as staging is applied. Let the
+                // menu card show its loading state until the startup job writes a fresh snapshot.
+                try { if (File.Exists(modelStatusFile)) File.Delete(modelStatusFile); } catch { }
                 // Phase 1 (fast, local disk only): activate models staged by the previous session.
                 ApplyStagedModels(gameRoot, info, warn);
                 string script = string.IsNullOrEmpty(extensionDir) ? null : Path.Combine(extensionDir, "Deploy-HFFMomoModels.ps1");
@@ -153,9 +213,19 @@ namespace HFFMomo.Extension
                     warn("[HFFMomo.ModelBootstrap] Windows PowerShell not found: " + powershell);
                     return;
                 }
-                string finalGameRoot = gameRoot;
-                info("[HFFMomo.ModelBootstrap] local staged models applied; starting background check/download (does not block game loading); new models activate on next launch");
-                worker = new Thread(delegate() { RunOnWorker(powershell, finalGameRoot, script); });
+                workerPowershell = powershell;
+                workerGameRoot = gameRoot;
+                workerScript = script;
+                jobSignal = new AutoResetEvent(false);
+                lock (queueLock)
+                {
+                    pendingJobs.Clear();
+                    jobStates.Clear();
+                    pendingJobs.Enqueue(new ModelJob { Models = StartupModelId, Ids = new string[] { StartupModelId }, Source = "startup", Strict = false, IsStartup = true });
+                    jobStates[StartupModelId.ToLowerInvariant()] = "queued";
+                }
+                info("[HFFMomo.ModelBootstrap] local staged models applied; starting background sync for Kipfel only (no optional models are auto-downloaded; choose others from the menu card). Game loading is not blocked; new models activate on next launch.");
+                worker = new Thread(WorkerLoop);
                 worker.Name = "HFFMomo-ModelStaging";
                 worker.IsBackground = true;
                 worker.Priority = System.Threading.ThreadPriority.BelowNormal;
@@ -170,46 +240,99 @@ namespace HFFMomo.Extension
         public static void Shutdown()
         {
             stopping = true;
+            AutoResetEvent signal = jobSignal;
+            if (signal != null) { try { signal.Set(); } catch { } }
             if (worker != null && worker.IsAlive && !worker.Join(750))
                 logWarn("[HFFMomo.ModelBootstrap] staging worker still stopping");
             PumpLogs();
         }
 
-        private static void RunOnWorker(string powershell, string gameRoot, string script)
+        private static string GetJobLogPath(ModelJob job)
+        {
+            string staging = Path.Combine(Path.Combine(workerGameRoot, "HFFMomo"), "ModelStaging");
+            return job.IsStartup ? Path.Combine(staging, "download.log") : Path.Combine(staging, "download-" + job.Models + ".log");
+        }
+
+        private static void WorkerLoop()
+        {
+            const string prefix = "[HFFMomo.ModelBootstrap] ";
+            while (!stopping)
+            {
+                ModelJob job = null;
+                lock (queueLock)
+                {
+                    if (pendingJobs.Count > 0) job = pendingJobs.Dequeue();
+                }
+                if (job == null)
+                {
+                    AutoResetEvent signal = jobSignal;
+                    if (signal == null) break;
+                    signal.WaitOne(250);
+                    continue;
+                }
+                if (stopping) break;
+                if (job.Ids != null)
+                {
+                    lock (queueLock)
+                    {
+                        for (int i = 0; i < job.Ids.Length; i++) jobStates[job.Ids[i].ToLowerInvariant()] = "downloading";
+                    }
+                }
+                EnqueueLog(false, prefix + "background job start source=" + job.Source + " models=" + job.Models + " strict=" + (job.Strict ? "true" : "false"));
+                Stopwatch total = Stopwatch.StartNew();
+                int code = RunJob(job);
+                string result = code == 0 ? "ok" : "failed";
+                if (job.Ids != null)
+                {
+                    lock (queueLock)
+                    {
+                        for (int i = 0; i < job.Ids.Length; i++) jobStates[job.Ids[i].ToLowerInvariant()] = result;
+                    }
+                }
+                string label = job.IsStartup ? "Kipfel-only startup check" : "on-demand download";
+                EnqueueLog(code != 0, prefix + "background " + label + " finished model=" + job.Models + " exit=" + code + " elapsedMs=" + total.ElapsedMilliseconds + " log=" + GetJobLogPath(job));
+            }
+        }
+
+        private static int RunJob(ModelJob job)
         {
             const int timeoutMs = 600000;
             const string prefix = "[HFFMomo.ModelBootstrap] ";
-            string staging = Path.Combine(gameRoot, "HFFMomo", "ModelStaging");
-            string log = Path.Combine(staging, "download.log");
+            string staging = Path.Combine(Path.Combine(workerGameRoot, "HFFMomo"), "ModelStaging");
+            string log = GetJobLogPath(job);
             try
             {
-                if (stopping) return;
+                if (stopping) return -1;
                 Directory.CreateDirectory(staging);
                 // Gate the script on stdin until PowerShell belongs to our Job. Its curl
                 // children inherit the Job, but never inherit Mono stdout/stderr pipes.
-                ProcessStartInfo psi = new ProcessStartInfo(powershell);
+                ProcessStartInfo psi = new ProcessStartInfo(workerPowershell);
                 psi.Arguments = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \""
                     + "if ([Console]::ReadLine() -ne 'start') { exit 1 }; "
-                    + "& $env:HFFMOMO_SCRIPT -GameDir $env:HFFMOMO_ROOT -Models all "
-                    + "-StageDir $env:HFFMOMO_STAGE *> $env:HFFMOMO_LOG; exit $LASTEXITCODE\"";
-                psi.WorkingDirectory = gameRoot;
+                    + "$extra=@{}; if ($env:HFFMOMO_STRICT -eq '1') { $extra['FailOnOptionalError']=$true }; "
+                    + "& $env:HFFMOMO_SCRIPT -GameDir $env:HFFMOMO_ROOT -Models $env:HFFMOMO_MODELS "
+                    + "-StageDir $env:HFFMOMO_STAGE -StatusFile $env:HFFMOMO_STATUS @extra *> $env:HFFMOMO_LOG; exit $LASTEXITCODE\"";
+                psi.WorkingDirectory = workerGameRoot;
                 psi.UseShellExecute = false;
                 psi.CreateNoWindow = true;
                 psi.RedirectStandardInput = true;
-                psi.EnvironmentVariables["HFFMOMO_SCRIPT"] = script;
-                psi.EnvironmentVariables["HFFMOMO_ROOT"] = gameRoot;
+                psi.EnvironmentVariables["HFFMOMO_SCRIPT"] = workerScript;
+                psi.EnvironmentVariables["HFFMOMO_ROOT"] = workerGameRoot;
                 psi.EnvironmentVariables["HFFMOMO_STAGE"] = staging;
                 psi.EnvironmentVariables["HFFMOMO_LOG"] = log;
+                psi.EnvironmentVariables["HFFMOMO_MODELS"] = job.Models;
+                psi.EnvironmentVariables["HFFMOMO_STATUS"] = modelStatusFile;
+                psi.EnvironmentVariables["HFFMOMO_STRICT"] = job.Strict ? "1" : "0";
 
                 Stopwatch watch = Stopwatch.StartNew();
-                using (SafeFileHandle job = CreateJobObject(IntPtr.Zero, null))
+                using (SafeFileHandle jobHandle = CreateJobObject(IntPtr.Zero, null))
                 using (Process process = new Process())
                 {
-                    if (job.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error());
+                    if (jobHandle.IsInvalid) throw new Win32Exception(Marshal.GetLastWin32Error());
                     process.StartInfo = psi;
-                    if (stopping) return;
+                    if (stopping) return -1;
                     if (!process.Start()) throw new InvalidOperationException("PowerShell did not start");
-                    if (!AssignProcessToJobObject(job, process.Handle))
+                    if (!AssignProcessToJobObject(jobHandle, process.Handle))
                     {
                         int error = Marshal.GetLastWin32Error();
                         process.StandardInput.Close();
@@ -217,25 +340,26 @@ namespace HFFMomo.Extension
                     }
                     try
                     {
-                        if (stopping) return;
+                        if (stopping) return -1;
                         using (StreamWriter input = process.StandardInput) input.WriteLine("start");
+                        bool timedOut = false;
                         while (!process.WaitForExit(100))
                         {
-                            if (stopping) return;
+                            if (stopping) return -1;
                             if (watch.ElapsedMilliseconds >= timeoutMs)
                             {
-                                EnqueueLog(true, prefix + "background bootstrap timed out after " + timeoutMs + " ms");
-                                return;
+                                EnqueueLog(true, prefix + "background job " + job.Source + " model=" + job.Models + " timed out after " + timeoutMs + " ms");
+                                timedOut = true;
+                                break;
                             }
                         }
-                        int code = process.ExitCode;
-                        EnqueueLog(code != 0, prefix + "background check finished exit=" + code
-                            + " elapsedMs=" + watch.ElapsedMilliseconds + " log=" + log);
+                        if (timedOut) return -1;
+                        return process.ExitCode;
                     }
                     finally
                     {
                         // Also reap descendants left behind after an early PowerShell exit.
-                        if (!TerminateJobObject(job, 1))
+                        if (!TerminateJobObject(jobHandle, 1))
                             EnqueueLog(true, prefix + new Win32Exception(Marshal.GetLastWin32Error()).Message);
                     }
                 }
@@ -243,6 +367,7 @@ namespace HFFMomo.Extension
             catch (Exception ex)
             {
                 EnqueueLog(true, prefix + "background exception: " + ex.Message);
+                return -1;
             }
         }
     }

@@ -43,6 +43,12 @@ namespace HFFMomo.Extension
                 guide.Initialize();
             }
             catch (Exception ex) { Warn("Player guide hint startup failed: " + ex.Message); }
+            try
+            {
+                ModelDownloadCard downloadCard = hostObject.AddComponent<ModelDownloadCard>();
+                downloadCard.Initialize();
+            }
+            catch (Exception ex) { Warn("On-demand model download card startup failed: " + ex.Message); }
             Info("HFFMomo extension ready (models, hair/tail physics, gestures, network sync).");
         }
 

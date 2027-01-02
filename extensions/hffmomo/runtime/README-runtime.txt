@@ -1,8 +1,47 @@
-HFFMomo Runtime 2.0.8
+HFFMomo Runtime 2.1.0
 =====================
 Supports the original 2.0.0 bootstrap and the asynchronous 2.0.1 bootstrap.
 The latter includes this runtime for offline use and stages future updates
 in HFFMomo/Runtime/versions/ for the next launch.
+
+Version 2.1.0
+ * On-demand model downloads: startup automatically checks/stages ONLY the required Kipfel
+   model (HFFChar_Kipfel_v01). The other 26 enabled optional catalog models are never
+   auto-downloaded at startup.
+ * New menu-only card "模型下载（按需）" (ModelDownloadCard.cs, top-right, 600x450 at 1080p,
+   collapsible to a small "模型下载 · 展开" pill; completely inert outside the main-menu
+   flow and independent of the guide-hint '不再提示' setting). It lists 5 optional models
+   per page from HFFMomo/ModelStaging/model-status.tsv with title, author, size and state:
+   下载 (purple) / 更新 (blue, re-check an installed model) / 下载中… and 排队中 (disabled)
+   / 待生效 (teal, verified and waiting for restart) / 重试 (amber after a failed job).
+   Only a left click on Download/Update/Retry calls RequestModelDownload(id); unclicked
+   models are never fetched. Clicks on disabled buttons and inside the card are consumed.
+   Footer shows page, installed count and pending count; notices report queueing, success,
+   already-up-to-date or failure.
+ * ExtensionModelInstaller now runs one serialized background job queue: the Kipfel-only
+   startup check runs first, menu requests wait as queued and download one selected model
+   id at a time via Deploy-HFFMomoModels.ps1 -StageDir ... -StatusFile ... -FailOnOptionalError
+   (PowerShell named splat, stdout/stderr redirected inside PowerShell to
+   ModelStaging\download-<id>.log; Windows Job Object cleanup and exit handling preserved).
+   New files are hash-verified and staged only, never hot-overwritten; the next launch
+   applies them before game load, while already installed models stay in place.
+   A failed job is reported as failed and can be retried; stale model-status.tsv is removed
+   at startup so the card cannot show last session's 待生效 state for applied models.
+ * Deploy-HFFMomoModels.ps1 adds -StatusFile and -FailOnOptionalError: writes an atomic UTF-8
+   TSV snapshot (catalog revision, per-model title/author/size, installed/pending/required/
+   enabled); stage-only mode never touches live Models and returns non-zero for strict
+   optional failures. Manual CLI -Models all / comma lists keep their previous behavior.
+ * Startup remains non-blocking for the game: local ApplyStagedModels is fast disk work;
+   the PowerShell worker is background/below-normal and is terminated by the job object on
+   shutdown. The menu card performs only O(1) stage checks and a throttled TSV read while
+   in the main-menu flow.
+ * Verified offline only: compile (4 pre-existing warnings), PowerShell parse, real
+   PowerShell 5.1 staging into an isolated fake game root, and a Mono harness exercising
+   the built runtime DLL end-to-end: EnsureModels returned in ~70-90 ms; startup staged
+   only Kipfel; requesting Feibi queued and staged only Feibi; a second launch applied both
+   before game load and reported installed=1 pending=0; an installed-model Update check
+   completed already-up-to-date; a nonexistent optional id ended in job state failed.
+   Not yet tested in the real game.
 
 Version 2.0.8
  * Stop expression sync and cancel model staging on shutdown. The staging

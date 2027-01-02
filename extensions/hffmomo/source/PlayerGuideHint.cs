@@ -73,7 +73,7 @@ namespace HFFHairPatch
 
         // 1 = main menu, 2 = customization root (定制角色), 3 = edit menu (编辑角色).
         // 0 = hidden (in game, pause menu, model list page, transitions).
-        private static int DetectStage()
+        internal static int DetectStage()
         {
             // O(1) state lookup only. In gameplay/pause MenuSystem.state is not MainMenu,
             // so we return before touching activeMenu or scanning the scene at all.
